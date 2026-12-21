@@ -1,0 +1,5 @@
+node_modules/
+bike/render/out/
+.env
+.env.*
+.DS_Store

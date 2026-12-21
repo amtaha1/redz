@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><body>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+new GLTFLoader().load('model.glb', (g) => {
+  const root = g.scene; root.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(root);
+  const mats = {}; let meshes = 0, tris = 0;
+  root.traverse(o => { if (o.isMesh) { meshes++; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+    const ms = Array.isArray(o.material) ? o.material : [o.material];
+    ms.forEach(m => { const k = m.name; mats[k] = mats[k] || { n: 0, color: '#' + m.color.getHexString(), metal: m.metalness, rough: m.roughness, map: !!m.map, type: m.type, transparent: m.transparent, opacity: m.opacity }; mats[k].n++; }); } });
+  console.log(JSON.stringify({ min: bb.min, max: bb.max, meshes, tris, mats }));
+  window.__done = true;
+}, undefined, e => { console.log('ERR ' + e.message); window.__done = true; });
+</script></body></html>
