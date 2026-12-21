@@ -1,0 +1,1848 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Redz Communications</title>
+<meta name="description" content="The Redz Communications, Fifth Settlement, Cairo.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:var(--rz-red-t)}
+[data-theme=light]{--rz-bg:#F3F0E9;--rz-bg2:#E7E2D7;--rz-fg:#0E0E0E;--rz-mute:#5E5B55;--rz-line:rgba(14,14,14,.16);--rz-red-t:#C60000;--rz-glow:radial-gradient(80% 70% at 72% 22%,rgba(255,255,255,.75),transparent 65%);--rz-shade:rgba(70,20,10,.34)}
+[data-theme=dark]{--rz-bg:#0E0E0E;--rz-bg2:#171514;--rz-fg:#F3F0E9;--rz-mute:#A39E94;--rz-line:rgba(243,240,233,.18);--rz-red-t:#FF5A4D;--rz-glow:radial-gradient(80% 70% at 72% 22%,rgba(198,0,0,.24),transparent 65%);--rz-shade:rgba(0,0,0,.7)}
+.rz-track{position:relative}
+.rz-stage{position:sticky;top:0;height:var(--rz-vh,820px);overflow:hidden;perspective:1500px}
+.rz-glow{position:absolute;inset:0;pointer-events:none;background:var(--rz-glow) 0 0/100% 100% no-repeat}
+.rz-grain{position:absolute;inset:-60px;pointer-events:none;z-index:40;opacity:var(--rz-go,.28);animation:rz-g .7s steps(1) infinite}
+[data-theme=light] .rz-grain,[data-theme] .rz-grain.rz-on-red{background-image:url(assets/f4779c691f54f1b60b810fad4bf3c1af.png)}
+[data-theme=dark] .rz-grain{background-image:url(assets/19a1e288f4a0ced3b166a107c2e0b670.png)}
+@keyframes rz-g{0%{transform:translate(0,0)}25%{transform:translate(-37px,23px)}50%{transform:translate(19px,-41px)}75%{transform:translate(-13px,-19px)}}
+@media (prefers-reduced-motion:reduce){.rz-grain{animation:none}}
+.rz-3d{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.rz-wl{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--rz-fg);stroke-width:1.8;stroke-linejoin:miter;pointer-events:none;display:none}
+.rz-wf .rz-wl{display:block}
+.rz-wf [data-shadow]{display:none}
+.rz-wf .rz-p,.rz-wf .rz-w{background:var(--rz-bg)!important}
+.rz-wf .rz-w::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 .9px var(--rz-fg)}
+.rz-cube{position:absolute;left:-100px;top:-100px;width:200px;height:200px;transform-style:preserve-3d;--d:200px}
+.rz-thin{--d:80px}
+.rz-p{position:absolute;inset:0;background:#C60000 linear-gradient(100deg,rgba(255,255,255,0) 34%,rgba(255,255,255,var(--sh,0)) 50%,rgba(255,255,255,0) 66%) 50% 0/300% 100% no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rz-w{position:absolute;left:0;top:0;height:calc(var(--d) + .6px);transform-origin:0 0;background:#C60000;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rz-kr{clip-path:path(evenodd,"M0 200L111.21 200L54.71 114.52L67.64 114.52L124.14 200L200 200L200 116.13L161.44 116.13L161.44 105.64L200 105.64L200 0L0 0ZM56.5 58.06L56.5 47.58L153.36 47.58L153.36 58.06Z")}.rz-krb{clip-path:path(evenodd,"M200 200L88.79 200L145.29 114.52L132.36 114.52L75.86 200L0 200L0 116.13L38.56 116.13L38.56 105.64L0 105.64L0 0L200 0ZM143.5 58.06L143.5 47.58L46.64 47.58L46.64 58.06Z")}
+.rz-ke{clip-path:path(evenodd,"M0 200L200 200L200 140.32L54.71 140.32L54.71 129.84L167.71 129.84L167.71 70.16L54.71 70.16L54.71 59.68L200 59.68L200 0L0 0Z")}.rz-keb{clip-path:path(evenodd,"M200 200L0 200L0 140.32L145.29 140.32L145.29 129.84L32.29 129.84L32.29 70.16L145.29 70.16L145.29 59.68L0 59.68L0 0L200 0Z")}
+.rz-kd{clip-path:path(evenodd,"M0 200L145.29 200L200 150.81L200 49.19L145.29 0L0 0ZM91.03 158.06L91.03 41.93L102.69 41.93L102.69 158.06Z")}.rz-kdb{clip-path:path(evenodd,"M200 200L54.71 200L0 150.81L0 49.19L54.71 0L200 0ZM108.97 158.06L108.97 41.93L97.31 41.93L97.31 158.06Z")}
+.rz-kz{clip-path:path(evenodd,"M0 200L200 200L200 112.5L46.64 163.31L46.64 152.34L200 101.54L200 0L0 0L0 87.5L151.57 36.69L151.57 47.65L0 98.46Z")}.rz-kzb{clip-path:path(evenodd,"M200 200L0 200L0 112.5L153.36 163.31L153.36 152.34L0 101.54L0 0L200 0L200 87.5L48.43 36.69L48.43 47.65L200 98.46Z")}
+.rz-tile{position:absolute;width:150px;height:150px;transform-style:preserve-3d}
+.rz-f{position:absolute;inset:0;background:#C60000;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rz-bk{transform:rotateY(180deg)}.rz-cf{background:var(--rz-fg)}.rz-cm{background:#8E8E8E}
+.rz-r{-webkit-mask:url(assets/5a3ddc09ccb6a04a9fd5fd04cb036cca.svg) center/100.8% 100.8% no-repeat;mask:url(assets/5a3ddc09ccb6a04a9fd5fd04cb036cca.svg) center/100.8% 100.8% no-repeat}
+.rz-e{-webkit-mask:url(assets/c6e5e1ab354bce0b571473ef3b248921.svg) center/100.8% 100.8% no-repeat;mask:url(assets/c6e5e1ab354bce0b571473ef3b248921.svg) center/100.8% 100.8% no-repeat}
+.rz-d{-webkit-mask:url(assets/53dca7cec7c196e139c53de08e5361d5.svg) center/100.8% 100.8% no-repeat;mask:url(assets/53dca7cec7c196e139c53de08e5361d5.svg) center/100.8% 100.8% no-repeat}
+.rz-z{-webkit-mask:url(assets/2f0580b14045f315dfec9cb061889e77.svg) center/100.8% 100.8% no-repeat;mask:url(assets/2f0580b14045f315dfec9cb061889e77.svg) center/100.8% 100.8% no-repeat}
+.rz-the{-webkit-mask:url(assets/1c77deedca0cf3bfd4d2e07a3d0735af.svg) center/100% 100% no-repeat;mask:url(assets/1c77deedca0cf3bfd4d2e07a3d0735af.svg) center/100% 100% no-repeat}
+.rz-comm{-webkit-mask:url(assets/2711baf8c9f02c12ecb473056894fe29.svg) center/100% 100% no-repeat;mask:url(assets/2711baf8c9f02c12ecb473056894fe29.svg) center/100% 100% no-repeat}
+.rz-col{position:absolute;right:clamp(20px,5.5vw,88px);top:50%;transform:translateY(-50%);width:min(540px,42vw)}
+.rz-bar{transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+[data-on="1"] .rz-bar{transform:scaleX(1)}
+.rz-navbar{-webkit-backdrop-filter:var(--rz-nav-bf,none);backdrop-filter:var(--rz-nav-bf,none)}
+.rz-colL{position:absolute;left:clamp(20px,5.5vw,88px);top:50%;transform:translateY(-50%);width:min(430px,34vw)}
+.rz-cutbike{position:absolute;inset:0;z-index:3}
+.rz-bikegrain{z-index:4;inset:-60px;opacity:.6;background-image:url(assets/19a1e288f4a0ced3b166a107c2e0b670.png),url(assets/f4779c691f54f1b60b810fad4bf3c1af.png)!important;background-position:0 0,120px 80px}
+.rz-zscrim{position:absolute;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none}
+.rz-zword{position:absolute;left:0;right:0;top:50%;z-index:5;text-align:center;white-space:nowrap;font-weight:900;letter-spacing:-.05em;line-height:.8;font-size:clamp(76px,min(21vw,34vh),380px);color:#F3F0E9;opacity:0;transform:translateY(-50%);pointer-events:none;will-change:transform,opacity}
+.rz-cut{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+.rz-cutcopy{position:absolute;z-index:6;right:clamp(20px,5.5vw,88px);bottom:clamp(36px,8vh,96px);display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right;opacity:0}
+.rz-cutnote{position:absolute;z-index:6;left:clamp(20px,5.5vw,88px);top:clamp(92px,13vh,140px);margin:0;max-width:24em;font-size:clamp(14px,1.05vw,19px);line-height:1.45;color:var(--rz-mute);opacity:0}
+.rz-bikewrap{position:absolute;z-index:38;right:clamp(0px,2vw,40px);top:52%;transform:translateY(-50%);width:min(64vw,calc(var(--rz-ih,820px)*1.28));aspect-ratio:800/534}
+.rz-bikebox{position:absolute;inset:0;transform-origin:50% 64%;will-change:transform}
+.rz-bikecv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.rz-bigwrap{position:absolute;left:0;right:0;top:0;height:var(--rz-ih,100%);overflow:hidden;pointer-events:none;z-index:2}
+.rz-big{position:absolute;left:0;right:0;white-space:nowrap;font-weight:900;letter-spacing:-.04em;line-height:.84;font-size:var(--rz-fs,min(34.5vw,calc(var(--rz-ih,820px)*.7),calc((var(--rz-ih,820px)*.94 - max(270px,146px + 9.6vw))*1.375)));color:var(--rz-fg);will-change:transform}
+.rz-big>span{position:absolute;bottom:0;left:0}
+.rz-ol{color:var(--rz-fg);filter:url(#rz-ring);opacity:.24}
+.rz-ws{position:absolute;left:0;right:0;top:0;color:var(--rz-fg);opacity:0}
+.rz-wdi{transition:color .3s}
+.rz-colB{position:absolute;left:clamp(20px,5.5vw,88px);bottom:clamp(36px,7vh,80px);width:max(min(430px,34vw),24vw)}
+@media (max-width:760px){.rz-colB{left:20px;right:20px;bottom:28px;width:auto}.rz-colL{left:20px;right:20px;top:auto;bottom:28px;transform:none;width:auto}.rz-bikewrap{right:-3vw;width:106vw;top:42%;transform:none}}
+@media (min-width:761px) and (min-aspect-ratio:1/2) and (max-aspect-ratio:4/5){.rz-bikewrap{right:3vw;width:90vw;top:auto;bottom:calc(6% + 2.5vw);transform:none}.rz-colB{width:min(480px,62vw)}}
+@media (max-width:760px) and (orientation:landscape){.rz-colB{left:clamp(20px,5.5vw,88px);right:auto;width:min(430px,40vw)}.rz-bikewrap{right:1vw;width:min(50vw,calc(var(--rz-ih,820px)*1.05));top:54%;transform:translateY(-50%)}}
+@media (max-width:760px){.rz-cta{bottom:172px!important}.rz-links{display:none!important}.rz-col{left:20px;right:20px;top:auto;bottom:24px;transform:none;width:auto}.rz-hide-s{display:none!important}}
+</style>
+</head>
+<body>
+<div data-rz-root="1" data-theme="dark" style="position: relative; background: var(--rz-bg); color: var(--rz-fg); font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; --rz-go: 0.1">
+
+<header data-nav="1" style="position: sticky; top: 0; height: 0; z-index: 60; color: var(--rz-nav, var(--rz-fg))">
+<div class="rz-navbar" style="position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px clamp(20px, 5.5vw, 88px); background: var(--rz-nav-bg, transparent)">
+<a href="#top" aria-label="The Redz Communications, home" style="display: grid; grid-template-columns: 18px 18px; gap: 2px; padding: 3px; text-decoration: none">
+<span class="rz-r" style="width: 18px; height: 18px; background: currentColor"></span>
+<span class="rz-e" style="width: 18px; height: 18px; background: currentColor"></span>
+<span class="rz-d" style="width: 18px; height: 18px; background: currentColor"></span>
+<span class="rz-z" style="width: 18px; height: 18px; background: currentColor"></span>
+</a>
+<nav class="rz-links" aria-label="Sections" style="display: flex; gap: 34px; font-size: 15px; font-weight: 500">
+<a href="#about" style="text-decoration: none; padding: 13px 0">About</a>
+<a href="#services" style="text-decoration: none; padding: 13px 0">Services</a>
+<a href="#language" style="text-decoration: none; padding: 13px 0">Language</a>
+<a href="#work" style="text-decoration: none; padding: 13px 0">Identity</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<button type="button" data-toggle="1" aria-label="Switch to light mode" style="display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 1a6 6 0 0 1 0 12z" fill="currentColor"></path></svg>
+<span data-mode-label="1">Light</span>
+</button>
+<a href="#contact" style="display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 999px; background: currentColor; text-decoration: none; font-size: 13px; font-weight: 500"><span style="color: var(--rz-nav-in, var(--rz-bg))">Start a project</span></a>
+</div>
+</div>
+</header>
+
+<section id="top" class="rz-track" data-scene="hero" data-poster="0" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 3))">
+<div class="rz-stage" data-stage="1" style="background: var(--rz-bg)">
+<div class="rz-glow"></div>
+<div class="rz-3d rz-wire rz-wf" data-world="1" style="transform: translate3d(20vw, -20px, 0) scale(.8) rotateX(-24deg) rotateY(-34deg)">
+<div data-shadow="1" style="position: absolute; left: -340px; top: -340px; width: 680px; height: 680px; background: radial-gradient(closest-side, var(--rz-shade), transparent); transform: translateY(330px) rotateX(90deg)"></div>
+<div class="rz-cube" data-cube="r" style="transform: translate3d(-105.5px, -105.5px, 0)">
+<div class="rz-p rz-kr" data-nm="0,0,1,1" style="transform: translateZ(100px)"><svg class="rz-wl" viewBox="0 0 200 200" aria-hidden="true"><path d="M0 200L111.21 200L54.71 114.52L67.64 114.52L124.14 200L200 200L200 116.13L161.44 116.13L161.44 105.64L200 105.64L200 0L0 0ZM56.5 58.06L56.5 47.58L153.36 47.58L153.36 58.06Z"/></svg></div>
+<div class="rz-p rz-krb" data-nm="0,0,-1,1" style="transform: rotateY(180deg) translateZ(100px)"><svg class="rz-wl" viewBox="0 0 200 200" aria-hidden="true"><path d="M200 200L88.79 200L145.29 114.52L132.36 114.52L75.86 200L0 200L0 116.13L38.56 116.13L38.56 105.64L0 105.64L0 0L200 0ZM143.5 58.06L143.5 47.58L46.64 47.58L46.64 58.06Z"/></svg></div>
+<div class="rz-w" data-nm="0,1,0,1" style="width: 111.21px; transform: translate3d(0px, 200px, 100.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0.83,-0.55,0,0.45" style="width: 102.47px; transform: translate3d(111.21px, 200px, 100.3px) rotateZ(-123.46deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,0.45" style="width: 12.93px; transform: translate3d(54.71px, 114.52px, 100.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-0.83,0.55,0,0.45" style="width: 102.47px; transform: translate3d(67.64px, 114.52px, 100.3px) rotateZ(56.54deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,1" style="width: 75.86px; transform: translate3d(124.14px, 200px, 100.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 83.87px; transform: translate3d(200px, 200px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,0.45" style="width: 38.56px; transform: translate3d(200px, 116.13px, 100.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 10.48px; transform: translate3d(161.44px, 116.13px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,0.45" style="width: 38.56px; transform: translate3d(161.44px, 105.64px, 100.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 105.64px; transform: translate3d(200px, 105.64px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,1" style="width: 200px; transform: translate3d(200px, 0px, 100.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,1" style="width: 200px; transform: translate3d(0px, 0px, 100.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,0.54" style="width: 10.48px; transform: translate3d(56.5px, 58.06px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,0.45" style="width: 96.86px; transform: translate3d(56.5px, 47.58px, 100.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,0.54" style="width: 10.48px; transform: translate3d(153.36px, 47.58px, 100.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,0.45" style="width: 96.86px; transform: translate3d(153.36px, 58.06px, 100.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+</div>
+<div class="rz-cube" data-cube="e" style="transform: translate3d(105.5px, -105.5px, 0)">
+<div class="rz-p rz-ke" data-nm="0,0,1,1" style="transform: translateZ(100px)"><svg class="rz-wl" viewBox="0 0 200 200" aria-hidden="true"><path d="M0 200L200 200L200 140.32L54.71 140.32L54.71 129.84L167.71 129.84L167.71 70.16L54.71 70.16L54.71 59.68L200 59.68L200 0L0 0Z"/></svg></div>
+<div class="rz-p rz-keb" data-nm="0,0,-1,1" style="transform: rotateY(180deg) translateZ(100px)"><svg class="rz-wl" viewBox="0 0 200 200" aria-hidden="true"><path d="M200 200L0 200L0 140.32L145.29 140.32L145.29 129.84L32.29 129.84L32.29 70.16L145.29 70.16L145.29 59.68L0 59.68L0 0L200 0Z"/></svg></div>
+<div class="rz-w" data-nm="0,1,0,1" style="width: 200px; transform: translate3d(0px, 200px, 100.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 59.68px; transform: translate3d(200px, 200px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,0.45" style="width: 145.29px; transform: translate3d(200px, 140.32px, 100.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 10.48px; transform: translate3d(54.71px, 140.32px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,0.45" style="width: 113px; transform: translate3d(54.71px, 129.84px, 100.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 59.68px; transform: translate3d(167.71px, 129.84px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,0.45" style="width: 113px; transform: translate3d(167.71px, 70.16px, 100.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 10.48px; transform: translate3d(54.71px, 70.16px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,0.45" style="width: 145.29px; transform: translate3d(54.71px, 59.68px, 100.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 59.68px; transform: translate3d(200px, 59.68px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,1" style="width: 200px; transform: translate3d(200px, 0px, 100.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,1" style="width: 200px; transform: translate3d(0px, 0px, 100.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+</div>
+<div class="rz-cube" data-cube="d" style="transform: translate3d(-105.5px, 105.5px, 0)">
+<div class="rz-p rz-kd" data-nm="0,0,1,1" style="transform: translateZ(100px)"><svg class="rz-wl" viewBox="0 0 200 200" aria-hidden="true"><path d="M0 200L145.29 200L200 150.81L200 49.19L145.29 0L0 0ZM91.03 158.06L91.03 41.93L102.69 41.93L102.69 158.06Z"/></svg></div>
+<div class="rz-p rz-kdb" data-nm="0,0,-1,1" style="transform: rotateY(180deg) translateZ(100px)"><svg class="rz-wl" viewBox="0 0 200 200" aria-hidden="true"><path d="M200 200L54.71 200L0 150.81L0 49.19L54.71 0L200 0ZM108.97 158.06L108.97 41.93L97.31 41.93L97.31 158.06Z"/></svg></div>
+<div class="rz-w" data-nm="0,1,0,1" style="width: 145.29px; transform: translate3d(0px, 200px, 100.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0.67,0.74,0,1" style="width: 73.57px; transform: translate3d(145.29px, 200px, 100.3px) rotateZ(-41.96deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 101.61px; transform: translate3d(200px, 150.81px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0.67,-0.74,0,1" style="width: 73.57px; transform: translate3d(200px, 49.19px, 100.3px) rotateZ(-138.04deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,1" style="width: 145.29px; transform: translate3d(145.29px, 0px, 100.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,1" style="width: 200px; transform: translate3d(0px, 0px, 100.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,0.45" style="width: 116.13px; transform: translate3d(91.03px, 158.06px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,0.56" style="width: 11.66px; transform: translate3d(91.03px, 41.93px, 100.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,0.45" style="width: 116.13px; transform: translate3d(102.69px, 41.93px, 100.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,0.56" style="width: 11.66px; transform: translate3d(102.69px, 158.06px, 100.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+</div>
+<div class="rz-cube" data-cube="z" style="transform: translate3d(105.5px, 105.5px, 0)">
+<div class="rz-p rz-kz" data-nm="0,0,1,1" style="transform: translateZ(100px)"><svg class="rz-wl" viewBox="0 0 200 200" aria-hidden="true"><path d="M0 200L200 200L200 112.5L46.64 163.31L46.64 152.34L200 101.54L200 0L0 0L0 87.5L151.57 36.69L151.57 47.65L0 98.46Z"/></svg></div>
+<div class="rz-p rz-kzb" data-nm="0,0,-1,1" style="transform: rotateY(180deg) translateZ(100px)"><svg class="rz-wl" viewBox="0 0 200 200" aria-hidden="true"><path d="M200 200L0 200L0 112.5L153.36 163.31L153.36 152.34L0 101.54L0 0L200 0L200 87.5L48.43 36.69L48.43 47.65L200 98.46Z"/></svg></div>
+<div class="rz-w" data-nm="0,1,0,1" style="width: 200px; transform: translate3d(0px, 200px, 100.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 87.5px; transform: translate3d(200px, 200px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-0.31,-0.95,0,0.45" style="width: 161.56px; transform: translate3d(200px, 112.5px, 100.3px) rotateZ(161.67deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,0.48" style="width: 10.96px; transform: translate3d(46.64px, 163.31px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0.31,0.95,0,0.45" style="width: 161.56px; transform: translate3d(46.64px, 152.34px, 100.3px) rotateZ(-18.33deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 101.54px; transform: translate3d(200px, 101.54px, 100.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,1" style="width: 200px; transform: translate3d(200px, 0px, 100.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,1" style="width: 87.5px; transform: translate3d(0px, 0px, 100.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0.32,0.95,0,0.45" style="width: 159.86px; transform: translate3d(0px, 87.5px, 100.3px) rotateZ(-18.53deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,0.48" style="width: 10.96px; transform: translate3d(151.57px, 36.69px, 100.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-0.32,-0.95,0,0.45" style="width: 159.86px; transform: translate3d(151.57px, 47.65px, 100.3px) rotateZ(161.47deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,1" style="width: 101.54px; transform: translate3d(0px, 98.46px, 100.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+</div>
+</div>
+<div data-io="0 0 0.34 0.42" style="position: absolute; z-index: 5; left: clamp(20px, 5.5vw, 88px); bottom: clamp(48px, 9vw, 104px); width: min(88vw, max(46vw, 300px)); display: flex; flex-direction: column; gap: 22px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">The Redz Communications</div>
+<div style="display: grid; align-items: start">
+<div data-hv="0" style="grid-area: 1 / 1; display: flex; flex-direction: column; gap: 22px"><h1 style="margin: 0; font-size: clamp(42px, 6.4vw, 104px); font-weight: 700; letter-spacing: -.04em; line-height: .94">Every brand has something to say.</h1>
+<p style="margin: 0; max-width: 440px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--rz-mute)">Helping businesses and leaders build brands that stand out. Fifth Settlement, Cairo.</p></div>
+<div data-hv="1" style="grid-area: 1 / 1; display: flex; flex-direction: column; gap: 22px; opacity: 0; visibility: hidden"><div style="margin: 0; font-size: clamp(42px, 6.4vw, 104px); font-weight: 700; letter-spacing: -.04em; line-height: .94">We shape how it’s said.</div>
+<p style="margin: 0; max-width: 440px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--rz-mute)">Brand building, marketing and PR strategy, from the first idea to the final word.</p></div>
+<div data-hv="2" style="grid-area: 1 / 1; display: flex; flex-direction: column; gap: 22px; opacity: 0; visibility: hidden"><div style="margin: 0; font-size: clamp(42px, 6.4vw, 104px); font-weight: 700; letter-spacing: -.04em; line-height: .94">And make sure it’s heard.</div>
+<p style="margin: 0; max-width: 440px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--rz-mute)">Financial sector expertise and events that bring the brand into the room.</p></div>
+<div data-hv="3" style="grid-area: 1 / 1; display: flex; flex-direction: column; gap: 22px; opacity: 0; visibility: hidden"><div style="margin: 0; font-size: clamp(42px, 6.4vw, 104px); font-weight: 700; letter-spacing: -.04em; line-height: .94">So it stands out.</div>
+<p style="margin: 0; max-width: 440px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--rz-mute)">One clear idea, carried through every word, every room and every channel.</p></div>
+</div>
+</div>
+<div data-io="0 0 0.03 0.12" class="rz-hide-s" style="position: absolute; z-index: 5; right: clamp(20px, 5.5vw, 88px); bottom: clamp(48px, 9vw, 104px); display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">
+<span>Scroll</span>
+<span style="width: 64px; height: 1px; background: currentColor"></span>
+</div>
+<div data-flood="1" style="position: absolute; inset: 0; z-index: 6; background: #C60000; visibility: hidden; pointer-events: none"></div>
+<div class="rz-grain"></div>
+</div>
+</section>
+
+<section id="about" class="rz-track" data-scene="about" data-poster="0.3" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 2)); margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -1.18); scroll-margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -0.5)">
+<div class="rz-stage" data-stage="1" style="background: var(--rz-bg2)">
+<div data-base="1" style="position: absolute; inset: 0; background: #C60000"></div>
+<div data-door="tl" style="position: absolute; left: 0; top: 0; width: 50.05%; height: 50.05%; background: #C60000; transform-origin: left center"></div>
+<div data-door="tr" style="position: absolute; right: 0; top: 0; width: 50.05%; height: 50.05%; background: #C60000; transform-origin: center top"></div>
+<div data-door="br" style="position: absolute; right: 0; bottom: 0; width: 50.05%; height: 50.05%; background: #C60000; transform-origin: right center"></div>
+<div data-door="bl" style="position: absolute; left: 0; bottom: 0; width: 50.05%; height: 50.05%; background: #C60000; transform-origin: center bottom"></div>
+<div style="position: absolute; inset: 0; z-index: 5; box-sizing: border-box; padding: 96px clamp(20px, 5.5vw, 88px) 56px; display: flex; flex-direction: column; justify-content: center; gap: 40px; color: #F3F0E9">
+<div data-io="0.075 0.15 0.5 0.6" style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase">About — The answer</div>
+<h2 data-tilt="1" style="margin: 0; font-size: clamp(44px, 9.4vw, 150px); font-weight: 700; letter-spacing: -.045em; line-height: .92; transform-origin: center bottom">We make it <span data-lit="1">unmistakable.</span></h2>
+<div data-io="0.13 0.22 0.5 0.6" style="display: flex; flex-wrap: wrap; gap: 24px 72px; align-items: flex-start">
+<p style="margin: 0; flex: 1 1 320px; max-width: 520px; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.4">Helping businesses and leaders build brands that stand out, through brand building, marketing and PR strategy, financial sector expertise and event planning.</p>
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.4">
+<span style="font-weight: 600">Reda Gadallah</span>
+<span>Chief Executive Officer</span>
+<span style="opacity: .8">Biker · Fitness</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.4">
+<span style="font-weight: 600">Fifth Settlement</span>
+<span>Cairo, Egypt</span>
+</div>
+</div>
+</div>
+<div class="rz-grain rz-on-red"></div>
+</div>
+</section>
+
+<section id="ride" data-theme="dark" class="rz-track" data-scene="bike" data-poster="1" style="background: var(--rz-bg); color: var(--rz-fg); height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 4.8))">
+<div class="rz-stage" data-stage="1" style="background: var(--rz-bg)">
+<div data-bike="1" class="rz-cutbike" role="img" aria-label="A red and black touring motorcycle rides out through a cut in a red block; the camera crash-zooms into its exhaust, front wheel and headlight under the words Ride, Build and Lead"><canvas data-bkc="1" class="rz-bikecv" data-hi="assets/d8fb4a1470f30bfb93adbb63058f4e71.webp 25 230 500;assets/5b8c8e7344b29fc11a67a1e714974452.webp 60 1019 520;assets/9769c1f8bbc1268e363d2e3d8515057e.webp 110 920 170" data-frames="assets/63e9d47fc5a850a8fc3b4aecde3b65a5.webp,assets/50459501f35a95d40472bf30018c269f.webp,assets/50129c373092d5f0d80057f4d7d48b90.webp,assets/65947ec5e518d1910b18ca23d57b0a89.webp,assets/74cdf1faad5615b2dbf5eeec3f434790.webp,assets/391aec14fe28cab63b6fe5dd7c32786f.webp,assets/7cba3d45e4abf3bac8dd75e7f7e5ecdb.webp,assets/3393292f63904439412f30c5847a733f.webp,assets/0c25640a19aea0e5653f638173bbea44.webp,assets/1fdc97db58406477fd95b9691e34378b.webp,assets/6c36702fa143832c4fb636e66295bbfe.webp,assets/1571744f346780f3c07a36143331dc2a.webp,assets/3be86039260055d960c2762a51971b77.webp,assets/045a210bec0e99ea36de313b826af1a9.webp,assets/c60ed330b527d8601fc4f15a5001dce9.webp,assets/02b06f1fab5ab12103d9e91da5cf21f4.webp,assets/da37db1f63ccc7ef8720e96cea524698.webp,assets/c65a1a7473b62705cef9b43c9c01ea90.webp,assets/7b0e2b0c8c1509772577445d22ce8afa.webp,assets/6d84eeeaf3b3c007aed366db49cbf789.webp,assets/4411a9b09c1c98ca37bd75b623cdad86.webp,assets/0dae3ea995daf65960a51fbfd4c68453.webp,assets/a4541df8bed01e9de5f5b5133bea5476.webp,assets/3eadd7aed6c5a61adc782085d66c89fc.webp,assets/d09d1efe86619f785d9c61453a36c3ea.webp,assets/0df525048364754da4335d9eb3da3429.webp,assets/8d41fa0ffc3633cb6f67061be9205f07.webp,assets/855e0c15ceb0854f90a41b29f7ae6373.webp,assets/911da7ea18020bc8a29ca0c08d2aa520.webp,assets/2a635ccb3f155df9f6ac32e8d08da08e.webp,assets/39faf3d2d7ec0ecab79d47b1c8f426c0.webp,assets/d9211f8c3fca01742be6fce4e7c9c43d.webp,assets/1a26832e4aa19a9397591a904828bbce.webp,assets/54bf7c87287bb7dfff8565ca33835712.webp,assets/5600d58dabc09cbd5ad135f397f2abe4.webp,assets/e193777b95ed342dc0c8f4210f1949e0.webp,assets/13613c2eda81e02996699c41c7fbe3f2.webp,assets/2a0743139b20fff470abe12fe88da9ec.webp,assets/b1e875cd3faaeffc074cf206207c84e8.webp,assets/00c32ea657ca627c25b1434413a26e8f.webp,assets/507717f0ff7f73e86915796dc841da9b.webp,assets/4a12ab201faf89e87a0f23c232eb3412.webp,assets/bcfd0fadc5fcda8b4fb0e71d39769f49.webp,assets/5da7b298ee73b1de130382392e6640c4.webp,assets/f55e7924824266cd385e1097dc294a56.webp,assets/e89026b9d0f0e4e3f53a1d274a9883d4.webp,assets/34489fde9df1069d171ecb3ee3da48e6.webp,assets/24fd0b78cc265ac89197656e5bb33313.webp,assets/512355ad4393338faba811cdf3ad0546.webp,assets/294ddeae9ffdd8ccd8bb76a448672375.webp,assets/4eb741a76b3156c9063369262a7f1fb6.webp,assets/fc3c5075e7f5b8b2b924d06b00384b74.webp,assets/d9f7647742992cbeec6bd597ad1b0643.webp,assets/db657f2dad7c9819c993e96594f04a27.webp,assets/db97261b57e1281210713d2f4de3995e.webp,assets/d91afb7407f9710c1758bf085ac3d5c1.webp,assets/31afbfb31a591131f727db28d5e6eac9.webp,assets/4d5afa516175e332a22443d23ebe0851.webp,assets/698dd502b2151cdfcd461e13a8bb62a8.webp,assets/7da2a79f4f940a04186a9a9a48a42134.webp,assets/dbfa37796036aa261fe9f1418ed07924.webp,assets/35d92c4618a86fcdaafc837b89ba83a3.webp,assets/9ac5f5d1c3f27da0095cd9c0461e5166.webp,assets/c947efd09a5f55cdd3f61ed2bfd12922.webp,assets/e294e86c48308cc4e1ef58ea72c6695e.webp,assets/5db7bb85feb13d344827883b7ab538e1.webp,assets/db8dd5fd89b7fdb430b1eb57b0372ce2.webp,assets/f4b2a0ff875769e1eabdf3c8c07cba1c.webp,assets/2fe3d04e6c4743cde72e97aef9fbb5f0.webp,assets/17952c202a5120a58ad8878a2a7c6f5f.webp,assets/379f6abfa4f7aa15567d82055eb46730.webp,assets/68396b2bb594b263207bab664e32a4c8.webp,assets/59e13615fb51eb38e8d38659c50120e8.webp,assets/43745a09c5f5735271043f80a8ad1d3c.webp,assets/5de21a9b0a9a16b29532cf9a6dd28b14.webp,assets/65c3e1a4c1ff35129179e481d8cfb40c.webp,assets/577bf88a2025da52bc2ee1a0fc89f6a5.webp,assets/3d00d1f687eb32d93df8eba3c6550004.webp,assets/0c747c1cbd6177215902da463c7eae2f.webp,assets/530c5719dbc8d38de9ff33be7d963977.webp,assets/deb5a074296da02ae920916715576cdf.webp,assets/4a0b115e2609760c5173ca069520c549.webp,assets/5a56252a54a4f762b7c73b6c6cdc8273.webp,assets/70736721c5321ef38c62caaefb8d0c20.webp,assets/967c639a19126702ac5d67870c6faba1.webp,assets/78d19f4399358862052bbf3779cfc08f.webp,assets/23d0e2b86e0863e4293f1a60e89692d0.webp,assets/45d2ba3418489ce71eb876fa2a0ac75a.webp,assets/a89b9bc5c86589149bed276fa07be89a.webp,assets/c72df6e77ed0843aaa82825699ec01fb.webp,assets/f9e06ad2f9fd5920156be0fa639e1f55.webp,assets/520000ab47880b52f4371a911f750e8f.webp,assets/2f1b13acacaf20777f9220fc95168ef2.webp,assets/3ec78a58a8f1be4327b7659e01df24e8.webp,assets/ef93faf833cf16819de31cb578bee517.webp,assets/b5a445f72b8cdda669f06cf1f4d59196.webp,assets/2e3f2cd86fa9c2a01ceb09e4d102b9d5.webp,assets/1a68f54231c96929d6ad74e675f992fd.webp,assets/1abb648881751e740224804da03c7b9b.webp,assets/7393f8c5375d1cca2b05b07894d3f329.webp,assets/71bcb5a263c82091608bf4a816c0a4fb.webp,assets/dbc48799a13d793c9c64f360e482a852.webp,assets/5dc0ea780f849ffa59dee4021165fed6.webp,assets/dfb17d5c4aff8ce1ff725c7b3b9d9da9.webp,assets/351c62fe9a7b8a157bd4cd964ab217c1.webp,assets/ecfe4d9795068177d86b18b57cd57745.webp,assets/ba096dfd26de5fdd808b1ae8661d7e3c.webp,assets/0f082042826763cf548272faa793dabd.webp,assets/e0d121c43d8dad180bfc9b18ca80e41a.webp,assets/74b9ced14f44c2d7840d7b2c80058d75.webp,assets/f7123d91c4fdd2c638b58a01cd6d48d1.webp,assets/e386a32531e94715f205d58f89c840f5.webp,assets/4ec65efff11d1f52e41d8f3c16c06ed5.webp,assets/6e7dfc29b0d2091086b06972766db176.webp,assets/e7864eac64feb3590bb66dc33f8198de.webp,assets/9f0942638d46b9d19f61d3e63df44bbd.webp,assets/05148ca0e0be2340c69f31902712e986.webp,assets/43ec528df8beb16ec72972f8e4036034.webp,assets/ad1b5997d6b2882d75754587ceaee2ac.webp,assets/0ebcf63d92cc2cfa8bbcb35530ea900d.webp"></canvas></div>
+<div class="rz-grain rz-bikegrain"></div>
+<div data-zscrim="1" class="rz-zscrim"></div>
+<div data-zword="1" class="rz-zword" aria-hidden="true"><span data-zw="1"></span><span style="color: #C60000">.</span></div>
+
+<div data-cutcopy="1" class="rz-cutcopy">
+<div style="font-size: clamp(12px, .9vw, 16px); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">The rider</div>
+<h2 style="margin: 0; font-size: clamp(34px, 4.2vw, 84px); font-weight: 800; letter-spacing: -.045em; line-height: .94">Led from<br>the saddle<span style="color: #C60000">.</span></h2>
+</div>
+<p data-cutnote="1" class="rz-cutnote">Reda Gadallah rides. Redz works the same way: read the road, pick a line, commit to it.</p>
+<div class="rz-grain"></div>
+</div>
+</section>
+
+<section id="services" class="rz-track" data-scene="services" data-poster="0.12" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 3.2))">
+<div class="rz-stage" data-stage="1" style="background: var(--rz-bg2)">
+<div class="rz-glow"></div>
+<div class="rz-3d" data-world="1" style="transform: translate3d(-22vw, 0, 0) scale(1.5) rotateX(-16deg) rotateY(-24deg)">
+<div data-shadow="1" style="position: absolute; left: -330px; top: -330px; width: 660px; height: 660px; background: radial-gradient(closest-side, var(--rz-shade), transparent); transform: translateY(150px) rotateX(90deg)"></div>
+<div class="rz-cube rz-thin" data-cube="r" style="transform: rotateY(0deg) translateZ(150px)">
+<div class="rz-p rz-kr" data-nm="0,0,1,1" style="transform: translateZ(40px)"></div>
+<div class="rz-p rz-krb" data-nm="0,0,-1,1" style="transform: rotateY(180deg) translateZ(40px)"></div>
+<div class="rz-w" data-nm="0,1,0,1" style="width: 111.21px; transform: translate3d(0px, 200px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0.83,-0.55,0,0.45" style="width: 102.47px; transform: translate3d(111.21px, 200px, 40.3px) rotateZ(-123.46deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,0.45" style="width: 12.93px; transform: translate3d(54.71px, 114.52px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-0.83,0.55,0,0.45" style="width: 102.47px; transform: translate3d(67.64px, 114.52px, 40.3px) rotateZ(56.54deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,1" style="width: 75.86px; transform: translate3d(124.14px, 200px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 83.87px; transform: translate3d(200px, 200px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,0.45" style="width: 38.56px; transform: translate3d(200px, 116.13px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 10.48px; transform: translate3d(161.44px, 116.13px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,0.45" style="width: 38.56px; transform: translate3d(161.44px, 105.64px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 105.64px; transform: translate3d(200px, 105.64px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,1" style="width: 200px; transform: translate3d(200px, 0px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,1" style="width: 200px; transform: translate3d(0px, 0px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,0.54" style="width: 10.48px; transform: translate3d(56.5px, 58.06px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,0.45" style="width: 96.86px; transform: translate3d(56.5px, 47.58px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,0.54" style="width: 10.48px; transform: translate3d(153.36px, 47.58px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,0.45" style="width: 96.86px; transform: translate3d(153.36px, 58.06px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+</div>
+<div class="rz-cube rz-thin" data-cube="e" style="transform: rotateY(90deg) translateZ(150px)">
+<div class="rz-p rz-ke" data-nm="0,0,1,1" style="transform: translateZ(40px)"></div>
+<div class="rz-p rz-keb" data-nm="0,0,-1,1" style="transform: rotateY(180deg) translateZ(40px)"></div>
+<div class="rz-w" data-nm="0,1,0,1" style="width: 200px; transform: translate3d(0px, 200px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 59.68px; transform: translate3d(200px, 200px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,0.45" style="width: 145.29px; transform: translate3d(200px, 140.32px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 10.48px; transform: translate3d(54.71px, 140.32px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,0.45" style="width: 113px; transform: translate3d(54.71px, 129.84px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 59.68px; transform: translate3d(167.71px, 129.84px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,0.45" style="width: 113px; transform: translate3d(167.71px, 70.16px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 10.48px; transform: translate3d(54.71px, 70.16px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,0.45" style="width: 145.29px; transform: translate3d(54.71px, 59.68px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 59.68px; transform: translate3d(200px, 59.68px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,1" style="width: 200px; transform: translate3d(200px, 0px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,1" style="width: 200px; transform: translate3d(0px, 0px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+</div>
+<div class="rz-cube rz-thin" data-cube="d" style="transform: rotateY(180deg) translateZ(150px)">
+<div class="rz-p rz-kd" data-nm="0,0,1,1" style="transform: translateZ(40px)"></div>
+<div class="rz-p rz-kdb" data-nm="0,0,-1,1" style="transform: rotateY(180deg) translateZ(40px)"></div>
+<div class="rz-w" data-nm="0,1,0,1" style="width: 145.29px; transform: translate3d(0px, 200px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0.67,0.74,0,1" style="width: 73.57px; transform: translate3d(145.29px, 200px, 40.3px) rotateZ(-41.96deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 101.61px; transform: translate3d(200px, 150.81px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0.67,-0.74,0,1" style="width: 73.57px; transform: translate3d(200px, 49.19px, 40.3px) rotateZ(-138.04deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,1" style="width: 145.29px; transform: translate3d(145.29px, 0px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,1" style="width: 200px; transform: translate3d(0px, 0px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,0.45" style="width: 116.13px; transform: translate3d(91.03px, 158.06px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,1,0,0.56" style="width: 11.66px; transform: translate3d(91.03px, 41.93px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,0.45" style="width: 116.13px; transform: translate3d(102.69px, 41.93px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,0.56" style="width: 11.66px; transform: translate3d(102.69px, 158.06px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+</div>
+<div class="rz-cube rz-thin" data-cube="z" style="transform: rotateY(270deg) translateZ(150px)">
+<div class="rz-p rz-kz" data-nm="0,0,1,1" style="transform: translateZ(40px)"></div>
+<div class="rz-p rz-kzb" data-nm="0,0,-1,1" style="transform: rotateY(180deg) translateZ(40px)"></div>
+<div class="rz-w" data-nm="0,1,0,1" style="width: 200px; transform: translate3d(0px, 200px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 87.5px; transform: translate3d(200px, 200px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-0.31,-0.95,0,0.45" style="width: 161.56px; transform: translate3d(200px, 112.5px, 40.3px) rotateZ(161.67deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,0.48" style="width: 10.96px; transform: translate3d(46.64px, 163.31px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0.31,0.95,0,0.45" style="width: 161.56px; transform: translate3d(46.64px, 152.34px, 40.3px) rotateZ(-18.33deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="1,0,0,1" style="width: 101.54px; transform: translate3d(200px, 101.54px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0,-1,0,1" style="width: 200px; transform: translate3d(200px, 0px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,1" style="width: 87.5px; transform: translate3d(0px, 0px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="0.32,0.95,0,0.45" style="width: 159.86px; transform: translate3d(0px, 87.5px, 40.3px) rotateZ(-18.53deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,0.48" style="width: 10.96px; transform: translate3d(151.57px, 36.69px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-0.32,-0.95,0,0.45" style="width: 159.86px; transform: translate3d(151.57px, 47.65px, 40.3px) rotateZ(161.47deg) rotateX(-90deg)"></div>
+<div class="rz-w" data-nm="-1,0,0,1" style="width: 101.54px; transform: translate3d(0px, 98.46px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
+</div>
+</div>
+<div class="rz-col" style="z-index: 5">
+<div data-io="-0.5 0 2 3" style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 26px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">Services</div>
+<h2 style="margin: 0; font-size: clamp(28px, 3.3vw, 50px); font-weight: 700; letter-spacing: -.035em; line-height: 1">Four letters. One powerful presence.</h2>
+</div>
+<div data-row="0" data-on="1" style="position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--rz-line)">
+<div class="rz-bar" style="position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #C60000"></div>
+<div style="padding-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--rz-red-t)">R — 01</div>
+<div><div style="font-size: clamp(21px, 2.1vw, 30px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1">Brand building</div><div class="rz-hide-s" style="margin-top: 6px; font-size: 16px; line-height: 1.4; color: var(--rz-mute)">Brands built to stand out.</div></div>
+</div>
+<div data-row="1" style="position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--rz-line)">
+<div class="rz-bar" style="position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #C60000"></div>
+<div style="padding-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--rz-red-t)">E — 02</div>
+<div><div style="font-size: clamp(21px, 2.1vw, 30px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1">Marketing &amp; PR strategy</div><div class="rz-hide-s" style="margin-top: 6px; font-size: 16px; line-height: 1.4; color: var(--rz-mute)">Getting it heard by the right people.</div></div>
+</div>
+<div data-row="2" style="position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--rz-line)">
+<div class="rz-bar" style="position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #C60000"></div>
+<div style="padding-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--rz-red-t)">D — 03</div>
+<div><div style="font-size: clamp(21px, 2.1vw, 30px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1">Financial sector</div><div class="rz-hide-s" style="margin-top: 6px; font-size: 16px; line-height: 1.4; color: var(--rz-mute)">Specialist knowledge of the financial sector.</div></div>
+</div>
+<div data-row="3" style="position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--rz-line); border-bottom: 1px solid var(--rz-line)">
+<div class="rz-bar" style="position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #C60000"></div>
+<div style="padding-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--rz-red-t)">Z — 04</div>
+<div><div style="font-size: clamp(21px, 2.1vw, 30px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1">Event planning</div><div class="rz-hide-s" style="margin-top: 6px; font-size: 16px; line-height: 1.4; color: var(--rz-mute)">Bringing the brand into the room.</div></div>
+</div>
+</div>
+<div class="rz-grain"></div>
+</div>
+</section>
+
+<section id="language" class="rz-track" data-scene="language" data-poster="0.52" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 2.6))">
+<div class="rz-stage" data-stage="1" style="background: var(--rz-bg)">
+<div class="rz-3d" data-world="1" style="transform: scale(1.5) rotateX(40deg) rotateZ(-20deg)">
+
+<div class="rz-tile" data-tile="0" style="left: -635px; top: -395px">
+<div class="rz-f rz-r"></div>
+<div class="rz-f rz-bk rz-d"></div>
+</div>
+
+<div class="rz-tile" data-tile="1" style="left: -475px; top: -395px">
+<div class="rz-f rz-e"></div>
+<div class="rz-f rz-bk rz-e rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="2" style="left: -315px; top: -395px">
+<div class="rz-f "></div>
+<div class="rz-f rz-bk rz-r rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="3" style="left: -155px; top: -395px">
+<div class="rz-f rz-z"></div>
+<div class="rz-f rz-bk rz-z"></div>
+</div>
+
+<div class="rz-tile" data-tile="4" style="left: 5px; top: -395px">
+<div class="rz-f rz-r"></div>
+<div class="rz-f rz-bk rz-d rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="5" style="left: 165px; top: -395px">
+<div class="rz-f rz-e"></div>
+<div class="rz-f rz-bk rz-cm"></div>
+</div>
+
+<div class="rz-tile" data-tile="6" style="left: 325px; top: -395px">
+<div class="rz-f rz-d"></div>
+<div class="rz-f rz-bk rz-r"></div>
+</div>
+
+<div class="rz-tile" data-tile="7" style="left: 485px; top: -395px">
+<div class="rz-f rz-z"></div>
+<div class="rz-f rz-bk rz-z rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="8" style="left: -635px; top: -235px">
+<div class="rz-f rz-z"></div>
+<div class="rz-f rz-bk rz-z rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="9" style="left: -475px; top: -235px">
+<div class="rz-f rz-r"></div>
+<div class="rz-f rz-bk rz-d rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="10" style="left: -315px; top: -235px">
+<div class="rz-f rz-e"></div>
+<div class="rz-f rz-bk rz-e"></div>
+</div>
+
+<div class="rz-tile" data-tile="11" style="left: -155px; top: -235px">
+<div class="rz-f rz-cf"></div>
+<div class="rz-f rz-bk rz-r rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="12" style="left: 5px; top: -235px">
+<div class="rz-f rz-z"></div>
+<div class="rz-f rz-bk rz-z rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="13" style="left: 165px; top: -235px">
+<div class="rz-f rz-r"></div>
+<div class="rz-f rz-bk rz-d"></div>
+</div>
+
+<div class="rz-tile" data-tile="14" style="left: 325px; top: -235px">
+<div class="rz-f rz-e"></div>
+<div class="rz-f rz-bk "></div>
+</div>
+
+<div class="rz-tile" data-tile="15" style="left: 485px; top: -235px">
+<div class="rz-f rz-d"></div>
+<div class="rz-f rz-bk rz-r rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="16" style="left: -635px; top: -75px">
+<div class="rz-f rz-d"></div>
+<div class="rz-f rz-bk rz-r rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="17" style="left: -475px; top: -75px">
+<div class="rz-f rz-z"></div>
+<div class="rz-f rz-bk rz-z"></div>
+</div>
+
+<div class="rz-tile" data-tile="18" style="left: -315px; top: -75px">
+<div class="rz-f rz-r"></div>
+<div class="rz-f rz-bk rz-d rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="19" style="left: -155px; top: -75px">
+<div class="rz-f rz-e"></div>
+<div class="rz-f rz-bk rz-e rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="20" style="left: 5px; top: -75px">
+<div class="rz-f "></div>
+<div class="rz-f rz-bk rz-r"></div>
+</div>
+
+<div class="rz-tile" data-tile="21" style="left: 165px; top: -75px">
+<div class="rz-f rz-z"></div>
+<div class="rz-f rz-bk rz-z rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="22" style="left: 325px; top: -75px">
+<div class="rz-f rz-r"></div>
+<div class="rz-f rz-bk rz-d rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="23" style="left: 485px; top: -75px">
+<div class="rz-f rz-e"></div>
+<div class="rz-f rz-bk rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="24" style="left: -635px; top: 85px">
+<div class="rz-f rz-e"></div>
+<div class="rz-f rz-bk rz-e"></div>
+</div>
+
+<div class="rz-tile" data-tile="25" style="left: -475px; top: 85px">
+<div class="rz-f rz-d"></div>
+<div class="rz-f rz-bk rz-r rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="26" style="left: -315px; top: 85px">
+<div class="rz-f rz-z"></div>
+<div class="rz-f rz-bk rz-z rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="27" style="left: -155px; top: 85px">
+<div class="rz-f rz-r"></div>
+<div class="rz-f rz-bk rz-d"></div>
+</div>
+
+<div class="rz-tile" data-tile="28" style="left: 5px; top: 85px">
+<div class="rz-f rz-e"></div>
+<div class="rz-f rz-bk rz-e rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="29" style="left: 165px; top: 85px">
+<div class="rz-f rz-cm"></div>
+<div class="rz-f rz-bk rz-r rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="30" style="left: 325px; top: 85px">
+<div class="rz-f rz-z"></div>
+<div class="rz-f rz-bk rz-z"></div>
+</div>
+
+<div class="rz-tile" data-tile="31" style="left: 485px; top: 85px">
+<div class="rz-f rz-r"></div>
+<div class="rz-f rz-bk rz-d rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="32" style="left: -635px; top: 245px">
+<div class="rz-f rz-r"></div>
+<div class="rz-f rz-bk "></div>
+</div>
+
+<div class="rz-tile" data-tile="33" style="left: -475px; top: 245px">
+<div class="rz-f rz-e"></div>
+<div class="rz-f rz-bk rz-e rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="34" style="left: -315px; top: 245px">
+<div class="rz-f rz-d"></div>
+<div class="rz-f rz-bk rz-r"></div>
+</div>
+
+<div class="rz-tile" data-tile="35" style="left: -155px; top: 245px">
+<div class="rz-f rz-z"></div>
+<div class="rz-f rz-bk rz-z rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="36" style="left: 5px; top: 245px">
+<div class="rz-f rz-r"></div>
+<div class="rz-f rz-bk rz-d rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="37" style="left: 165px; top: 245px">
+<div class="rz-f rz-e"></div>
+<div class="rz-f rz-bk rz-e"></div>
+</div>
+
+<div class="rz-tile" data-tile="38" style="left: 325px; top: 245px">
+<div class="rz-f "></div>
+<div class="rz-f rz-bk rz-r rz-cf"></div>
+</div>
+
+<div class="rz-tile" data-tile="39" style="left: 485px; top: 245px">
+<div class="rz-f rz-z"></div>
+<div class="rz-f rz-bk rz-z rz-cf"></div>
+</div>
+
+</div>
+<div data-io="-0.4 0 2 3" style="position: absolute; z-index: 5; left: clamp(20px, 5.5vw, 88px); bottom: clamp(40px, 6vw, 72px); width: min(84vw, 560px); box-sizing: border-box; padding: clamp(22px, 2.6vw, 36px); background: #C60000; color: #F3F0E9; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.28)">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase">The visual language</div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 54px); font-weight: 600; letter-spacing: -.035em; line-height: 1.02">One module. Repeated, scaled, rearranged.</h2>
+</div>
+<div class="rz-grain"></div>
+</div>
+</section>
+
+<section id="work" class="rz-track" data-scene="work" data-poster="0" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 3.4))">
+<div class="rz-stage" data-stage="1" style="background: var(--rz-bg2)">
+<div class="rz-glow"></div>
+<div data-io="-0.5 0 2 3" style="position: absolute; z-index: 5; left: clamp(20px, 5.5vw, 88px); top: clamp(104px, 9vw, 128px); display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">Identity in use</div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 54px); font-weight: 700; letter-spacing: -.035em; line-height: 1">The Block, applied.</h2>
+</div>
+<div class="rz-3d" data-world="1" style="top: 54%; transform: translateZ(-440px) rotateX(-6deg)">
+<figure data-card="0" style="position: absolute; left: -230px; top: -160px; width: 460px; height: 320px; margin: 0; overflow: hidden; backface-visibility: hidden; background: #E9E7E2; transform: rotateY(0deg) translateZ(440px)"><img src="assets/e91dc3ecb840f5f14c5b43db863ecc0c.jpg" alt="A monumental red block on warm paper, cut by one diagonal slit; bright light pours out of the slit and runs across the floor" style="display: block; width: 100%; height: 100%; object-fit: cover"><div data-dim="1" style="position: absolute; inset: 0; background: #0E0E0E; opacity: 0"></div></figure>
+<figure data-card="1" style="position: absolute; left: -230px; top: -160px; width: 460px; height: 320px; margin: 0; overflow: hidden; backface-visibility: hidden; background: #E9E7E2; transform: rotateY(60deg) translateZ(440px)"><img src="assets/29c7601405f962df0ee0afbd342f1d75.jpg" alt="A wall of black slit blocks with one red slit block pushed forward out of the wall" style="display: block; width: 100%; height: 100%; object-fit: cover"><div data-dim="1" style="position: absolute; inset: 0; background: #0E0E0E; opacity: 0"></div></figure>
+<figure data-card="2" style="position: absolute; left: -230px; top: -160px; width: 460px; height: 320px; margin: 0; overflow: hidden; backface-visibility: hidden; background: #E9E7E2; transform: rotateY(120deg) translateZ(440px)"><img src="assets/af66408fcdb27ca00d0a16878c873449.jpg" alt="A row of red slabs falling like dominoes, frozen mid-fall, the last ones still standing" style="display: block; width: 100%; height: 100%; object-fit: cover"><div data-dim="1" style="position: absolute; inset: 0; background: #0E0E0E; opacity: 0"></div></figure>
+<figure data-card="3" style="position: absolute; left: -230px; top: -160px; width: 460px; height: 320px; margin: 0; overflow: hidden; backface-visibility: hidden; background: #E9E7E2; transform: rotateY(180deg) translateZ(440px)"><img src="assets/b37ef979873ac60bbc23d23569b5e9be.jpg" alt="A dark grid of black blocks with one tall red block rising out of it" style="display: block; width: 100%; height: 100%; object-fit: cover"><div data-dim="1" style="position: absolute; inset: 0; background: #0E0E0E; opacity: 0"></div></figure>
+<figure data-card="4" style="position: absolute; left: -230px; top: -160px; width: 460px; height: 320px; margin: 0; overflow: hidden; backface-visibility: hidden; background: #E9E7E2; transform: rotateY(240deg) translateZ(440px)"><img src="assets/7c1d9000991543e4e25d3a883858cc14.jpg" alt="Two massive red halves of a block, split by a narrow gap with light streaming through it" style="display: block; width: 100%; height: 100%; object-fit: cover"><div data-dim="1" style="position: absolute; inset: 0; background: #0E0E0E; opacity: 0"></div></figure>
+<figure data-card="5" style="position: absolute; left: -230px; top: -160px; width: 460px; height: 320px; margin: 0; overflow: hidden; backface-visibility: hidden; background: #E9E7E2; transform: rotateY(300deg) translateZ(440px)"><img src="assets/287036a5e4a137d7bf56f4357f40021c.jpg" alt="Red blocks with glowing diagonal slits laid in a line like road markings, vanishing to the horizon" style="display: block; width: 100%; height: 100%; object-fit: cover"><div data-dim="1" style="position: absolute; inset: 0; background: #0E0E0E; opacity: 0"></div></figure>
+</div>
+<div style="position: absolute; z-index: 5; left: clamp(20px, 5.5vw, 88px); right: clamp(20px, 5.5vw, 88px); bottom: clamp(32px, 4vw, 52px); height: 28px; font-size: 16px; font-weight: 500">
+<div data-cap="0" style="position: absolute; inset: 0; display: flex; justify-content: space-between; gap: 16px"><span>Signal — one clear idea that cuts through</span><span style="color: var(--rz-mute)">01 / 06</span></div>
+<div data-cap="1" style="position: absolute; inset: 0; display: flex; justify-content: space-between; gap: 16px; opacity: 0"><span>Voice — a step out of line</span><span style="color: var(--rz-mute)">02 / 06</span></div>
+<div data-cap="2" style="position: absolute; inset: 0; display: flex; justify-content: space-between; gap: 16px; opacity: 0"><span>Momentum — one move that starts the next</span><span style="color: var(--rz-mute)">03 / 06</span></div>
+<div data-cap="3" style="position: absolute; inset: 0; display: flex; justify-content: space-between; gap: 16px; opacity: 0"><span>Stand out — rising above the grid</span><span style="color: var(--rz-mute)">04 / 06</span></div>
+<div data-cap="4" style="position: absolute; inset: 0; display: flex; justify-content: space-between; gap: 16px; opacity: 0"><span>Opening — making room for the light</span><span style="color: var(--rz-mute)">05 / 06</span></div>
+<div data-cap="5" style="position: absolute; inset: 0; display: flex; justify-content: space-between; gap: 16px; opacity: 0"><span>The road — the long way, block by block</span><span style="color: var(--rz-mute)">06 / 06</span></div>
+</div>
+<div class="rz-grain"></div>
+</div>
+</section>
+
+<section id="film" data-scene="film" data-poster="0" style="position: relative; overflow: hidden; background: var(--rz-bg); color: var(--rz-fg); padding: clamp(64px, 7vw, 120px) 0">
+<div data-film="1" style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden">
+<canvas data-fcv="1" role="img" aria-label="The Redz Communication identity film: ideas become messages, one idea finds many voices, and the cuts make the Redz mark. Make your mark." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+</div>
+<div class="rz-grain"></div>
+</section>
+
+<section id="contact" class="rz-track" data-scene="contact" data-poster="1" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 1.8))">
+<div class="rz-stage" data-stage="1" style="background: var(--rz-bg)">
+<div data-io="-0.4 0.1 2 3" class="rz-cta" style="position: absolute; z-index: 5; left: clamp(20px, 5.5vw, 88px); bottom: clamp(124px, 11vw, 150px); width: min(88vw, max(44vw, 300px)); display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">Contact</div>
+<h2 style="margin: 0; font-size: clamp(42px, 6.4vw, 104px); font-weight: 700; letter-spacing: -.04em; line-height: .94">Make your mark.</h2>
+<p style="margin: 0; max-width: 420px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--rz-mute)">Tell us what your brand has to say. We will help it stand out.</p>
+<a href="#contact" style="display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 999px; background: #C60000; color: #F3F0E9; text-decoration: none; font-size: 16px; font-weight: 600">Start a conversation</a>
+</div>
+<div style="position: absolute; z-index: 5; left: clamp(20px, 5.5vw, 88px); right: clamp(20px, 5.5vw, 88px); bottom: 0; box-sizing: border-box; padding: 18px 0 22px; border-top: 1px solid var(--rz-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; font-size: 14px; color: var(--rz-mute)">
+<span>© 2026 <span style="color: var(--rz-red-t); font-weight: 600">The Redz Communications</span></span>
+<span>Fifth Settlement, Cairo, Egypt</span>
+<span style="flex-basis: 100%; font-size: 12px; opacity: .8">Motorcycle model: <a href="https://sketchfab.com/3d-models/harley-davidson-flhrxs-road-king-special-881433de7df245b3bc435360bb5006a9">Road King Special</a> by everhard, CC BY 4.0, recoloured.</span>
+</div>
+<div class="rz-grain"></div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script>
+class DCLogic { constructor(props) { this.props = props; this.state = {}; } setState(o) { Object.assign(this.state, o); window.__rzApply && window.__rzApply(); } }
+class Component extends DCLogic {
+  _isDark() {
+    const s = this.state && this.state.dark;
+    return s == null ? (this.props.mode ?? 'light') === 'dark' : s;
+  }
+  renderVals() {
+    if (!this._h) {
+      this._h = {
+        setRoot: (el) => { if (el) this._root = el; },
+        toggle: () => { this.setState({ dark: !this._isDark() }); this._dirty = 12; },
+      };
+      const L = ['rz-r', 'rz-e', 'rz-d', 'rz-z'];
+      const solidA = { 2: '', 11: 'rz-cf', 20: '', 29: 'rz-cm', 38: '' };
+      const solidB = { 5: 'rz-cm', 14: '', 23: 'rz-cf', 32: '' };
+      this._tiles = [];
+      for (let i = 0; i < 40; i++) {
+        const c = i % 8, r = (i - c) / 8;
+        this._tiles.push({
+          i: String(i), x: (c - 4) * 160 + 5, y: (r - 2.5) * 160 + 5,
+          a: i in solidA ? solidA[i] : L[(c + r * 3) % 4],
+          b: i in solidB ? solidB[i] : L[(c * 3 + r + 2) % 4] + ((c + r) % 3 ? ' rz-cf' : ''),
+        });
+      }
+    }
+    const dark = this._isDark();
+    const g = Math.max(0, Math.min(100, this.props.grain ?? 28)) / 100;
+    return {
+      theme: dark ? 'dark' : 'light', modeLabel: dark ? 'Light' : 'Dark',
+      modeAria: dark ? 'Switch to light mode' : 'Switch to dark mode',
+      grainO: String(g), setRoot: this._h.setRoot, toggle: this._h.toggle,
+      tiles: this._tiles,
+    };
+  }
+  componentDidMount() {
+    const cl = (v, a, b) => (v < a ? a : v > b ? b : v);
+    this.U = {
+      cl, lerp: (a, b, t) => a + (b - a) * t,
+      ss: (a, b, v) => { if (a === b) return v >= a ? 1 : 0; const t = cl((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); },
+      eio: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+      eo: (t) => 1 - Math.pow(1 - t, 3),
+      back: (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2),
+    };
+    this._on = true; this._n = 0; this._miss = 0; this._dirty = 12; this._ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+    this._mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this._move = (e) => { this._ptr.tx = (e.clientX / window.innerWidth - 0.5) * 2; this._ptr.ty = (e.clientY / window.innerHeight - 0.5) * 2; };
+    this._poke = () => { this._dirty = 12; };
+    window.addEventListener('pointermove', this._move, { passive: true });
+    window.addEventListener('resize', this._poke);
+    if (this._mq.addEventListener) this._mq.addEventListener('change', this._poke);
+    const loop = (t) => { if (!this._on) return; try { this._frame(t / 1000); } catch (e) { if (!this._err) { this._err = 1; console.error(e); } } this._raf = requestAnimationFrame(loop); };
+    this._raf = requestAnimationFrame(loop);
+  }
+  componentDidUpdate() { this._dirty = 12; }
+  componentWillUnmount() {
+    this._on = false; cancelAnimationFrame(this._raf);
+    window.removeEventListener('pointermove', this._move); window.removeEventListener('resize', this._poke);
+    if (this._mq && this._mq.removeEventListener) this._mq.removeEventListener('change', this._poke);
+  }
+  _set(el, prop, v) { if (el && el['_' + prop] !== v) { el['_' + prop] = v; el.style[prop] = v; } }
+  _attr(el, k, v) { if (el && el['__' + k] !== v) { el['__' + k] = v; el.setAttribute(k, v); } }
+  _rot(rx, ry, rz) {
+    const D = Math.PI / 180, a = rx * D, b = ry * D, c = rz * D;
+    const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cc = Math.cos(c), sc = Math.sin(c);
+    const y = [cb * cc, -cb * sc, sb, sc, cc, 0, -sb * cc, sb * sc, cb];
+    return [y[0], y[1], y[2], ca * y[3] - sa * y[6], ca * y[4] - sa * y[7], ca * y[5] - sa * y[8], sa * y[3] + ca * y[6], sa * y[4] + ca * y[7], sa * y[5] + ca * y[8]];
+  }
+  _mul(a, b) {
+    const o = [];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) o.push(a[r * 3] * b[c] + a[r * 3 + 1] * b[3 + c] + a[r * 3 + 2] * b[6 + c]);
+    return o;
+  }
+  _light(cube, m) {
+    const fx = this._fx == null ? 1 : this._fx, B = [-0.33, -0.72, 0.61], M = this._L || B;
+    let lx = B[0] + (M[0] - B[0]) * fx, ly = B[1] + (M[1] - B[1]) * fx, lz = B[2] + (M[2] - B[2]) * fx;
+    if (fx > 0) { const ln = Math.hypot(lx, ly, lz); lx /= ln; ly /= ln; lz /= ln; }
+    const hn = Math.hypot(lx, ly, lz + 1), hx = lx / hn, hy = ly / hn, hz = (lz + 1) / hn;   // half way between the light and the viewer
+    const dx = m[0] * lx + m[3] * ly + m[6] * lz, dy = m[1] * lx + m[4] * ly + m[7] * lz, dz = m[2] * lx + m[5] * ly + m[8] * lz;
+    const ex = m[0] * hx + m[3] * hy + m[6] * hz, ey = m[1] * hx + m[4] * hy + m[7] * hz, ez = m[2] * hx + m[5] * hy + m[8] * hz;
+    const sh = (0.22 * fx).toFixed(3);
+    if (cube._sh !== sh) { cube._sh = sh; cube.el.style.setProperty('--sh', sh); }
+    for (const pt of cube.parts) {
+      const n = pt.n, v = n[0] * dx + n[1] * dy + n[2] * dz, s = (v > 0 ? 0.66 + 0.56 * v : 0.66 + 0.3 * v) * n[3];
+      const sp = fx > 0 ? fx * n[3] * 0.7 * Math.pow(Math.max(0, n[0] * ex + n[1] * ey + n[2] * ez), 20) : 0;
+      const side = n[2] ? 1 : 0.56;                         // the extruded sides sit in a deeper red than the faces
+      let r = Math.min(255, 198 * s) * side, g = (s > 1 ? (s - 1) * 150 : 0) * side;
+      r += (255 - r) * sp * side; g += (228 - g) * sp * 0.8 * side;
+      r = Math.round(r); g = Math.round(g);
+      this._set(pt.el, 'backgroundColor', 'rgb(' + r + ',' + g + ',' + g + ')');
+      // a side seen exactly edge-on only draws a hairline: hide it
+      if (!n[2]) this._set(pt.el, 'visibility', Math.abs(n[0] * m[6] + n[1] * m[7]) < 0.035 ? 'hidden' : 'visible');
+      if (n[2] && fx > 0) { const zf = ez * n[2]; if (zf > 0.05) this._set(pt.el, 'backgroundPosition', Math.max(-45, Math.min(145, 50 - 90 * (ex * n[2]) / Math.max(0.25, zf))).toFixed(1) + '% 0'); }
+    }
+  }
+  _cube(cube, x, y, z, rx, ry, rz, wm) {
+    this._set(cube.el, 'transform', 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,' + z.toFixed(2) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg)');
+    this._light(cube, this._mul(wm, this._rot(rx, ry, rz)));
+  }
+  _collect(root) {
+    const all = (el, q) => Array.prototype.slice.call(el.querySelectorAll(q));
+    this._nav = root.querySelector('[data-nav]');
+    // each side runs 0.6px past both ends, so neighbouring sides overlap and no background shows through the corners
+    all(root, '.rz-w').forEach((w) => {
+      if (/translateX\(-0\.6px\)$/.test(w.style.transform)) return;
+      w.style.width = ((parseFloat(w.style.width) || 0) + 1.2).toFixed(2) + 'px';
+      w.style.transform += ' translateX(-0.6px)';
+    });
+    this._scenes = all(root, '[data-scene]').map((el) => ({
+      el, name: el.getAttribute('data-scene'), poster: parseFloat(el.getAttribute('data-poster')) || 0,
+      stage: el.querySelector('[data-stage]'), glow: el.querySelector('.rz-glow'), world: el.querySelector('[data-world]'),
+      cubes: all(el, '[data-cube]').map((c) => ({ el: c, parts: all(c, '[data-nm]').map((n) => ({ el: n, n: n.getAttribute('data-nm').split(',').map(Number) })) })),
+      io: all(el, '[data-io]').map((n) => ({ el: n, v: n.getAttribute('data-io').split(/\s+/).map(Number) })),
+      hv: all(el, '[data-hv]'), lock: all(el, '[data-lock]'), shadow: el.querySelector('[data-shadow]'), flood: el.querySelector('[data-flood]'),
+      doors: all(el, '[data-door]'), tilt: el.querySelector('[data-tilt]'), lit: el.querySelector('[data-lit]'), rows: all(el, '[data-row]'),
+      bike: (this._bikeLoad(el.querySelector('[data-bkc]')), el.querySelector('[data-bike]')), bkc: el.querySelector('[data-bkc]'), prog: el.querySelector('[data-prog]'), halves: all(el, '[data-half]'), zword: el.querySelector('[data-zword]'), zw: el.querySelector('[data-zw]'), zscrim: el.querySelector('[data-zscrim]'), cutcopy: el.querySelector('[data-cutcopy]'), cutnote: el.querySelector('[data-cutnote]'),
+      wrow: el.querySelector('[data-wrow]'), wds: all(el, '[data-wd]').map((n) => ({ el: n, s: n.querySelector('[data-ws]'), o: n.querySelector('.rz-ol') })), wdi: all(el, '[data-wdi]'),
+      kl: all(el, '[data-kl]').map((n) => ({ el: n, v: n.getAttribute('data-kl').split(/\s+/).map(Number) })),
+      tiles: all(el, '[data-tile]'), cards: all(el, '[data-card]').map((c) => ({ el: c, dim: c.querySelector('[data-dim]') })), caps: all(el, '[data-cap]'),
+    }));
+  }
+  _frame(t) {
+    const root = this._root && this._root.isConnected ? this._root : document.querySelector('[data-rz-root]');
+    if (!root) return;
+    this._n++;
+    const ih = window.innerHeight, W = root.clientWidth || window.innerWidth;
+    const reduce = this._mq.matches, poster = reduce || ih > 2400, H = poster ? 820 : Math.max(420, ih);
+    if (root.style.getPropertyValue('--rz-vh') !== H + 'px') { root.style.setProperty('--rz-vh', H + 'px'); this._dirty = 12; }
+    const IH = (poster ? H : Math.min(H, ih)) + 'px';   // the height actually on screen, which can be under the 420px floor
+    if (root.style.getPropertyValue('--rz-ih') !== IH) root.style.setProperty('--rz-ih', IH);
+    if (root.style.getPropertyValue('--rz-on') !== (poster ? '0' : '1')) { root.style.setProperty('--rz-on', poster ? '0' : '1'); this._dirty = 12; }
+    if (!this._scenes || this._dirty > 0 || this._n % 90 === 0 || this._scenes.some((s) => !s.el.isConnected)) this._collect(root);
+    this._filmTick(t, ih, root);
+    if (poster && this._dirty <= 0 && this._n % 30) return;
+    const force = this._dirty > 0; if (force) this._dirty--;
+    const p = this._ptr; p.x += (p.tx - p.x) * 0.06; p.y += (p.ty - p.y) * 0.06;
+    const ctx = { W, H, t: poster ? 0 : t, px: poster ? 0 : p.x, py: poster ? 0 : p.y, narrow: W < 760, poster };
+    this._L = [-0.33 + 0.42 * Math.sin(ctx.t * 0.55) + ctx.px * 0.5, -0.72 + 0.14 * Math.cos(ctx.t * 0.4) + ctx.py * 0.3, 0.61];
+    let tone = 'fg', stuck = null;
+    for (const S of this._scenes) {
+      const r = S.el.getBoundingClientRect(), travel = Math.max(1, r.height - H);
+      let pr, q;
+      if (poster) { pr = q = S.poster; } else {
+        if (r.bottom < -40 || r.top > ih + 40) continue;
+        pr = this.U.cl(-r.top / travel, 0, 1); q = pr > 0 ? pr : this.U.cl(1 - r.top / H, 0, 1) - 1;
+        if (pr > 0.04 && pr < 0.96 && S.stage) stuck = Math.abs(S.stage.getBoundingClientRect().top) < 3;
+        if (this._manual && S.stage) this._set(S.stage, 'transform', 'translate3d(0,' + this.U.cl(-r.top, 0, travel).toFixed(1) + 'px,0)');
+      }
+      if (S.glow) this._set(S.glow, 'backgroundPosition', '0 ' + (poster ? 0 : -(r.top > 0 ? r.top : Math.min(0, r.bottom - H))).toFixed(1) + 'px');
+      if (S.glow) this._set(S.glow, 'opacity', (poster ? 1 : this.U.ss(-0.45, 0, q)).toFixed(3));   // fades in, so no hard edge where a section starts
+      const fn = this['_s_' + S.name];
+      const tn = fn ? fn.call(this, S, pr, q, ctx) : null;
+      if (poster ? S.name === 'hero' : (r.top <= 34 && r.bottom > 34)) tone = tn || 'fg';
+      for (const o of S.io) {
+        const a = this.U.ss(o.v[0], o.v[1], q), b = this.U.ss(o.v[2], o.v[3], q), op = a * (1 - b);
+        this._set(o.el, 'opacity', op.toFixed(3));
+        this._set(o.el, 'transform', 'translate3d(0,' + ((1 - a) * 40 - b * 40).toFixed(1) + 'px,0)');
+        this._set(o.el, 'visibility', op < 0.01 ? 'hidden' : 'visible');
+      }
+    }
+    if (!poster && stuck === false && !this._manual && ++this._miss > 4) {
+      this._manual = true; this._scenes.forEach((S) => { if (S.stage) S.stage.style.position = 'relative'; });
+    } else if (stuck) this._miss = 0;
+    if (this._manual && this._nav) this._set(this._nav, 'transform', 'translate3d(0,' + Math.max(0, -root.getBoundingClientRect().top).toFixed(1) + 'px,0)');
+    if (this._tone !== tone || force) {
+      this._tone = tone;
+      if (tone === 'paper') { root.style.setProperty('--rz-nav', '#F3F0E9'); root.style.setProperty('--rz-nav-in', '#C60000'); }
+      else { root.style.removeProperty('--rz-nav'); root.style.removeProperty('--rz-nav-in'); }
+      if (tone === 'plate') { root.style.setProperty('--rz-nav-bg', 'color-mix(in srgb, var(--rz-bg) 38%, transparent)'); root.style.setProperty('--rz-nav-bf', 'blur(18px) saturate(1.25)'); }
+      else { root.style.removeProperty('--rz-nav-bg'); root.style.removeProperty('--rz-nav-bf'); }
+    }
+  }
+  _world(S, s) { this._set(S.world, 'transform', s); }
+  _s_hero(S, p, q, c) {
+    const { ss, lerp, eio, cl } = this.U, { W, H } = c;
+    const b = eio(ss(0.36, 0.72, p)), bell = Math.sin(Math.PI * ss(0, 0.7, p));
+    const k0 = cl(Math.min(W * (c.narrow ? 0.5 : 0.3), H * 0.4) / 411, 0.3, 1.5), k1 = cl(Math.min(W * (c.narrow ? 0.72 : 0.42), H * 0.62) / 411, 0.3, 2.4);
+    // the blocks close to a hair under touching, so no seam shows between them
+    const gp = lerp(105.5, 99.6, eio(ss(0.74, 0.83, p))), gz = eio(ss(0.82, 0.975, p)), g = p >= 0.975 ? 1 : 0;
+    // the zoom lands just right of the centre, on the solid corners of the E and Z, where the red is unbroken
+    const sx = 27, sy = 0;
+    // a real zoom: the on-screen scale of the front faces grows evenly (in steps of ratio) until the solid patch
+    // (x 2..52, y -56..56 around the focus) covers the whole screen; k is the scale that gives it through the perspective
+    const kb = lerp(k0, k1, b), U0 = (1500 * kb) / (1500 - 100 * kb), U1 = Math.max(W / 48, H / 110) * 1.04;
+    const U = U0 * Math.pow(U1 / U0, gz), k = (1500 * U) / (1500 + 100 * U), gc = Math.min(1, gz * 1.7);
+    const ax = lerp(c.narrow ? 0 : W * 0.2, 0, b) - sx * k * gc, ay = lerp(c.narrow ? -H * 0.18 : -H * 0.03, 0, b) + Math.sin(c.t * 0.9) * 7 * (1 - b) - sy * k * gc;
+    const rx = lerp(-24, 0, b) - c.py * 6 * (1 - b);
+    const ry = lerp(-34, 0, b) - 360 * eio(ss(0, 0.6, p)) + (c.px * 10 + Math.sin(c.t * 0.6) * 4) * (1 - b);
+    this._world(S, 'translate3d(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px,0) scale3d(' + k.toFixed(4) + ',' + k.toFixed(4) + ',' + k.toFixed(4) + ') rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)');
+    const wm = this._rot(rx, ry, 0), sgx = [-1, 1, -1, 1], sgy = [-1, -1, 1, 1];
+    this._fx = 1 - b;
+    // the whole mark turns as one; the blocks only breathe apart a little and close up again
+    const sep = 1 + 0.14 * bell * (1 - b);
+    // the mark is a see-through line drawing while it turns; the moment the blocks close up and touch, it turns solid red
+    const wf = p < 0.83;
+    if (S.world && S.world._wf !== wf) { S.world._wf = wf; S.world.classList.toggle('rz-wf', wf); }
+    // the faces are filled with the page's own colour, so they hide the lines behind them; the light behind stays on from the start
+    S.cubes.forEach((cube, i) => this._cube(cube, sgx[i] * gp * sep, sgy[i] * gp * sep, 0, 0, 0, 0, wm));
+    // while the mark turns, the headline steps through four lines: say it, shape it, get it heard, stand out
+    S.hv.forEach((v, i, all) => {
+      const d = p / 0.085 - i, a = i === 0 ? 1 : ss(0, 0.12, d), o = i === all.length - 1 ? 0 : ss(0.86, 0.98, d), op = a * (1 - o);
+      this._set(v, 'opacity', op.toFixed(3));
+      this._set(v, 'visibility', op > 0.002 ? 'visible' : 'hidden');
+      this._set(v, 'transform', 'translate3d(0,' + ((1 - a) * 26 - o * 26).toFixed(1) + 'px,0)');
+    });
+    const lo = (1 - ss(0.01, 0.1, p)).toFixed(3);
+    S.lock.forEach((n) => this._set(n, 'opacity', lo));
+    this._set(S.shadow, 'opacity', (1 - ss(0.04, 0.3, p)).toFixed(3));
+    // the zoom itself fills the screen with red; only once it has, a plain red layer takes over for the hand-off to the next section
+    this._set(S.flood, 'clipPath', 'none');
+    this._set(S.flood, 'visibility', g > 0 ? 'visible' : 'hidden');
+    return gz > 0.7 ? 'paper' : 'fg';
+  }
+  _s_about(S, p, q, c) {
+    const { ss, lerp, eio, eo } = this.U;
+    const e = eo(ss(0.07, 0.2, p)), out = ss(0.5, 0.6, p), on = c.poster ? 1 : ss(0.066, 0.09, p);
+    this._set(S.stage, 'opacity', on.toFixed(3)); this._set(S.stage, 'visibility', on > 0 ? 'visible' : 'hidden');
+    this._set(S.tilt, 'transform', 'perspective(1100px) rotateX(' + lerp(64, 0, e).toFixed(2) + 'deg) translate3d(0,' + (lerp(90, 0, e) - out * 40).toFixed(1) + 'px,0)');
+    this._set(S.tilt, 'opacity', (e * (1 - out)).toFixed(3));
+    this._set(S.lit, 'opacity', lerp(0.3, 1, ss(0.16, 0.36, p)).toFixed(3));
+    const g = ss(0.58, 0.66, p) * 5;
+    this._set(S.base || (S.base = S.el.querySelector('[data-base]')), 'visibility', p < 0.575 ? 'visible' : 'hidden');
+    S.doors.forEach((d, j) => {
+      const o = eio(ss(0.64 + 0.035 * j, 0.885 + 0.035 * j, p)), a = (89.5 * o).toFixed(2);
+      const k = d.getAttribute('data-door');
+      const tr = k === 'tl' ? 'translate(' + -g + 'px,' + -g + 'px) rotateY(' + a + 'deg)' : k === 'tr' ? 'translate(' + g + 'px,' + -g + 'px) rotateX(-' + a + 'deg)'
+        : k === 'br' ? 'translate(' + g + 'px,' + g + 'px) rotateY(-' + a + 'deg)' : 'translate(' + -g + 'px,' + g + 'px) rotateX(' + a + 'deg)';
+      this._set(d, 'transform', tr);
+      this._set(d, 'backgroundColor', 'rgb(' + Math.round(198 * (1 - 0.62 * o)) + ',0,0)');
+      this._set(d, 'visibility', o > 0.997 ? 'hidden' : 'visible');
+    });
+    return p < 0.7 ? 'paper' : 'fg';
+  }
+  _bikeLoad(cv) {
+    if (!cv || cv._fr) return;
+    // a canvas without its own list shares the first one's frames (loaded once)
+    const src = cv.getAttribute('data-frames') || ((document.querySelector('canvas[data-frames]') || cv).getAttribute('data-frames')) || '';
+    const C = this._frc || (this._frc = {});
+    let fr = C[src];
+    if (!fr) {
+      fr = C[src] = src.split(',').filter(Boolean).map((u) => {
+        const im = new Image(); im.decoding = 'async';
+        const ok = () => { im._ok = 1; fr._cvs.forEach((k) => { k._key = ''; }); };
+        im.onload = () => { if (im.decode) im.decode().then(ok, ok); else ok(); };
+        im.onerror = () => { if (!im._re) { im._re = 1; setTimeout(() => { im.src = u + (u.includes('?') ? '&' : '?') + 'r=1'; }, 1500); } };
+        im.src = u; return im;
+      });
+      fr._cvs = [];
+    }
+    fr._cvs.push(cv); cv._fr = fr;
+  }
+  _bikeDraw(cv, x) {
+    const fr = cv && cv._fr; if (!fr || !fr.length) return;
+    const N = fr.length, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(1, Math.round(cv.clientWidth * dpr)), h = Math.max(1, Math.round(cv.clientHeight * dpr));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv._key = ''; }
+    const near = (k) => { for (let d = 0; d < N; d++) { if (fr[k - d] && fr[k - d]._ok) return k - d; if (fr[k + d] && fr[k + d]._ok) return k + d; } return -1; };
+    // one whole frame at a time: frames are 3° apart, so no blending (blending two frames gave ghost edges)
+    let a = Math.min(N - 1, Math.max(0, Math.round(x)));
+    if (!fr[a]._ok) a = near(a);
+    if (a < 0) return;
+    cv._a = a;
+    const key = a + ':' + w + 'x' + h;
+    if (cv._key === key) return; cv._key = key;
+    const g = cv._g || (cv._g = cv.getContext('2d'));
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, w, h);
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(fr[a], 0, 0, w, h);
+  }
+  _s_bike(S, p, q, c) {
+    // THROUGH THE CUT, then three crash zooms. The film's red block opens on the R's leg (56.67°) and slides off both sides;
+    // the bike rides out. Then, three times: a very fast zoom into one part of the bike under a big word (RIDE, BUILD, LEAD),
+    // a hold, a very fast zoom back out while the bike turns to its next angle
+    const { ss, lerp } = this.U, cv = S.bkc;
+    const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const crash = (x) => (x < 0.5 ? 16 * Math.pow(x, 5) : 1 - Math.pow(-2 * x + 2, 5) / 2);
+    this._bikeLoad(cv);
+    if (cv && !cv._his && cv.getAttribute('data-hi')) {
+      cv._his = {};
+      cv.getAttribute('data-hi').split(';').forEach((e) => {
+        const [u, f, x0, y0] = e.trim().split(/\s+/); const im = new Image(); im.decoding = 'async';
+        im.onload = () => { im._ok = 1; cv._key = ''; }; im.onerror = () => { if (!im._re) { im._re = 1; setTimeout(() => { im.src = u + (u.includes('?') ? '&' : '?') + 'r=1'; }, 1500); } };
+        im.src = u; cv._his[+f] = { im, x0: +x0, y0: +y0 };
+      });
+    }
+    const W = S.stage.clientWidth || c.W, H = S.stage.clientHeight || c.H, up = W < H * 0.8;
+    // the progress follows the scroll with a soft lag, so wheel steps and flicks glide instead of jumping
+    const sm = S.el._sm || (S.el._sm = { p, t: c.t }), dt = Math.min(0.1, Math.max(0, c.t - sm.t)); sm.t = c.t;
+    sm.p = Math.abs(p - sm.p) > 0.3 ? p : sm.p + (p - sm.p) * (1 - Math.exp(-dt * 6));
+    const P = c.poster ? 0.92 : sm.p;
+    const B = [{ f: 25, x: 440, y: 660, w: 'RIDE' }, { f: 60, x: 1229, y: 680, w: 'BUILD' }, { f: 110, x: 1062, y: 318, w: 'LEAD' }];
+    const T0 = 0.12, BL = 0.24, bi = Math.max(0, Math.min(2, Math.floor((P - T0) / BL))), u = P < T0 ? 0 : Math.min(1.2, (P - T0 - bi * BL) / BL);
+    const inB = P >= T0 && P < T0 + 3 * BL;
+    // the camera angle: into the first view during the opening, then turning to the next view while zoomed out
+    let T;
+    if (P < T0) T = io(ss(0.02, T0, P)) * B[0].f;
+    else if (!inB) T = B[2].f;
+    else T = bi < 2 && u > 0.8 ? lerp(B[bi].f, B[bi + 1].f, io((u - 0.8) / 0.2)) : B[bi].f;
+    const b = S.el._bk || (S.el._bk = { x: T, last: T, idle: 0 });
+    if (c.poster) b.x = T; else {
+      b.idle = Math.abs(T - b.last) < 0.002 ? b.idle + 1 : 0; b.last = T;
+      const goal = b.idle > 10 ? Math.round(T) : T, d = goal - b.x;
+      b.x = Math.abs(d) > 30 || Math.abs(d) < 0.004 || (inB && u > 0.04 && u < 0.76) ? goal : b.x + d * 0.22;
+    }
+    // the block: cut through its centre; the halves slide sideways until both have left the screen
+    const a = 56.67 * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
+    const cx = W / 2, cy = H / 2, S0 = Math.min(W, H) * (up ? 0.62 : 0.5), far = Math.max(W, H);
+    const open = io(ss(0.01, 0.11, P)), side = lerp(S0, Math.max(S0, up ? H * 0.5 : H * 0.8), io(ss(0.03, 0.11, P)));
+    const gap = lerp(S0 * 0.065, W + side * 1.4 + 40, open);
+    const sq = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => [cx + x * side / 2, cy + y * side / 2]);
+    const sd = (pt) => (pt[0] - cx) * dy - (pt[1] - cy) * dx;
+    const half = (sg) => {
+      const out = [];
+      for (let i = 0; i < 4; i++) {
+        const A = sq[i], Bp = sq[(i + 1) % 4], sa = sd(A) * sg, sb = sd(Bp) * sg;
+        if (sa >= 0) out.push(A);
+        if ((sa >= 0) !== (sb >= 0)) { const t = sa / (sa - sb); out.push([A[0] + (Bp[0] - A[0]) * t, A[1] + (Bp[1] - A[1]) * t]); }
+      }
+      return out.map((pt) => (pt[0] + sg * gap / 2).toFixed(1) + ',' + pt[1].toFixed(1)).join(' ');
+    };
+    if (S.halves.length === 2) { this._attr(S.halves[0], 'points', half(1)); this._attr(S.halves[1], 'points', half(-1)); }
+    // the bike, drawn into a screen-sized canvas: its frame box (1600 x 1068 units) at scale z
+    const BW = Math.min(up ? W * 0.94 : W * 0.6, (up ? H * 0.42 : H * 0.62) * 1.5), z0 = (BW / 1600) * lerp(up ? 0.5 : 0.42, 1, io(ss(0.02, T0, P)));
+    // the zoom: in fast, a slow drift while held, out fast
+    const zin = inB ? io(ss(0, 0.26, u)) : 0, zout = inB ? io(ss(0.56, 0.82, u)) : 0, zz = zin * (1 - zout);
+    const F = B[bi], zEnd = Math.max(W / 300, H / 250) * (1 + 0.07 * ss(0.2, 0.6, u));
+    const z = z0 * Math.pow(zEnd / z0, zz);
+    const ox = lerp(800, F.x, zz), oy = lerp(1068 * (up ? 0.56 : 0.58), F.y, zz);
+    const band = null;
+    this._cutDraw(cv, b.x, z, cx - ox * z, cy - oy * z, W, H, band);
+    const bv = inB ? 1 - ss(0.1, 0.18, u) * (1 - ss(0.5, 0.6, u)) : 1;
+    this._set(S.bike, 'opacity', bv.toFixed(3));   // no slivers of bike in the thin slit
+    // the word lands just after the zoom, a touch large, and settles; it leaves as the zoom pulls out
+    const wa = inB ? ss(0.18, 0.27, u) * (1 - ss(0.42, 0.5, u)) : 0;
+    if (S.zw && S.zw.textContent !== F.w) S.zw.textContent = F.w;
+    this._set(S.zword, 'opacity', wa.toFixed(3));
+    this._set(S.zword, 'transform', 'translateY(-50%) scale(' + (1 + 0.12 * (1 - io(ss(0.18, 0.32, u)))).toFixed(4) + ')');
+    this._set(S.zscrim, 'opacity', (0.3 * zz).toFixed(3));
+    const cop = ss(0.88, 0.94, P);
+    this._set(S.cutcopy, 'opacity', cop.toFixed(3));
+    this._set(S.cutnote, 'opacity', cop.toFixed(3));
+    return p > 0.985 ? 'plate' : 'paper';
+  }
+  _cutDraw(cv, x, z, X, Y, W, H, band) {
+    const fr = cv && cv._fr; if (!fr || !fr.length) return;
+    const N = fr.length, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(1, Math.round(W * dpr)), h = Math.max(1, Math.round(H * dpr));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv._key = ''; }
+    let a = Math.min(N - 1, Math.max(0, Math.round(x)));
+    const want = a;
+    if (!fr[a]._ok) { let f = -1; for (let d = 0; d < N && f < 0; d++) { if (fr[a - d] && fr[a - d]._ok) f = a - d; else if (fr[a + d] && fr[a + d]._ok) f = a + d; } a = f; }
+    if (a < 0) return;
+    const hs = cv._his && cv._his[want], hi = hs && hs.im._ok && z * dpr > 0.9 ? hs : null;
+    const key = a + ':' + w + 'x' + h + ':' + z.toFixed(5) + ':' + X.toFixed(2) + ':' + Y.toFixed(2) + ':' + (band ? band[0][0].toFixed(1) + ',' + band[0][1].toFixed(1) : '-') + ':' + (hi ? 1 : 0);
+    if (cv._key === key) return; cv._key = key;
+    const g = cv._g || (cv._g = cv.getContext('2d'));
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.save();
+    if (band) { g.beginPath(); band.forEach((pt, i) => (i ? g.lineTo(pt[0], pt[1]) : g.moveTo(pt[0], pt[1]))); g.closePath(); g.clip(); }
+    if (hi) {
+      // the close-up: a 10x render of 420 x 320 frame units around this view's focus, drawn over the frame where it reaches
+      const hx = X + hi.x0 * z, hy = Y + hi.y0 * z, hw = 420 * z, hh = 320 * z;
+      if (hx > 0 || hy > 0 || hx + hw < W || hy + hh < H) g.drawImage(fr[a], X, Y, 1600 * z, 1068 * z);
+      const k = (hi.im.naturalWidth || 1680) / 420;
+      const s0x = Math.max(0, (0 - hx) / z * k), s0y = Math.max(0, (0 - hy) / z * k), s1x = Math.min(420 * k, (W - hx) / z * k), s1y = Math.min(320 * k, (H - hy) / z * k);
+      if (s1x > s0x && s1y > s0y) g.drawImage(hi.im, s0x, s0y, s1x - s0x, s1y - s0y, hx + s0x * z / k, hy + s0y * z / k, (s1x - s0x) * z / k, (s1y - s0y) * z / k);
+    } else g.drawImage(fr[a], X, Y, 1600 * z, 1068 * z);
+    g.restore();
+  }
+  // the giant word's size and the words' places along the row
+  _words(S, c, geo) {
+    const wrap = S.wrow.parentNode, ih = wrap.clientHeight || c.H, W = c.W;
+    const cb = S.el.querySelector('.rz-colB'), copyB = cb ? cb.offsetTop + cb.offsetHeight : 0;
+    // the height of a capital, as a share of the font size, measured in the font itself
+    const g = this._cg || (this._cg = document.createElement('canvas').getContext('2d'));
+    g.font = '900 200px ' + getComputedStyle(S.wrow).fontFamily;
+    const capM = g.measureText('H').actualBoundingBoxAscent / 200, cap = capM > 0.5 && capM < 0.9 ? capM : 0.727;
+    // as tall as the room between the copy and the foot of the screen; on a wide screen no more than 0.56 of its width
+    const bm = Math.max(14, 0.03 * ih), gap = Math.max(20, 0.035 * ih), upright = W < ih * 0.8;
+    // upright (phones, tablets held upright): the bike stands on top of the word, so the word takes the room the bike leaves
+    const bh = S.bike ? S.bike.parentNode.offsetHeight : 0;
+    const fs = upright
+      ? Math.max(60, Math.min((ih - bm - copyB - 16 - 0.76 * bh - 8) / cap, W * 0.9))
+      : Math.max(60, Math.min((ih - bm - copyB - gap) / cap, W * 0.56));
+    geo.up = upright; geo.cap = cap;
+    const sty = S.stage.style, fsv = fs.toFixed(1) + 'px', bmv = bm.toFixed(1) + 'px';
+    if (sty.getPropertyValue('--rz-fs') !== fsv) sty.setProperty('--rz-fs', fsv);
+    if (sty.getPropertyValue('--rz-bm') !== bmv) sty.setProperty('--rz-bm', bmv);
+    // each word starts past the last one's end, far enough that only one word shows while it is held
+    const m = Math.max(16, 0.03 * W), ws = S.wds.map((w) => w.el.offsetWidth), lay = [];
+    let L = 0;
+    ws.forEach((w, i) => {
+      if (i) L += ws[i - 1] + Math.max(m, (W - ws[i - 1]) / 2, (W - w) / 2) + m;
+      lay.push(L); this._set(S.wds[i].el, 'left', L.toFixed(1) + 'px');
+    });
+    // the row's offset at the start and the end of each word's hold: centred if the word fits, else from its first letter to its last
+    geo.stops = ws.map((w, i) => (w <= W - 2 * m ? [(W - w) / 2 - lay[i], (W - w) / 2 - lay[i]] : [m - lay[i], W - m - w - lay[i]]));
+  }
+  // THE REDZ COMMUNICATION, "MAKE YOUR MARK.": the 15-second identity film. Every frame is a pure function of time:
+  // frame(t) returns that frame as SVG, the same SVG the standalone film draws; _filmDraw paints it
+  _filmMake(pal) {
+    const GLY = {"500":{"upm":1000,"cap":710,"g":{"A":{"d":"M20 0 276 710H413L669 0H554L489 185H199L135 0ZM233 283H456L344 607Z","adv":689,"b":[20,0,669,710]},"B":{"d":"M86 0V710H341Q469 710 534 664Q599 618 599 518Q599 457 564 416Q529 376 467 367Q544 358 586 312Q629 266 629 195Q629 98 564 49Q499 0 379 0ZM194 407H339Q410 407 449 434Q488 461 488 510Q488 613 339 613H194ZM194 97H376Q443 97 480 124Q518 152 518 205Q518 257 480 286Q443 315 376 315H194Z","adv":688,"b":[86,0,629,710]},"C":{"d":"M368 -16Q272 -16 199 28Q126 73 85 156Q44 239 44 354Q44 468 84 552Q125 635 198 680Q271 726 369 726Q501 726 574 660Q647 593 669 477L556 471Q542 543 496 585Q450 627 369 627Q304 627 256 594Q209 561 182 500Q156 439 156 354Q156 269 182 208Q209 147 257 115Q305 83 368 83Q454 83 501 128Q548 174 561 254L674 248Q654 127 576 56Q499 -16 368 -16Z","adv":713,"b":[44,-16,674,726]},"D":{"d":"M86 0V710H314Q481 710 571 618Q661 525 661 354Q661 184 572 92Q484 0 320 0ZM194 99H314Q549 99 549 354Q549 611 314 611H194Z","adv":701,"b":[86,0,661,710]},"E":{"d":"M86 0V710H548V611H194V404H536V308H194V99H556V0Z","adv":609,"b":[86,0,556,710]},"F":{"d":"M86 0V710H547V611H194V395H529V299H194V0Z","adv":595,"b":[86,0,547,710]},"G":{"d":"M365 -16Q264 -16 192 32Q120 79 82 162Q44 246 44 354Q44 461 83 545Q122 629 194 678Q267 726 369 726Q456 726 516 695Q577 664 612 610Q648 556 662 487L549 481Q537 546 495 586Q453 627 369 627Q295 627 248 590Q201 553 178 491Q156 429 156 354Q156 276 178 215Q201 154 248 118Q296 83 370 83Q428 83 470 108Q512 133 536 176Q559 219 561 271H371V362H664V0H590L585 113Q558 55 498 20Q438 -16 365 -16Z","adv":713,"b":[44,-16,664,726]},"H":{"d":"M86 0V710H194V406H522V710H630V0H522V308H194V0Z","adv":716,"b":[86,0,630,710]},"I":{"d":"M86 0V710H194V0Z","adv":280,"b":[86,0,194,710]},"J":{"d":"M298 -16Q227 -16 174 16Q121 49 92 106Q62 164 61 239L171 245Q172 166 205 124Q238 83 298 83Q360 83 394 126Q428 169 428 250V710H536V250Q536 169 506 109Q477 49 424 16Q371 -16 298 -16Z","adv":607,"b":[61,-16,536,710]},"K":{"d":"M86 0V710H194V371L493 710H624L352 400L642 0H515L280 324L194 228V0Z","adv":656,"b":[86,0,642,710]},"L":{"d":"M86 0V710H194V99H540V0Z","adv":583,"b":[86,0,540,710]},"M":{"d":"M86 0V710H234L445 127L656 710H804V0H696V520L505 1H385L194 520V0Z","adv":890,"b":[86,0,804,710]},"N":{"d":"M86 0V710H223L551 131V710H659V0H517L194 566V0Z","adv":745,"b":[86,0,659,710]},"O":{"d":"M375 -16Q272 -16 198 28Q124 73 84 156Q44 239 44 354Q44 469 84 552Q124 636 198 681Q272 726 375 726Q479 726 554 681Q628 636 668 552Q707 469 707 354Q707 239 668 156Q628 73 554 28Q479 -16 375 -16ZM375 83Q478 83 536 154Q595 226 595 354Q595 482 536 554Q478 627 375 627Q273 627 214 554Q156 482 156 354Q156 226 214 154Q273 83 375 83Z","adv":751,"b":[44,-16,707,726]},"P":{"d":"M86 0V710H351Q472 710 540 652Q609 593 609 489Q609 385 540 326Q472 266 351 266H194V0ZM194 364H348Q497 364 497 489Q497 611 348 611H194Z","adv":657,"b":[86,0,609,710]},"Q":{"d":"M554 -67 497 7Q473 -4 440 -10Q408 -16 372 -16Q269 -16 196 33Q122 82 83 166Q44 249 44 354Q44 458 82 542Q120 627 194 676Q267 726 372 726Q479 726 552 676Q625 627 663 542Q701 458 701 354Q701 256 666 176Q632 96 567 46L657 -67ZM372 83Q391 83 406 85Q422 87 433 92L332 219H435L503 129Q589 201 589 354Q589 428 566 490Q542 552 494 590Q446 627 372 627Q299 627 251 590Q203 552 180 490Q156 428 156 354Q156 281 180 219Q204 157 252 120Q300 83 372 83Z","adv":745,"b":[44,-67,701,726]},"R":{"d":"M86 0V710H369Q482 710 548 652Q615 594 615 496Q615 434 580 390Q544 345 494 330Q543 322 570 292Q598 262 603 207L622 0H513L496 193Q493 236 467 256Q441 277 382 277H194V0ZM194 376H371Q432 376 468 406Q503 436 503 493Q503 550 466 580Q430 611 362 611H194Z","adv":680,"b":[86,0,622,710]},"S":{"d":"M342 -16Q257 -16 194 15Q132 46 96 101Q60 156 54 229L165 236Q175 162 220 122Q264 82 344 82Q413 82 451 108Q489 134 489 184Q489 214 474 238Q460 261 420 280Q379 300 301 319Q216 339 165 364Q114 390 92 428Q69 465 69 520Q69 581 98 628Q128 674 183 700Q238 726 315 726Q396 726 454 696Q512 666 545 614Q578 562 586 495L475 489Q467 550 426 589Q386 628 313 628Q251 628 216 600Q180 571 180 524Q180 493 194 473Q209 453 246 438Q284 422 353 406Q445 385 499 354Q553 324 576 283Q600 242 600 190Q600 127 568 80Q535 34 477 9Q419 -16 342 -16Z","adv":654,"b":[54,-16,600,726]},"T":{"d":"M230 0V611H12V710H556V611H338V0Z","adv":568,"b":[12,0,556,710]},"U":{"d":"M347 -16Q262 -16 200 16Q138 49 104 109Q71 169 71 251V710H179V251Q179 170 223 126Q267 83 347 83Q427 83 471 126Q515 170 515 251V710H623V251Q623 169 590 109Q556 49 494 16Q432 -16 347 -16Z","adv":694,"b":[71,-16,623,710]},"V":{"d":"M276 0 20 710H135L344 120L553 710H668L411 0Z","adv":688,"b":[20,0,668,710]},"W":{"d":"M226 0 38 710H153L291 149L429 710H539L677 149L814 710H931L742 0H616L484 518L352 0Z","adv":968,"b":[38,0,931,710]},"X":{"d":"M14 0 250 356 16 710H143L318 440L490 710H616L382 358L619 0H492L316 274L140 0Z","adv":633,"b":[14,0,619,710]},"Y":{"d":"M243 0V285L-6 710H118L297 393L477 710H601L351 285V0Z","adv":594,"b":[-6,0,601,710]},"Z":{"d":"M28 0V100L394 611H42V710H522V610L154 99H533V0Z","adv":561,"b":[28,0,533,710]},"0":{"d":"M336 -16Q248 -16 183 29Q118 74 83 157Q48 240 48 354Q48 468 83 552Q118 635 183 680Q248 726 336 726Q425 726 490 681Q555 636 590 552Q625 469 625 354Q625 240 590 157Q555 74 490 29Q425 -16 336 -16ZM336 83Q421 83 467 152Q513 222 513 354Q513 486 467 556Q421 627 336 627Q252 627 206 556Q160 486 160 354Q160 222 206 152Q252 83 336 83Z","adv":673,"b":[48,-16,625,726]},"1":{"d":"M189 0V506H39V593H100Q161 593 186 618Q212 643 212 710H297V0Z","adv":406,"b":[39,0,297,710]},"2":{"d":"M59 0Q59 80 83 143Q107 206 165 260Q223 314 325 368Q374 393 404 414Q433 435 446 458Q459 482 459 515Q459 565 427 596Q395 627 331 627Q263 627 224 590Q184 554 174 486L62 493Q74 601 143 664Q212 726 331 726Q445 726 508 668Q571 610 571 517Q571 463 553 424Q535 385 493 352Q451 318 379 280Q287 231 240 183Q193 135 190 99H571V0Z","adv":630,"b":[59,0,571,726]},"3":{"d":"M309 -16Q186 -16 120 41Q53 98 48 191L159 197Q165 136 206 110Q246 83 309 83Q351 83 386 94Q422 106 444 132Q465 159 465 202Q465 266 422 296Q379 327 308 327H249V421H308Q365 421 403 444Q441 468 441 524Q441 574 408 600Q376 627 311 627Q246 627 214 602Q181 577 175 534L64 540Q74 623 138 674Q201 726 311 726Q425 726 489 674Q553 621 553 532Q553 418 430 380Q499 361 538 314Q577 266 577 198Q577 131 544 83Q510 35 450 10Q389 -16 309 -16Z","adv":625,"b":[48,-16,577,726]},"4":{"d":"M386 0V148H28V240L373 710H494V246H581V148H494V0ZM151 246H386V560Z","adv":629,"b":[28,0,581,710]},"5":{"d":"M319 -16Q201 -16 134 40Q66 96 59 187L170 194Q178 138 218 110Q257 83 319 83Q389 83 430 122Q470 161 470 231Q470 300 430 340Q389 381 318 381Q270 381 234 360Q197 340 181 306H69L117 710H533V611H213L188 414Q215 443 256 458Q296 473 343 473Q415 473 468 442Q522 410 552 356Q582 301 582 231Q582 157 548 102Q515 46 456 15Q397 -16 319 -16Z","adv":641,"b":[59,-16,582,710]},"6":{"d":"M308 -16Q182 -16 115 68Q48 151 48 304Q48 392 64 469Q79 546 113 604Q147 661 202 694Q257 726 335 726Q432 726 487 678Q542 631 563 552L456 543Q444 582 416 605Q389 628 335 628Q259 628 214 570Q168 511 158 391Q182 427 226 450Q270 474 329 474Q400 474 454 444Q507 415 536 361Q566 307 566 235Q566 157 533 100Q500 44 442 14Q384 -16 308 -16ZM309 80Q374 80 415 121Q456 162 456 235Q456 302 417 342Q378 383 316 383Q249 383 206 343Q162 303 162 235Q162 167 202 124Q242 80 309 80Z","adv":604,"b":[48,-16,566,726]},"7":{"d":"M173 0Q173 165 238 322Q304 480 417 611H20V710H531V618Q446 522 392 426Q337 331 310 226Q283 122 283 0Z","adv":531,"b":[20,0,531,710]},"8":{"d":"M312 -16Q231 -16 169 8Q107 32 72 79Q38 126 38 194Q38 264 76 312Q113 360 178 382Q129 401 100 438Q72 475 72 531Q72 588 101 632Q130 676 184 701Q238 726 312 726Q386 726 440 701Q494 676 523 632Q552 588 552 531Q552 475 524 438Q495 401 446 382Q511 360 548 312Q586 264 586 194Q586 126 552 79Q517 32 455 8Q393 -16 312 -16ZM312 422Q373 422 406 448Q440 473 440 526Q440 572 408 600Q375 628 312 628Q249 628 216 600Q184 572 184 526Q184 473 218 448Q251 422 312 422ZM312 83Q386 83 430 114Q474 144 474 205Q474 263 434 298Q394 333 312 333Q230 333 190 298Q150 263 150 205Q150 144 194 114Q238 83 312 83Z","adv":624,"b":[38,-16,586,726]},"9":{"d":"M276 -16Q184 -16 126 28Q69 72 48 145L157 152Q169 119 198 100Q228 82 276 82Q353 82 396 137Q439 192 447 314V315Q388 228 274 228Q205 228 152 258Q98 289 68 344Q38 399 38 472Q38 550 70 607Q103 664 160 695Q217 726 291 726Q429 726 494 636Q558 546 558 391Q558 271 530 179Q503 87 441 36Q379 -16 276 -16ZM289 321Q356 321 398 360Q441 400 441 472Q441 541 402 586Q362 630 293 630Q226 630 188 586Q149 543 149 473Q149 403 188 362Q227 321 289 321Z","adv":606,"b":[38,-16,558,726]},".":{"d":"M42 0V126H171V0Z","adv":213,"b":[42,0,171,126]}," ":{"d":"","adv":243,"b":null} },"k":{"AB":-22,"AC":-34,"AD":-22,"AE":-22,"AF":-22,"AG":-34,"AH":-22,"AI":-22,"AJ":-30,"AK":-16,"AL":-16,"AM":-22,"AN":-22,"AO":-34,"AP":-22,"AQ":-34,"AR":-22,"AS":-34,"AT":-93,"AU":-19,"AV":-109,"AW":-109,"AY":-74,"AZ":-10,"A3":-34,"A7":-93,"BA":-22,"BB":-8,"BC":-10,"BD":-8,"BE":-16,"BF":-8,"BG":-10,"BH":-8,"BI":-8,"BM":-8,"BN":-8,"BO":-10,"BP":-8,"BQ":-10,"BR":-8,"BS":-10,"BT":-38,"BV":-34,"BW":-34,"BY":-44,"B7":-38,"CA":-26,"CB":-2,"CD":-2,"CE":-2,"CF":-2,"CH":-2,"CI":-2,"CK":-9,"CL":-9,"CM":-2,"CN":-2,"CP":-2,"CR":-2,"CT":-15,"CV":-22,"CW":-22,"CX":-20,"CY":-22,"C7":-15,"DA":-36,"DB":10,"DD":10,"DE":10,"DF":10,"DH":10,"DI":10,"DJ":-11,"DK":-11,"DL":-11,"DM":10,"DN":10,"DP":10,"DR":10,"DT":-40,"DV":-36,"DW":-36,"DX":-32,"DY":-42,"DZ":-10,"D2":-11,"D7":-40,"D.":-20,"EB":-8,"ED":-8,"EE":-8,"EF":-8,"EH":-8,"EI":-8,"EM":-8,"EN":-9,"EP":-8,"ER":-8,"EV":13,"EW":13,"EY":-20,"FA":-82,"FB":-18,"FD":-18,"FE":-18,"FF":-18,"FH":-18,"FI":-18,"FJ":-60,"FK":-28,"FL":-28,"FM":-18,"FN":-18,"FP":-18,"FR":-18,"FX":-20,"FY":-18,"FZ":-18,"F.":-80,"GT":-20,"GV":-32,"GW":-32,"GX":-12,"GY":-20,"G7":-20,"HA":-10,"HB":-18,"HC":-15,"HD":-18,"HE":-18,"HF":-18,"HG":-15,"HH":-18,"HI":-18,"HJ":-18,"HM":-18,"HN":-18,"HO":-15,"HP":-18,"HQ":-15,"HR":-18,"HS":-15,"HT":-36,"HU":15,"HV":-22,"HW":-22,"HX":-10,"HY":-20,"HZ":-4,"H7":-36,"IA":-10,"IB":-18,"IC":-15,"ID":-18,"IE":-18,"IF":-18,"IG":-15,"IH":-18,"II":-18,"IJ":-18,"IM":-18,"IN":-18,"IO":-15,"IP":-18,"IQ":-15,"IR":-18,"IS":-15,"IT":-36,"IU":15,"IV":-22,"IW":-22,"IX":-10,"IY":-20,"IZ":-4,"I7":-36,"JA":-19,"JB":15,"JD":15,"JE":15,"JF":15,"JH":15,"JI":15,"JJ":-26,"JM":15,"JN":15,"JP":15,"JR":15,"JU":2,"JX":-20,"JY":-18,"KB":-10,"KC":-40,"KD":-10,"KE":-10,"KF":-10,"KG":-40,"KH":-10,"KI":-10,"KJ":-30,"KK":-19,"KL":-19,"KM":-10,"KN":-10,"KO":-40,"KP":-10,"KQ":-40,"KR":-10,"KS":-40,"KT":-4,"KU":-20,"KV":-10,"KW":-10,"KZ":-10,"K7":-4,"LA":-20,"LB":-44,"LC":-48,"LD":-44,"LE":-44,"LF":-44,"LG":-48,"LH":-44,"LI":-44,"LJ":-52,"LK":-28,"LL":-28,"LM":-44,"LN":-44,"LO":-48,"LP":-44,"LQ":-48,"LR":-44,"LS":-48,"LT":-136,"LU":-46,"LV":-152,"LW":-152,"LY":-160,"LZ":-18,"L7":-136,"L.":-8,"MA":-10,"MB":-18,"MC":-15,"MD":-18,"ME":-18,"MF":-18,"MG":-15,"MH":-18,"MI":-18,"MJ":-18,"MM":-18,"MN":-18,"MO":-15,"MP":-18,"MQ":-15,"MR":-18,"MS":-15,"MT":-36,"MU":15,"MV":-22,"MW":-22,"MX":-10,"MY":-20,"MZ":-4,"M7":-36,"NA":-10,"NB":-18,"NC":-15,"ND":-18,"NE":-18,"NF":-18,"NG":-15,"NH":-18,"NI":-18,"NJ":-18,"NM":-18,"NN":-18,"NO":-15,"NP":-18,"NQ":-15,"NR":-18,"NS":-15,"NT":-36,"NU":15,"NV":-22,"NW":-22,"NX":-10,"NY":-20,"NZ":-4,"N7":-36,"OA":-36,"OB":10,"OD":10,"OE":10,"OF":10,"OH":10,"OI":10,"OJ":-11,"OK":-11,"OL":-11,"OM":10,"ON":10,"OP":10,"OR":10,"OT":-40,"OV":-36,"OW":-36,"OX":-32,"OY":-42,"OZ":-10,"O2":-11,"O7":-40,"O.":-20,"PA":-74,"PB":-20,"PC":-12,"PD":-20,"PE":-20,"PF":-20,"PG":-12,"PH":-20,"PI":-20,"PJ":-80,"PM":-20,"PN":-20,"PO":-12,"PP":-20,"PQ":-12,"PR":-20,"PS":-12,"PV":-42,"PW":-42,"PX":-40,"PY":-40,"PZ":-22,"P.":-108,"QA":-36,"QB":10,"QD":10,"QE":10,"QF":10,"QH":10,"QI":10,"QJ":-11,"QK":-11,"QL":-11,"QM":10,"QN":10,"QP":10,"QR":10,"QT":-40,"QV":-36,"QW":-36,"QX":-32,"QY":-42,"QZ":-10,"Q2":-11,"Q7":-40,"Q.":-20,"RA":-10,"RC":-15,"RG":-15,"RK":-14,"RL":-14,"RO":-15,"RQ":-15,"RS":-15,"RT":-19,"RV":-50,"RW":-50,"RY":-22,"R7":-19,"SA":-36,"SB":10,"SD":10,"SE":10,"SF":10,"SH":10,"SI":10,"SJ":-11,"SK":-11,"SL":-11,"SM":10,"SN":10,"SP":10,"SR":10,"ST":-40,"SV":-36,"SW":-36,"SX":-32,"SY":-42,"SZ":-10,"S2":-11,"S7":-40,"S.":-20,"TA":-93,"TB":-26,"TC":-40,"TD":-26,"TE":-26,"TF":-26,"TG":-40,"TH":-26,"TI":-26,"TJ":-120,"TK":-36,"TL":-36,"TM":-26,"TN":-26,"TO":-40,"TP":-26,"TQ":-40,"TR":-26,"TS":-40,"TT":10,"TV":-10,"TW":-10,"TX":-3,"TY":8,"T4":-29,"T7":10,"T.":-96,"UA":-19,"UB":15,"UD":15,"UE":15,"UF":15,"UH":15,"UI":15,"UJ":-26,"UM":15,"UN":15,"UP":15,"UR":15,"UU":2,"UX":-20,"UY":-18,"VA":-109,"VB":-24,"VC":-36,"VD":-24,"VE":-24,"VF":-24,"VG":-36,"VH":-24,"VI":-24,"VJ":-80,"VK":-15,"VL":-15,"VM":-24,"VN":-24,"VO":-36,"VP":-24,"VQ":-36,"VR":-24,"VS":-36,"VT":2,"VV":-10,"VW":-10,"VX":-10,"VZ":-12,"V0":-20,"V1":-20,"V2":-40,"V3":-40,"V4":-76,"V5":-10,"V6":-20,"V7":2,"V8":-20,"V9":-20,"V.":-77,"WA":-109,"WB":-24,"WC":-36,"WD":-24,"WE":-24,"WF":-24,"WG":-36,"WH":-24,"WI":-24,"WJ":-80,"WK":-15,"WL":-15,"WM":-24,"WN":-24,"WO":-36,"WP":-24,"WQ":-36,"WR":-24,"WS":-36,"WT":2,"WV":-10,"WW":-10,"WX":-10,"WZ":-12,"W0":-20,"W1":-20,"W2":-40,"W3":-40,"W4":-76,"W5":-10,"W6":-20,"W7":2,"W8":-20,"W9":-20,"W.":-77,"XB":-10,"XC":-40,"XD":-10,"XE":-10,"XF":-10,"XG":-40,"XH":-10,"XI":-10,"XJ":-30,"XK":-19,"XL":-19,"XM":-10,"XN":-10,"XO":-40,"XP":-10,"XQ":-40,"XR":-10,"XS":-40,"XT":-4,"XU":-20,"XV":-10,"XW":-10,"XZ":-10,"X7":-4,"YA":-74,"YB":-20,"YC":-42,"YD":-20,"YE":-20,"YF":-20,"YG":-42,"YH":-20,"YI":-20,"YJ":-124,"YM":-20,"YN":-20,"YO":-42,"YP":-20,"YQ":-42,"YR":-20,"YS":-42,"YT":8,"YU":-18,"YY":20,"YZ":-10,"Y7":8,"ZA":-20,"ZB":-4,"ZC":-20,"ZD":-4,"ZE":-4,"ZF":-4,"ZG":-20,"ZH":-4,"ZI":-4,"ZJ":-28,"ZM":-4,"ZN":-4,"ZO":-20,"ZP":-4,"ZQ":-20,"ZR":-4,"ZS":-20,"ZV":-12,"ZW":-12,"ZX":-10,"ZY":-10,"0T":-40,"00":10,"01":-10,"04":-7,"06":10,"07":-40,"1A":-20,"1C":-12,"1G":-12,"1K":-14,"1L":-14,"1O":-12,"1Q":-12,"1S":-12,"1T":-22,"10":-12,"11":-40,"12":-10,"14":-20,"16":-12,"17":-22,"18":-20,"2A":-10,"2C":-11,"2G":-11,"2O":-11,"2Q":-11,"2S":-11,"2T":-28,"21":-10,"23":-21,"24":-36,"27":-28,"3A":-33,"3T":-20,"37":-20,"4T":-30,"40":-10,"41":-20,"43":-20,"46":-10,"47":-30,"5A":-20,"5T":-50,"50":-20,"52":-10,"56":-20,"57":-50,"6A":-22,"6T":-38,"61":-20,"62":-11,"67":-38,"7A":-56,"7C":-10,"7G":-10,"7O":-10,"7Q":-10,"7S":-10,"7T":20,"71":10,"72":-10,"74":-54,"77":20,"78":-9,"7.":-96,"8T":-20,"81":-18,"87":-20,"9T":-40,"90":10,"91":-10,"94":-7,"96":10,"97":-40,".C":-20,".G":-20,".J":-6,".O":-20,".Q":-20,".S":-20,".T":-60,".V":-77,".W":-77,".1":-76,".7":-60} },"700":{"upm":1000,"cap":710,"g":{"A":{"d":"M19 0 275 710H455L711 0H553L501 151H228L176 0ZM271 276H459L365 550Z","adv":730,"b":[19,0,711,710]},"B":{"d":"M74 0V710H350Q482 710 552 664Q622 617 622 517Q622 453 584 414Q546 374 475 367Q561 360 606 315Q652 270 652 196Q652 97 582 48Q513 0 384 0ZM226 416H346Q402 416 436 438Q469 459 469 501Q469 545 436 566Q404 586 346 586H226ZM226 124H377Q431 124 465 146Q499 168 499 214Q499 259 466 282Q432 306 377 306H226Z","adv":703,"b":[74,0,652,710]},"C":{"d":"M375 -16Q278 -16 203 28Q128 72 85 155Q42 238 42 354Q42 467 84 550Q125 634 200 680Q276 726 378 726Q517 726 594 658Q671 589 694 462L536 456Q524 523 484 560Q444 598 378 598Q293 598 246 532Q199 465 199 354Q199 242 247 177Q295 112 377 112Q448 112 488 152Q528 193 538 265L697 259Q675 129 594 56Q514 -16 375 -16Z","adv":734,"b":[42,-16,697,726]},"D":{"d":"M74 0V710H319Q491 710 584 618Q678 525 678 354Q678 184 586 92Q494 0 325 0ZM226 128H319Q422 128 472 184Q521 239 521 355Q521 470 472 526Q422 582 319 582H226Z","adv":716,"b":[74,0,678,710]},"E":{"d":"M74 0V710H568V582H226V419H556V293H226V128H576V0Z","adv":622,"b":[74,0,576,710]},"F":{"d":"M74 0V710H564V582H226V410H546V284H226V0Z","adv":604,"b":[74,0,564,710]},"G":{"d":"M370 -16Q267 -16 194 31Q121 78 82 162Q42 245 42 354Q42 461 82 545Q122 629 198 678Q273 726 379 726Q517 726 592 658Q666 590 689 477L532 470Q521 529 486 564Q450 598 380 598Q319 598 278 566Q238 534 218 479Q199 424 199 354Q199 283 218 228Q238 174 278 143Q319 112 383 112Q453 112 495 153Q537 194 542 258H380V369H691V0H597L592 101Q564 48 504 16Q445 -16 370 -16Z","adv":738,"b":[42,-16,691,726]},"H":{"d":"M74 0V710H226V421H495V710H647V0H495V293H226V0Z","adv":721,"b":[74,0,647,710]},"I":{"d":"M74 0V710H226V0Z","adv":300,"b":[74,0,226,710]},"J":{"d":"M309 -16Q226 -16 168 19Q111 54 80 114Q50 175 49 253L202 260Q203 184 231 148Q259 112 309 112Q360 112 388 147Q416 182 416 255V710H568V255Q568 172 536 112Q503 51 445 18Q387 -16 309 -16Z","adv":627,"b":[49,-16,568,710]},"K":{"d":"M74 0V710H226V400L484 710H661L400 397L677 0H504L300 295L226 209V0Z","adv":689,"b":[74,0,677,710]},"L":{"d":"M74 0V710H226V128H553V0Z","adv":589,"b":[74,0,553,710]},"M":{"d":"M74 0V710H277L458 193L638 710H841V0H689V460L522 2H392L226 460V0Z","adv":915,"b":[74,0,841,710]},"N":{"d":"M74 0V710H242L524 220V710H676V0H506L226 473V0Z","adv":750,"b":[74,0,676,710]},"O":{"d":"M388 -16Q280 -16 202 29Q125 74 84 157Q42 240 42 354Q42 468 84 552Q125 635 202 680Q280 726 388 726Q496 726 574 680Q651 635 692 552Q734 468 734 354Q734 240 692 157Q651 74 574 29Q496 -16 388 -16ZM388 112Q477 112 527 176Q577 239 577 354Q577 469 527 534Q477 598 388 598Q299 598 249 534Q199 469 199 354Q199 239 249 176Q299 112 388 112Z","adv":776,"b":[42,-16,734,726]},"P":{"d":"M74 0V710H358Q486 710 558 648Q631 586 631 478Q631 370 558 308Q486 245 358 245H226V0ZM226 373H349Q409 373 442 400Q475 426 475 478Q475 530 442 556Q409 582 349 582H226Z","adv":672,"b":[74,0,631,710]},"Q":{"d":"M567 -62 512 7Q463 -16 385 -16Q280 -16 203 32Q126 79 84 162Q42 246 42 354Q42 460 82 544Q121 628 198 677Q274 726 385 726Q496 726 572 677Q648 628 688 544Q727 460 727 354Q727 255 694 180Q660 105 598 55L692 -62ZM385 112Q413 112 430 119L331 240H457L509 171Q538 199 554 244Q570 288 570 354Q570 419 550 474Q531 530 490 564Q449 598 385 598Q320 598 279 564Q238 530 218 474Q199 419 199 354Q199 290 218 234Q238 179 279 146Q320 112 385 112Z","adv":769,"b":[42,-62,727,726]},"R":{"d":"M74 0V710H385Q463 710 520 684Q577 658 608 610Q640 563 640 498Q640 433 606 388Q571 343 515 326Q620 311 629 204L647 0H492L479 180Q476 221 454 240Q431 260 377 260H226V0ZM226 387H368Q423 387 454 412Q484 438 484 485Q484 533 453 558Q422 582 363 582H226Z","adv":697,"b":[74,0,647,710]},"S":{"d":"M355 -16Q217 -16 138 52Q60 120 52 234L205 241Q214 178 251 144Q288 110 357 110Q413 110 444 130Q476 151 476 192Q476 217 464 236Q452 254 418 270Q384 285 318 300Q227 321 172 347Q116 373 91 412Q66 452 66 512Q66 575 98 624Q129 672 189 699Q249 726 332 726Q420 726 481 695Q542 664 576 610Q610 556 618 486L466 478Q460 533 426 566Q391 600 330 600Q278 600 248 577Q219 554 219 517Q219 491 232 474Q245 456 277 443Q309 430 367 418Q466 398 523 368Q580 337 604 295Q629 253 629 199Q629 133 596 84Q562 36 500 10Q439 -16 355 -16Z","adv":681,"b":[52,-16,629,726]},"T":{"d":"M223 0V582H11V710H589V582H376V0Z","adv":599,"b":[11,0,589,710]},"U":{"d":"M352 -16Q262 -16 196 18Q131 51 95 112Q59 173 59 256V710H211V256Q211 187 248 150Q284 112 352 112Q419 112 456 150Q492 187 492 256V710H644V256Q644 173 608 112Q573 51 507 18Q441 -16 352 -16Z","adv":703,"b":[59,-16,644,710]},"V":{"d":"M275 0 19 710H176L365 171L554 710H711L454 0Z","adv":730,"b":[19,0,711,710]},"W":{"d":"M229 0 37 710H196L318 210L441 710H574L698 210L819 710H978L787 0H623L507 454L391 0Z","adv":1015,"b":[37,0,978,710]},"X":{"d":"M12 0 253 356 14 710H190L345 471L496 710H673L434 358L676 0H499L343 243L189 0Z","adv":688,"b":[12,0,676,710]},"Y":{"d":"M240 0V276L-7 710H161L316 424L470 710H638L392 276V0Z","adv":631,"b":[-7,0,638,710]},"Z":{"d":"M27 0V124L365 582H43V710H554V586L209 128H567V0Z","adv":594,"b":[27,0,567,710]},"0":{"d":"M347 -16Q253 -16 185 29Q117 74 80 157Q44 240 44 354Q44 469 81 552Q118 636 186 681Q253 726 347 726Q440 726 508 681Q575 636 612 552Q649 469 649 354Q649 240 612 157Q576 74 508 29Q440 -16 347 -16ZM347 112Q417 112 454 173Q492 234 492 354Q492 474 454 536Q417 598 347 598Q276 598 238 536Q201 474 201 354Q201 234 238 173Q276 112 347 112Z","adv":693,"b":[44,-16,649,726]},"1":{"d":"M192 0V467H38V578H99Q165 578 194 606Q223 635 223 710H344V0Z","adv":449,"b":[38,0,344,710]},"2":{"d":"M58 0Q58 91 82 158Q107 225 162 278Q218 330 310 379Q359 404 388 424Q416 443 428 463Q440 483 440 510Q440 549 414 574Q389 598 340 598Q285 598 254 566Q222 534 215 475L59 484Q69 597 142 662Q214 726 338 726Q461 726 528 667Q596 608 596 512Q596 456 578 418Q559 380 518 348Q477 316 410 280Q324 234 283 196Q242 157 239 128H596V0Z","adv":653,"b":[58,0,596,726]},"3":{"d":"M324 -16Q192 -16 120 44Q49 105 44 208L199 214Q204 161 237 136Q270 112 324 112Q377 112 413 136Q449 161 449 210Q449 261 414 286Q379 312 319 312H256V425H319Q365 425 396 444Q426 464 426 511Q426 551 401 574Q376 598 322 598Q268 598 241 576Q214 554 208 519L55 527Q65 617 134 672Q204 726 322 726Q448 726 515 672Q582 619 582 527Q582 472 550 434Q519 395 459 376Q529 357 568 312Q606 266 606 199Q606 132 571 84Q536 35 473 10Q410 -16 324 -16Z","adv":650,"b":[44,-16,606,726]},"4":{"d":"M377 0V135H24V256L348 710H529V263H612V135H529V0ZM185 263H377V523Z","adv":656,"b":[24,0,612,710]},"5":{"d":"M334 -16Q203 -16 134 42Q64 99 56 196L210 203Q218 157 250 134Q282 112 334 112Q392 112 426 145Q459 178 459 236Q459 293 425 328Q391 362 333 362Q290 362 259 343Q228 324 216 295H64L113 710H566V582H242L222 418Q248 444 288 459Q327 474 376 474Q450 474 504 442Q557 411 586 358Q615 304 615 236Q615 159 580 102Q545 46 482 15Q419 -16 334 -16Z","adv":671,"b":[56,-16,615,710]},"6":{"d":"M321 -16Q183 -16 114 70Q44 157 44 313Q44 431 76 524Q108 618 174 672Q241 726 344 726Q447 726 508 676Q569 626 589 540L449 530Q437 563 414 582Q390 601 344 601Q280 601 241 552Q202 502 192 398Q216 427 256 446Q296 466 352 466Q425 466 479 437Q533 408 563 356Q593 304 593 234Q593 154 558 98Q524 43 462 14Q401 -16 321 -16ZM320 105Q374 105 408 140Q441 174 441 232Q441 288 408 323Q376 358 324 358Q268 358 232 324Q197 289 197 232Q197 176 230 140Q264 105 320 105Z","adv":627,"b":[44,-16,593,726]},"7":{"d":"M164 0Q164 165 226 314Q288 462 390 582H20V710H544V591Q470 507 420 418Q369 330 344 228Q318 126 318 0Z","adv":544,"b":[20,0,544,710]},"8":{"d":"M332 -16Q196 -16 115 37Q34 90 34 193Q34 263 72 312Q111 360 179 381Q127 400 98 438Q69 477 69 531Q69 618 137 672Q205 726 332 726Q459 726 527 672Q595 618 595 531Q595 477 566 438Q536 400 484 381Q552 360 591 312Q630 263 630 193Q630 90 549 37Q468 -16 332 -16ZM332 431Q383 431 412 452Q441 472 441 515Q441 553 413 576Q385 599 332 599Q279 599 251 576Q223 553 223 515Q223 472 252 452Q281 431 332 431ZM332 112Q396 112 434 139Q473 166 473 216Q473 265 436 294Q400 324 332 324Q264 324 228 294Q191 265 191 216Q191 166 230 139Q268 112 332 112Z","adv":664,"b":[34,-16,630,726]},"9":{"d":"M293 -16Q193 -16 132 29Q71 74 47 160L192 169Q214 109 293 109Q360 109 395 154Q430 198 437 299V305Q382 231 271 231Q200 231 147 260Q94 290 64 344Q34 398 34 469Q34 548 68 606Q101 663 160 694Q220 726 300 726Q445 726 516 636Q587 546 587 380Q587 194 516 89Q445 -16 293 -16ZM304 340Q359 340 392 375Q426 410 426 471Q426 532 394 568Q363 605 306 605Q251 605 218 569Q186 533 186 472Q186 411 218 376Q251 340 304 340Z","adv":631,"b":[34,-16,587,726]},".":{"d":"M37 0V153H200V0Z","adv":236,"b":[37,0,200,153]}," ":{"d":"","adv":228,"b":null} },"k":{"AB":-26,"AC":-42,"AD":-26,"AE":-26,"AF":-26,"AG":-42,"AH":-26,"AI":-26,"AJ":-26,"AK":-17,"AL":-17,"AM":-26,"AN":-26,"AO":-42,"AP":-26,"AQ":-42,"AR":-26,"AS":-42,"AT":-100,"AU":-24,"AV":-114,"AW":-114,"AY":-82,"AZ":-10,"A3":-43,"A7":-100,"BA":-31,"BB":-8,"BC":-10,"BD":-8,"BE":-11,"BF":-8,"BG":-10,"BH":-8,"BI":-8,"BM":-8,"BN":-8,"BO":-10,"BP":-8,"BQ":-10,"BR":-8,"BS":-10,"BT":-34,"BV":-42,"BW":-42,"BY":-52,"B7":-34,"CA":-29,"CB":-11,"CD":-11,"CE":-11,"CF":-11,"CH":-11,"CI":-11,"CK":-6,"CL":-6,"CM":-11,"CN":-11,"CP":-11,"CR":-11,"CT":-15,"CV":-26,"CW":-26,"CX":-20,"CY":-26,"C7":-15,"DA":-48,"DB":7,"DD":7,"DE":7,"DF":7,"DH":7,"DI":7,"DJ":-8,"DK":-14,"DL":-14,"DM":7,"DN":7,"DP":7,"DR":7,"DT":-40,"DV":-49,"DW":-49,"DX":-36,"DY":-46,"DZ":-10,"D2":-13,"D7":-40,"D.":-20,"EB":-3,"ED":-3,"EE":-3,"EF":-3,"EH":-3,"EI":-3,"EM":-3,"EN":-6,"EP":-3,"ER":-3,"EV":8,"EW":8,"EY":-20,"FA":-85,"FB":-14,"FD":-14,"FE":-14,"FF":-14,"FH":-14,"FI":-14,"FJ":-60,"FK":-24,"FL":-24,"FM":-14,"FN":-14,"FP":-14,"FR":-14,"FX":-20,"FY":-14,"FZ":-14,"F.":-80,"GT":-20,"GV":-36,"GW":-36,"GX":-16,"GY":-20,"G7":-20,"HA":-10,"HB":-14,"HC":-16,"HD":-14,"HE":-14,"HF":-14,"HG":-16,"HH":-14,"HI":-14,"HJ":-14,"HM":-14,"HN":-14,"HO":-16,"HP":-14,"HQ":-16,"HR":-14,"HS":-16,"HT":-28,"HU":15,"HV":-26,"HW":-26,"HX":-10,"HY":-20,"HZ":-7,"H7":-28,"IA":-10,"IB":-14,"IC":-16,"ID":-14,"IE":-14,"IF":-14,"IG":-16,"IH":-14,"II":-14,"IJ":-14,"IM":-14,"IN":-14,"IO":-16,"IP":-14,"IQ":-16,"IR":-14,"IS":-16,"IT":-28,"IU":15,"IV":-26,"IW":-26,"IX":-10,"IY":-20,"IZ":-7,"I7":-28,"JA":-24,"JB":15,"JD":15,"JE":15,"JF":15,"JH":15,"JI":15,"JJ":-18,"JM":15,"JN":15,"JP":15,"JR":15,"JU":6,"JX":-20,"JY":-14,"KB":-10,"KC":-40,"KD":-10,"KE":-10,"KF":-10,"KG":-40,"KH":-10,"KI":-10,"KJ":-30,"KK":-18,"KL":-18,"KM":-10,"KN":-10,"KO":-40,"KP":-10,"KQ":-40,"KR":-10,"KS":-40,"KT":-3,"KU":-20,"KV":-10,"KW":-10,"KZ":-10,"K7":-3,"LA":-20,"LB":-32,"LC":-44,"LD":-32,"LE":-32,"LF":-32,"LG":-44,"LH":-32,"LI":-32,"LJ":-35,"LK":-24,"LL":-24,"LM":-32,"LN":-32,"LO":-44,"LP":-32,"LQ":-44,"LR":-32,"LS":-44,"LT":-128,"LU":-38,"LV":-136,"LW":-136,"LY":-160,"LZ":-14,"L7":-128,"L.":-3,"MA":-10,"MB":-14,"MC":-16,"MD":-14,"ME":-14,"MF":-14,"MG":-16,"MH":-14,"MI":-14,"MJ":-14,"MM":-14,"MN":-14,"MO":-16,"MP":-14,"MQ":-16,"MR":-14,"MS":-16,"MT":-28,"MU":15,"MV":-26,"MW":-26,"MX":-10,"MY":-20,"MZ":-7,"M7":-28,"NA":-10,"NB":-14,"NC":-16,"ND":-14,"NE":-14,"NF":-14,"NG":-16,"NH":-14,"NI":-14,"NJ":-14,"NM":-14,"NN":-14,"NO":-16,"NP":-14,"NQ":-16,"NR":-14,"NS":-16,"NT":-28,"NU":15,"NV":-26,"NW":-26,"NX":-10,"NY":-20,"NZ":-7,"N7":-28,"OA":-48,"OB":7,"OD":7,"OE":7,"OF":7,"OH":7,"OI":7,"OJ":-8,"OK":-14,"OL":-14,"OM":7,"ON":7,"OP":7,"OR":7,"OT":-40,"OV":-49,"OW":-49,"OX":-36,"OY":-46,"OZ":-10,"O2":-13,"O7":-40,"O.":-20,"PA":-83,"PB":-20,"PC":-16,"PD":-20,"PE":-20,"PF":-20,"PG":-16,"PH":-20,"PI":-20,"PJ":-80,"PM":-20,"PN":-20,"PO":-16,"PP":-20,"PQ":-16,"PR":-20,"PS":-16,"PV":-46,"PW":-46,"PX":-40,"PY":-40,"PZ":-26,"P.":-104,"QA":-48,"QB":7,"QD":7,"QE":7,"QF":7,"QH":7,"QI":7,"QJ":-8,"QK":-14,"QL":-14,"QM":7,"QN":7,"QP":7,"QR":7,"QT":-40,"QV":-49,"QW":-49,"QX":-36,"QY":-46,"QZ":-10,"Q2":-13,"Q7":-40,"Q.":-20,"RA":-10,"RC":-15,"RG":-15,"RK":-13,"RL":-13,"RO":-15,"RQ":-15,"RS":-15,"RT":-18,"RV":-50,"RW":-50,"RY":-26,"R7":-18,"SA":-48,"SB":7,"SD":7,"SE":7,"SF":7,"SH":7,"SI":7,"SJ":-8,"SK":-14,"SL":-14,"SM":7,"SN":7,"SP":7,"SR":7,"ST":-40,"SV":-49,"SW":-49,"SX":-36,"SY":-46,"SZ":-10,"S2":-13,"S7":-40,"S.":-20,"TA":-100,"TB":-18,"TC":-40,"TD":-18,"TE":-18,"TF":-18,"TG":-40,"TH":-18,"TI":-18,"TJ":-120,"TK":-28,"TL":-28,"TM":-18,"TN":-18,"TO":-40,"TP":-18,"TQ":-40,"TR":-18,"TS":-40,"TT":10,"TV":-10,"TW":-10,"TX":-2,"TY":9,"T4":-26,"T7":10,"T.":-88,"UA":-24,"UB":15,"UD":15,"UE":15,"UF":15,"UH":15,"UI":15,"UJ":-18,"UM":15,"UN":15,"UP":15,"UR":15,"UU":6,"UX":-20,"UY":-14,"VA":-114,"VB":-27,"VC":-48,"VD":-27,"VE":-27,"VF":-27,"VG":-48,"VH":-27,"VI":-27,"VJ":-80,"VK":-15,"VL":-15,"VM":-27,"VN":-27,"VO":-48,"VP":-27,"VQ":-48,"VR":-27,"VS":-48,"VT":6,"VV":-10,"VW":-10,"VX":-10,"VZ":-16,"V0":-20,"V1":-20,"V2":-40,"V3":-40,"V4":-68,"V5":-10,"V6":-20,"V7":6,"V8":-20,"V9":-20,"V.":-72,"WA":-114,"WB":-27,"WC":-48,"WD":-27,"WE":-27,"WF":-27,"WG":-48,"WH":-27,"WI":-27,"WJ":-80,"WK":-15,"WL":-15,"WM":-27,"WN":-27,"WO":-48,"WP":-27,"WQ":-48,"WR":-27,"WS":-48,"WT":6,"WV":-10,"WW":-10,"WX":-10,"WZ":-16,"W0":-20,"W1":-20,"W2":-40,"W3":-40,"W4":-68,"W5":-10,"W6":-20,"W7":6,"W8":-20,"W9":-20,"W.":-72,"XB":-10,"XC":-40,"XD":-10,"XE":-10,"XF":-10,"XG":-40,"XH":-10,"XI":-10,"XJ":-30,"XK":-18,"XL":-18,"XM":-10,"XN":-10,"XO":-40,"XP":-10,"XQ":-40,"XR":-10,"XS":-40,"XT":-3,"XU":-20,"XV":-10,"XW":-10,"XZ":-10,"X7":-3,"YA":-82,"YB":-20,"YC":-46,"YD":-20,"YE":-20,"YF":-20,"YG":-46,"YH":-20,"YI":-20,"YJ":-132,"YM":-20,"YN":-20,"YO":-46,"YP":-20,"YQ":-46,"YR":-20,"YS":-46,"YT":9,"YU":-14,"YY":20,"YZ":-10,"Y7":9,"ZA":-20,"ZB":-7,"ZC":-20,"ZD":-7,"ZE":-7,"ZF":-7,"ZG":-20,"ZH":-7,"ZI":-7,"ZJ":-24,"ZM":-7,"ZN":-7,"ZO":-20,"ZP":-7,"ZQ":-20,"ZR":-7,"ZS":-20,"ZV":-16,"ZW":-16,"ZX":-10,"ZY":-10,"0T":-40,"00":10,"01":-10,"04":-2,"06":10,"07":-40,"1A":-20,"1C":-16,"1G":-16,"1K":-13,"1L":-13,"1O":-16,"1Q":-16,"1S":-16,"1T":-26,"10":-16,"11":-40,"12":-10,"14":-20,"16":-16,"17":-26,"18":-20,"2A":-10,"2C":-14,"2G":-14,"2O":-14,"2Q":-14,"2S":-14,"2T":-24,"21":-9,"23":-23,"24":-28,"27":-24,"3A":-38,"3T":-20,"37":-20,"4T":-30,"40":-10,"41":-20,"43":-20,"46":-10,"47":-30,"5A":-20,"5T":-50,"50":-20,"52":-10,"56":-20,"57":-50,"6A":-26,"6T":-34,"61":-20,"62":-12,"67":-34,"7A":-48,"7C":-10,"7G":-10,"7O":-10,"7Q":-10,"7S":-10,"7T":20,"71":10,"72":-10,"74":-42,"77":20,"78":-8,"7.":-88,"8T":-20,"81":-14,"87":-20,"9T":-40,"90":10,"91":-10,"94":-2,"96":10,"97":-40,".C":-20,".G":-20,".J":2,".O":-20,".Q":-20,".S":-20,".T":-60,".V":-72,".W":-72,".1":-68,".7":-60} },"900":{"upm":1000,"cap":710,"g":{"A":{"d":"M18 0 274 710H497L753 0H553L513 117H257L217 0ZM309 269H462L386 494Z","adv":771,"b":[18,0,753,710]},"B":{"d":"M62 0V710H360Q496 710 570 664Q645 617 645 516Q645 386 498 368V366Q587 357 631 314Q675 270 675 196Q675 96 601 48Q527 0 390 0ZM258 425H352Q394 425 422 442Q449 458 449 492Q449 528 422 544Q395 560 352 560H258ZM258 150H377Q420 150 450 168Q479 185 479 223Q479 261 450 279Q421 297 377 297H258Z","adv":718,"b":[62,0,675,710]},"C":{"d":"M383 -16Q284 -16 206 28Q129 72 84 154Q40 237 40 354Q40 466 82 550Q124 633 202 680Q280 726 387 726Q533 726 614 655Q696 584 719 448L516 441Q506 502 472 536Q438 569 387 569Q314 569 278 509Q241 449 241 354Q241 257 279 199Q317 141 385 141Q443 141 475 176Q507 212 516 277L720 270Q697 131 613 58Q529 -16 383 -16Z","adv":755,"b":[40,-16,720,726]},"D":{"d":"M62 0V710H323Q502 710 598 618Q694 525 694 354Q694 184 600 92Q505 0 329 0ZM258 157H323Q412 157 452 205Q493 253 493 355Q493 457 452 505Q412 553 323 553H258Z","adv":730,"b":[62,0,694,710]},"E":{"d":"M62 0V710H588V553H258V434H576V278H258V157H596V0Z","adv":634,"b":[62,0,596,710]},"F":{"d":"M62 0V710H581V553H258V425H563V269H258V0Z","adv":614,"b":[62,0,581,710]},"G":{"d":"M375 -16Q271 -16 196 30Q121 77 80 160Q40 243 40 354Q40 461 82 545Q123 629 201 678Q279 726 389 726Q535 726 613 658Q691 590 717 467L514 459Q505 512 476 540Q447 569 391 569Q319 569 280 510Q241 451 241 354Q241 258 278 200Q316 141 395 141Q450 141 483 168Q516 196 523 246H390V376H719V0H605L599 91Q571 41 512 12Q452 -16 375 -16Z","adv":764,"b":[40,-16,719,726]},"H":{"d":"M62 0V710H258V436H469V710H665V0H469V279H258V0Z","adv":727,"b":[62,0,665,710]},"I":{"d":"M62 0V710H258V0Z","adv":320,"b":[62,0,258,710]},"J":{"d":"M320 -16Q226 -16 164 21Q101 58 70 122Q38 186 37 267L233 275Q235 203 258 172Q280 141 320 141Q359 141 382 168Q404 196 404 260V710H600V260Q600 176 564 114Q529 52 466 18Q403 -16 320 -16Z","adv":647,"b":[37,-16,600,710]},"K":{"d":"M62 0V710H258V429L475 710H697L448 393L711 0H494L320 266L258 190V0Z","adv":721,"b":[62,0,711,710]},"L":{"d":"M62 0V710H258V157H567V0Z","adv":595,"b":[62,0,567,710]},"M":{"d":"M62 0V710H320L470 259L620 710H878V0H682V400L539 3H400L258 400V0Z","adv":940,"b":[62,0,878,710]},"N":{"d":"M62 0V710H260L497 310V710H693V0H495L258 380V0Z","adv":755,"b":[62,0,693,710]},"O":{"d":"M400 -16Q288 -16 207 29Q126 74 83 157Q40 240 40 354Q40 468 83 552Q126 635 207 680Q288 726 400 726Q513 726 594 680Q674 635 717 552Q760 468 760 354Q760 240 717 157Q674 74 594 29Q513 -16 400 -16ZM400 141Q475 141 517 196Q559 252 559 354Q559 456 517 512Q475 569 400 569Q325 569 283 512Q241 456 241 354Q241 252 283 196Q325 141 400 141Z","adv":800,"b":[40,-16,760,726]},"P":{"d":"M62 0V710H366Q500 710 576 645Q653 580 653 467Q653 393 618 338Q584 284 520 254Q455 225 366 225H258V0ZM258 382H351Q397 382 425 404Q453 425 453 467Q453 509 426 531Q398 553 351 553H258Z","adv":686,"b":[62,0,653,710]},"Q":{"d":"M579 -57 527 7Q481 -16 397 -16Q290 -16 210 30Q129 76 84 160Q40 243 40 354Q40 461 80 545Q121 629 201 678Q281 726 397 726Q513 726 592 678Q672 629 712 545Q753 461 753 354Q753 255 720 184Q688 114 629 64L727 -57ZM397 141Q414 141 426 145L331 261H479L515 213Q532 234 542 266Q552 299 552 354Q552 410 536 459Q521 508 487 538Q453 569 397 569Q341 569 306 538Q272 508 256 459Q241 410 241 354Q241 299 257 250Q273 201 308 171Q342 141 397 141Z","adv":793,"b":[40,-57,753,726]},"R":{"d":"M62 0V710H401Q481 710 540 684Q600 658 632 611Q665 564 665 500Q665 433 632 387Q598 341 537 322Q594 315 622 284Q651 253 655 200L671 0H471L461 166Q459 205 440 224Q421 242 373 242H258V0ZM258 399H365Q414 399 440 420Q465 440 465 477Q465 553 365 553H258Z","adv":714,"b":[62,0,671,710]},"S":{"d":"M367 -16Q220 -16 139 52Q58 121 50 238L245 247Q253 195 282 166Q312 138 369 138Q414 138 438 154Q463 169 463 200Q463 219 454 234Q444 248 416 260Q389 271 335 282Q238 302 178 328Q118 355 90 397Q63 439 63 504Q63 570 97 620Q131 670 195 698Q259 726 349 726Q444 726 508 694Q572 662 608 606Q643 550 650 476L457 468Q453 517 424 544Q396 572 347 572Q305 572 282 555Q259 538 259 510Q259 477 286 460Q312 442 381 430Q486 412 547 381Q608 350 634 307Q659 264 659 208Q659 104 582 44Q505 -16 367 -16Z","adv":709,"b":[50,-16,659,726]},"T":{"d":"M217 0V553H10V710H621V553H414V0Z","adv":631,"b":[10,0,621,710]},"U":{"d":"M356 -16Q262 -16 192 18Q123 52 85 114Q47 177 47 262V710H243V262Q243 204 272 172Q301 141 356 141Q412 141 441 172Q470 204 470 262V710H666V262Q666 177 628 114Q590 52 520 18Q451 -16 356 -16Z","adv":713,"b":[47,-16,666,710]},"V":{"d":"M274 0 18 710H218L386 222L554 710H754L496 0Z","adv":772,"b":[18,0,754,710]},"W":{"d":"M231 0 36 710H238L344 272L453 710H609L718 272L823 710H1025L831 0H631L531 390L431 0Z","adv":1061,"b":[36,0,1025,710]},"X":{"d":"M10 0 257 356 12 710H238L373 502L502 710H730L486 358L732 0H506L371 212L238 0Z","adv":742,"b":[10,0,732,710]},"Y":{"d":"M236 0V266L-8 710H204L335 454L464 710H676L433 266V0Z","adv":668,"b":[-8,0,676,710]},"Z":{"d":"M26 0V148L337 553H44V710H586V562L265 157H601V0Z","adv":627,"b":[26,0,601,710]},"0":{"d":"M357 -16Q259 -16 188 28Q116 73 78 156Q40 239 40 354Q40 469 78 552Q117 636 188 681Q259 726 357 726Q455 726 526 681Q596 636 634 552Q673 469 673 354Q673 240 635 157Q597 74 526 29Q455 -16 357 -16ZM357 141Q413 141 442 193Q472 245 472 354Q472 569 357 569Q241 569 241 354Q241 245 270 193Q300 141 357 141Z","adv":713,"b":[40,-16,673,726]},"1":{"d":"M194 0V428H36V564H98Q170 564 202 596Q234 628 234 710H390V0Z","adv":492,"b":[36,0,390,710]},"2":{"d":"M57 0Q57 102 82 173Q107 244 160 296Q213 347 296 390Q344 415 372 432Q399 450 410 466Q421 483 421 504Q421 533 402 551Q383 569 348 569Q265 569 256 463L56 474Q64 594 140 660Q216 726 346 726Q477 726 549 666Q621 605 621 506Q621 450 602 412Q583 375 543 344Q503 314 440 280Q362 238 326 208Q291 178 288 157H621V0Z","adv":676,"b":[56,0,621,726]},"3":{"d":"M339 -16Q198 -16 122 48Q45 111 40 225L239 231Q248 141 339 141Q382 141 408 162Q433 184 433 218Q433 256 406 276Q379 297 331 297H262V429H331Q365 429 388 445Q412 461 412 498Q412 529 394 549Q376 569 333 569Q290 569 268 550Q247 531 242 504L46 513Q57 611 132 668Q207 726 333 726Q471 726 542 672Q612 617 612 522Q612 469 580 430Q547 391 488 372Q634 333 634 200Q634 100 556 42Q477 -16 339 -16Z","adv":674,"b":[40,-16,634,726]},"4":{"d":"M368 0V123H20V272L324 710H564V280H644V123H564V0ZM219 280H368V486Z","adv":684,"b":[20,0,644,710]},"5":{"d":"M348 -16Q206 -16 134 44Q62 103 53 204L250 212Q268 142 348 142Q396 142 422 168Q448 194 448 242Q448 286 421 314Q394 342 348 342Q309 342 284 324Q260 307 250 284H58L109 710H599V553H272L255 422Q281 445 320 460Q358 474 410 474Q485 474 538 444Q591 413 620 360Q648 308 648 242Q648 161 612 103Q575 45 508 14Q440 -16 348 -16Z","adv":701,"b":[53,-16,648,710]},"6":{"d":"M333 -16Q184 -16 112 74Q40 164 40 321Q40 441 76 532Q112 624 182 675Q252 726 354 726Q463 726 530 674Q596 621 615 528L441 516Q429 544 410 558Q391 573 353 573Q301 573 269 533Q237 493 228 408L227 404Q249 427 286 442Q322 458 375 458Q449 458 504 430Q559 402 589 351Q619 300 619 232Q619 152 583 96Q547 41 483 12Q419 -16 333 -16ZM330 130Q374 130 400 158Q427 185 427 230Q427 274 401 303Q375 332 332 332Q287 332 260 304Q232 275 232 230Q232 185 259 158Q286 130 330 130Z","adv":649,"b":[40,-16,619,726]},"7":{"d":"M155 0Q155 165 214 304Q272 444 363 553H20V710H558V563Q493 491 447 410Q401 330 377 230Q353 130 353 0Z","adv":558,"b":[20,0,558,710]},"8":{"d":"M352 -16Q202 -16 116 36Q30 89 30 192Q30 262 70 311Q109 360 179 381Q125 400 95 440Q65 479 65 531Q65 620 138 673Q210 726 352 726Q495 726 567 673Q639 620 639 531Q639 478 608 439Q578 400 523 381Q593 360 634 312Q674 263 674 192Q674 89 588 36Q503 -16 352 -16ZM352 440Q393 440 417 456Q441 471 441 504Q441 534 418 552Q396 570 352 570Q309 570 286 552Q263 534 263 504Q263 471 287 456Q311 440 352 440ZM352 142Q406 142 440 166Q473 189 473 227Q473 267 440 292Q406 316 352 316Q298 316 264 292Q231 267 231 227Q231 189 264 166Q298 142 352 142Z","adv":704,"b":[30,-16,674,726]},"9":{"d":"M309 -16Q203 -16 138 30Q74 77 45 175L227 185Q247 137 309 137Q368 137 396 172Q423 208 428 291V294Q377 234 267 234Q196 234 142 263Q89 292 60 344Q30 396 30 466Q30 546 64 604Q98 662 161 694Q224 726 309 726Q616 726 616 368Q616 178 538 81Q459 -16 309 -16ZM318 360Q362 360 387 390Q412 419 412 470Q412 523 388 552Q363 580 318 580Q275 580 250 552Q224 523 224 470Q224 419 250 390Q275 360 318 360Z","adv":656,"b":[30,-16,616,726]},".":{"d":"M32 0V180H228V0Z","adv":260,"b":[32,0,228,180]}," ":{"d":"","adv":214,"b":null} },"k":{"AB":-30,"AC":-50,"AD":-30,"AE":-30,"AF":-30,"AG":-50,"AH":-30,"AI":-30,"AJ":-22,"AK":-19,"AL":-19,"AM":-30,"AN":-30,"AO":-50,"AP":-30,"AQ":-50,"AR":-30,"AS":-50,"AT":-106,"AU":-30,"AV":-120,"AW":-120,"AY":-90,"AZ":-10,"A3":-52,"A7":-106,"BA":-40,"BB":-8,"BC":-10,"BD":-8,"BE":-5,"BF":-8,"BG":-10,"BH":-8,"BI":-8,"BM":-8,"BN":-8,"BO":-10,"BP":-8,"BQ":-10,"BR":-8,"BS":-10,"BT":-30,"BV":-50,"BW":-50,"BY":-60,"B7":-30,"CA":-32,"CB":-20,"CD":-20,"CE":-20,"CF":-20,"CH":-20,"CI":-20,"CK":-3,"CL":-3,"CM":-20,"CN":-20,"CP":-20,"CR":-20,"CT":-15,"CV":-30,"CW":-30,"CX":-20,"CY":-30,"C7":-15,"DA":-60,"DB":4,"DD":4,"DE":4,"DF":4,"DH":4,"DI":4,"DJ":-6,"DK":-17,"DL":-17,"DM":4,"DN":4,"DP":4,"DR":4,"DT":-40,"DV":-62,"DW":-62,"DX":-40,"DY":-50,"DZ":-10,"D2":-15,"D7":-40,"D.":-20,"EB":2,"ED":2,"EE":2,"EF":2,"EH":2,"EI":2,"EM":2,"EN":-3,"EP":2,"ER":2,"EV":4,"EW":4,"EY":-20,"FA":-88,"FB":-10,"FD":-10,"FE":-10,"FF":-10,"FH":-10,"FI":-10,"FJ":-60,"FK":-20,"FL":-20,"FM":-10,"FN":-10,"FP":-10,"FR":-10,"FX":-20,"FY":-10,"FZ":-10,"F.":-80,"GT":-20,"GV":-40,"GW":-40,"GX":-20,"GY":-20,"G7":-20,"HA":-10,"HB":-10,"HC":-18,"HD":-10,"HE":-10,"HF":-10,"HG":-18,"HH":-10,"HI":-10,"HJ":-10,"HM":-10,"HN":-10,"HO":-18,"HP":-10,"HQ":-18,"HR":-10,"HS":-18,"HT":-20,"HU":15,"HV":-30,"HW":-30,"HX":-10,"HY":-20,"HZ":-10,"H7":-20,"IA":-10,"IB":-10,"IC":-18,"ID":-10,"IE":-10,"IF":-10,"IG":-18,"IH":-10,"II":-10,"IJ":-10,"IM":-10,"IN":-10,"IO":-18,"IP":-10,"IQ":-18,"IR":-10,"IS":-18,"IT":-20,"IU":15,"IV":-30,"IW":-30,"IX":-10,"IY":-20,"IZ":-10,"I7":-20,"JA":-30,"JB":15,"JD":15,"JE":15,"JF":15,"JH":15,"JI":15,"JJ":-10,"JM":15,"JN":15,"JP":15,"JR":15,"JU":10,"JX":-20,"JY":-10,"KB":-10,"KC":-40,"KD":-10,"KE":-10,"KF":-10,"KG":-40,"KH":-10,"KI":-10,"KJ":-30,"KK":-16,"KL":-16,"KM":-10,"KN":-10,"KO":-40,"KP":-10,"KQ":-40,"KR":-10,"KS":-40,"KT":-2,"KU":-20,"KV":-10,"KW":-10,"KZ":-10,"K7":-2,"LA":-20,"LB":-20,"LC":-40,"LD":-20,"LE":-20,"LF":-20,"LG":-40,"LH":-20,"LI":-20,"LJ":-18,"LK":-20,"LL":-20,"LM":-20,"LN":-20,"LO":-40,"LP":-20,"LQ":-40,"LR":-20,"LS":-40,"LT":-120,"LU":-30,"LV":-120,"LW":-120,"LY":-160,"LZ":-10,"L7":-120,"L.":2,"MA":-10,"MB":-10,"MC":-18,"MD":-10,"ME":-10,"MF":-10,"MG":-18,"MH":-10,"MI":-10,"MJ":-10,"MM":-10,"MN":-10,"MO":-18,"MP":-10,"MQ":-18,"MR":-10,"MS":-18,"MT":-20,"MU":15,"MV":-30,"MW":-30,"MX":-10,"MY":-20,"MZ":-10,"M7":-20,"NA":-10,"NB":-10,"NC":-18,"ND":-10,"NE":-10,"NF":-10,"NG":-18,"NH":-10,"NI":-10,"NJ":-10,"NM":-10,"NN":-10,"NO":-18,"NP":-10,"NQ":-18,"NR":-10,"NS":-18,"NT":-20,"NU":15,"NV":-30,"NW":-30,"NX":-10,"NY":-20,"NZ":-10,"N7":-20,"OA":-60,"OB":4,"OD":4,"OE":4,"OF":4,"OH":4,"OI":4,"OJ":-6,"OK":-17,"OL":-17,"OM":4,"ON":4,"OP":4,"OR":4,"OT":-40,"OV":-62,"OW":-62,"OX":-40,"OY":-50,"OZ":-10,"O2":-15,"O7":-40,"O.":-20,"PA":-92,"PB":-20,"PC":-20,"PD":-20,"PE":-20,"PF":-20,"PG":-20,"PH":-20,"PI":-20,"PJ":-80,"PM":-20,"PN":-20,"PO":-20,"PP":-20,"PQ":-20,"PR":-20,"PS":-20,"PV":-50,"PW":-50,"PX":-40,"PY":-40,"PZ":-30,"P.":-100,"QA":-60,"QB":4,"QD":4,"QE":4,"QF":4,"QH":4,"QI":4,"QJ":-6,"QK":-17,"QL":-17,"QM":4,"QN":4,"QP":4,"QR":4,"QT":-40,"QV":-62,"QW":-62,"QX":-40,"QY":-50,"QZ":-10,"Q2":-15,"Q7":-40,"Q.":-20,"RA":-10,"RC":-15,"RG":-15,"RK":-11,"RL":-11,"RO":-15,"RQ":-15,"RS":-15,"RT":-16,"RV":-50,"RW":-50,"RY":-30,"R7":-16,"SA":-60,"SB":4,"SD":4,"SE":4,"SF":4,"SH":4,"SI":4,"SJ":-6,"SK":-17,"SL":-17,"SM":4,"SN":4,"SP":4,"SR":4,"ST":-40,"SV":-62,"SW":-62,"SX":-40,"SY":-50,"SZ":-10,"S2":-15,"S7":-40,"S.":-20,"TA":-106,"TB":-10,"TC":-40,"TD":-10,"TE":-10,"TF":-10,"TG":-40,"TH":-10,"TI":-10,"TJ":-120,"TK":-20,"TL":-20,"TM":-10,"TN":-10,"TO":-40,"TP":-10,"TQ":-40,"TR":-10,"TS":-40,"TT":10,"TV":-10,"TW":-10,"TX":-2,"TY":10,"T4":-23,"T7":10,"T.":-80,"UA":-30,"UB":15,"UD":15,"UE":15,"UF":15,"UH":15,"UI":15,"UJ":-10,"UM":15,"UN":15,"UP":15,"UR":15,"UU":10,"UX":-20,"UY":-10,"VA":-120,"VB":-30,"VC":-60,"VD":-30,"VE":-30,"VF":-30,"VG":-60,"VH":-30,"VI":-30,"VJ":-80,"VK":-15,"VL":-15,"VM":-30,"VN":-30,"VO":-60,"VP":-30,"VQ":-60,"VR":-30,"VS":-60,"VT":10,"VV":-10,"VW":-10,"VX":-10,"VZ":-20,"V0":-20,"V1":-20,"V2":-40,"V3":-40,"V4":-60,"V5":-10,"V6":-20,"V7":10,"V8":-20,"V9":-20,"V.":-66,"WA":-120,"WB":-30,"WC":-60,"WD":-30,"WE":-30,"WF":-30,"WG":-60,"WH":-30,"WI":-30,"WJ":-80,"WK":-15,"WL":-15,"WM":-30,"WN":-30,"WO":-60,"WP":-30,"WQ":-60,"WR":-30,"WS":-60,"WT":10,"WV":-10,"WW":-10,"WX":-10,"WZ":-20,"W0":-20,"W1":-20,"W2":-40,"W3":-40,"W4":-60,"W5":-10,"W6":-20,"W7":10,"W8":-20,"W9":-20,"W.":-66,"XB":-10,"XC":-40,"XD":-10,"XE":-10,"XF":-10,"XG":-40,"XH":-10,"XI":-10,"XJ":-30,"XK":-16,"XL":-16,"XM":-10,"XN":-10,"XO":-40,"XP":-10,"XQ":-40,"XR":-10,"XS":-40,"XT":-2,"XU":-20,"XV":-10,"XW":-10,"XZ":-10,"X7":-2,"YA":-90,"YB":-20,"YC":-50,"YD":-20,"YE":-20,"YF":-20,"YG":-50,"YH":-20,"YI":-20,"YJ":-140,"YM":-20,"YN":-20,"YO":-50,"YP":-20,"YQ":-50,"YR":-20,"YS":-50,"YT":10,"YU":-10,"YY":20,"YZ":-10,"Y7":10,"ZA":-20,"ZB":-10,"ZC":-20,"ZD":-10,"ZE":-10,"ZF":-10,"ZG":-20,"ZH":-10,"ZI":-10,"ZJ":-20,"ZM":-10,"ZN":-10,"ZO":-20,"ZP":-10,"ZQ":-20,"ZR":-10,"ZS":-20,"ZV":-20,"ZW":-20,"ZX":-10,"ZY":-10,"0T":-40,"00":10,"01":-10,"04":4,"06":10,"07":-40,"1A":-20,"1C":-20,"1G":-20,"1K":-11,"1L":-11,"1O":-20,"1Q":-20,"1S":-20,"1T":-30,"10":-20,"11":-40,"12":-10,"14":-20,"16":-20,"17":-30,"18":-20,"2A":-10,"2C":-16,"2G":-16,"2O":-16,"2Q":-16,"2S":-16,"2T":-20,"21":-8,"23":-25,"24":-20,"27":-20,"3A":-44,"3T":-20,"37":-20,"4T":-30,"40":-10,"41":-20,"43":-20,"46":-10,"47":-30,"5A":-20,"5T":-50,"50":-20,"52":-10,"56":-20,"57":-50,"6A":-30,"6T":-30,"61":-20,"62":-14,"67":-30,"7A":-40,"7C":-10,"7G":-10,"7O":-10,"7Q":-10,"7S":-10,"7T":20,"71":10,"72":-10,"74":-30,"77":20,"78":-6,"7.":-80,"8T":-20,"81":-10,"87":-20,"9T":-40,"90":10,"91":-10,"94":4,"96":10,"97":-40,".C":-20,".G":-20,".J":10,".O":-20,".Q":-20,".S":-20,".T":-60,".V":-66,".W":-66,".1":-60,".7":-60} } };
+    const W = 1920, H = 1080, CX = 960, CY = 540, DUR = 15;
+    const RED = '#C60000', BLACK = pal.ink, WHITE = pal.paper;   // WHITE is the paper the film is drawn on, BLACK its ink
+    const D2R = Math.PI / 180;
+
+    /* ---------------- easing: exponential curves and a critically damped spring ---------------- */
+    const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+    const lerp = (a, b, u) => a + (b - a) * u;
+    const seg = (t, t0, d) => clamp((t - t0) / d);
+    const E10 = Math.pow(2, -10);
+    const expoOut = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : (1 - Math.pow(2, -10 * x)) / (1 - E10));
+    const expoIn = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : (Math.pow(2, 10 * x - 10) - E10) / (1 - E10));
+    const expoInOut = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? expoIn(2 * x) / 2 : 0.5 + expoOut(2 * x - 1) / 2);
+    const spring = (x, w = 9) => { if (x <= 0) return 0; if (x >= 1) return 1; const f = (u) => 1 - (1 + w * u) * Math.exp(-w * u); return f(x) / f(1); };
+    const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+
+    /* ---------------- SVG output ---------------- */
+    const fx = (v) => Math.round(v * 100) / 100;
+    let S, DEFS, NID;
+    const push = (s) => S.push(s);
+    const ptsD = (p) => { let d = 'M' + fx(p[0][0]) + ' ' + fx(p[0][1]); for (let i = 1; i < p.length; i++) d += 'L' + fx(p[i][0]) + ' ' + fx(p[i][1]); return d + 'Z'; };
+    const rectD = (x, y, w, h) => ptsD([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]);
+    const rect = (x, y, w, h, fill, extra = '') => push(`\x3crect x="${fx(x)}" y="${fx(y)}" width="${fx(w)}" height="${fx(h)}" fill="${fill}"${extra}/>`);
+    const poly = (p, fill, extra = '') => push(`\x3cpath d="${ptsD(p)}" fill="${fill}"${extra}/>`);
+    const clipOpen = (d) => { const id = 'k' + NID++; DEFS.push(`\x3cclipPath id="${id}">\x3cpath d="${d}"/>\x3c/clipPath>`); push(`\x3cg clip-path="url(#${id})">`); };
+    const gOpen = (tf) => push(`\x3cg transform="${tf}">`);
+    const gClose = () => push('\x3c/g>');
+    const tr = (p, dx, dy) => p.map(([x, y]) => [x + dx, y + dy]);
+    const zoomPts = (p, z, ox = CX, oy = CY) => p.map(([x, y]) => [ox + (x - ox) * z, oy + (y - oy) * z]);
+    const rectPts = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+    const FRAME_D = rectD(0, 0, W, H);
+    const SEAM = (c) => ` stroke="${c}" stroke-width="0.7" stroke-linejoin="round"`;
+
+    /* ---------------- colour ---------------- */
+    const s2l = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+    const l2s = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055);
+    const hexRGB = (h) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16));
+    const toHex = (rgb) => '#' + rgb.map((v) => { v = Math.round(clamp(v, 0, 255)); return (v < 16 ? '0' : '') + v.toString(16); }).join('');
+    const RGB = { [RED]: hexRGB(RED), [BLACK]: hexRGB(BLACK), [WHITE]: hexRGB(WHITE) };
+    const LIN = {}; for (const k in RGB) LIN[k] = RGB[k].map((v) => s2l(v / 255));
+    // one directional light, upper left, low: it throws long shadows along the R's own diagonal
+    const ELEV = 22 * D2R, AMB = 0.68, DIF = (1 - AMB) / Math.sin(ELEV), SHEEN = 0.055;
+    // shaded value of a palette colour; b = 1 is a top face, which stays exactly on palette
+    const shadeRGB = (base, b) => LIN[base].map((c) => 255 * l2s(clamp(c * b + SHEEN * Math.max(0, b - 1))));
+    const faceColor = (base, b, d) => { const a = RGB[base], s = shadeRGB(base, b); return toHex(a.map((v, i) => lerp(v, s[i], d))); };
+
+    /* ---------------- the REDZ geometry: the supplied vector paths, untouched ---------------- */
+    const _l = Math.hypot(33.204, 50.496);
+    const DIR = [33.204 / _l, 50.496 / _l];           // the R's leg: 56.67° below horizontal (screen)
+    const NRM = [DIR[1], -DIR[0]];                    // across it
+    const polyD = (s) => 'M' + s.trim().split(/\s+/).join('L') + 'Z';
+    const LOGO = {
+      R: { d: 'M552.246,424.459v-6.193h56.921v6.193H552.246z M519.042,508.301h65.354l-33.204-50.496h7.601l33.204,50.496h44.577v-49.543h-22.663v-6.193h22.663V390.16H519.042V508.301z', box: [519.042, 390.16, 117.532, 118.141] },
+      E: { d: polyD('643.426,508.301 760.958,508.301 760.958,473.049 675.576,473.049 675.576,466.856 741.984,466.856 741.984,431.604 675.576,431.604 675.576,425.411 760.958,425.411 760.958,390.16 643.426,390.16'), box: [643.426, 390.16, 117.532, 118.141] },
+      D: { d: 'M572.538,607.863v-68.598h6.852v68.598H572.538z M519.042,632.635h85.382l32.15-29.059v-60.023l-32.15-29.059h-85.382V632.635z', box: [519.042, 514.494, 117.532, 118.141] },
+      Z: { d: polyD('643.426,632.635 760.958,632.635 760.958,580.948 670.832,610.96 670.832,604.484 760.958,574.472 760.958,514.494 643.426,514.494 643.426,566.18 732.497,536.169 732.497,542.644 643.426,572.656'), box: [643.426, 514.494, 117.532, 118.141] },
+      THE: { d: 'M568.936,376.982v-17.991h15.265v3.271h-10.358v4.089h8.45 v3.271h-8.45v4.089h10.358v3.271H568.936z M543.442,376.982v-17.991h4.907v7.36h7.633v-7.36h4.907v17.991h-4.907v-7.36h-7.633v7.36 H543.442z M519.582,358.991h16.628v3.271h-5.861v14.72h-4.907v-14.72h-5.86V358.991z' },
+      COMM: { d: 'M755.331,664.598v-4.927h4.928v4.927H755.331z M724.887,664.598v-18.068h7.229l3.613,11.717l3.614-11.717h7.228v18.068h-4.927v-11.498l-3.998,11.498h-3.833l-3.997-11.498 v11.498H724.887z M695.474,664.598v-18.068h7.226l3.613,11.717l3.616-11.717h7.226v18.068h-4.928v-11.498l-3.998,11.498h-3.833 l-3.995-11.498v11.498H695.474z M682.812,655.564c0-3.1-2.021-5.612-4.517-5.612s-4.517,2.512-4.517,5.612s2.022,5.612,4.517,5.612 S682.812,658.664,682.812,655.564z M687.74,655.564c0-5.216-4.226-9.444-9.444-9.444c-5.216,0-9.445,4.228-9.445,9.444 s4.229,9.444,9.445,9.444C683.514,665.008,687.74,660.78,687.74,655.564z M661.119,651.712c-1.816-4.07-6.234-6.314-10.594-5.384 c-4.357,0.929-7.474,4.779-7.474,9.236c0,4.457,3.117,8.307,7.474,9.236c4.36,0.93,8.778-1.314,10.594-5.384v-1.554h-4.503 c-0.872,2.416-2.986,3.744-5.067,3.189c-2.082-0.553-3.57-2.84-3.57-5.487c0-2.646,1.488-4.933,3.57-5.487 c2.081-0.556,4.195,0.773,5.067,3.189h4.503V651.712z' },
+    };
+    // each letter's cuts, as they slot into its solid block; edge cuts run 2 units past the edge
+    const CUTS = {
+      R: [
+        { p: [[551.192, 457.805], [558.793, 457.805], [593.312, 510.301], [585.711, 510.301]], o: [588.854, 510.301], a: [-DIR[0], -DIR[1]] },
+        { p: [[552.246, 418.266], [609.167, 418.266], [609.167, 424.459], [552.246, 424.459]], o: [552.246, 421], a: [1, 0] },
+        { p: [[613.911, 452.565], [638.574, 452.565], [638.574, 458.758], [613.911, 458.758]], o: [638.574, 455], a: [-1, 0] },
+      ],
+      E: [{ p: [[762.958, 425.411], [675.576, 425.411], [675.576, 431.604], [741.984, 431.604], [741.984, 466.856], [675.576, 466.856], [675.576, 473.049], [762.958, 473.049]], o: [762.958, 449], a: [-1, 0] }],
+      D: [
+        { p: [[602.211, 512.494], [638.574, 512.494], [638.574, 545.361]], o: [638.574, 512.494], a: [-0.6705, 0.7418] },
+        { p: [[602.211, 634.635], [638.574, 634.635], [638.574, 601.768]], o: [638.574, 634.635], a: [-0.6705, -0.7418] },
+        { p: [[572.538, 539.265], [579.39, 539.265], [579.39, 607.863], [572.538, 607.863]], o: [575.964, 539.265], a: [0, 1] },
+      ],
+      Z: [
+        { p: [[762.958, 573.806], [670.832, 604.484], [670.832, 610.96], [762.958, 580.282]], o: [762.958, 577.044], a: [-0.9488, 0.3159] },
+        { p: [[641.426, 566.854], [732.497, 536.169], [732.497, 542.644], [641.426, 573.33]], o: [641.426, 570.092], a: [0.9476, -0.3193] },
+      ],
+    };
+    for (const k in CUTS) for (const c of CUTS[k]) c.len = Math.max(...c.p.map(([x, y]) => (x - c.o[0]) * c.a[0] + (y - c.o[1]) * c.a[1])) + 0.5;
+    // the logo's block area (241.916 × 242.475) becomes the 480 px square of the opening
+    const LS = 480 / 242.475, LCX = 519.042 + 241.916 / 2, LCY = 390.16 + 242.475 / 2;
+    const lx = (x) => CX + (x - LCX) * LS, ly = (y) => CY + (y - LCY) * LS;
+    const QKEY = ['R', 'E', 'D', 'Z'];
+    const LB = {}; for (const k of QKEY) { const b = LOGO[k].box; LB[k] = [lx(b[0]), ly(b[1]), b[2] * LS, b[3] * LS]; }
+    const LOGO_TF = `matrix(${fx(LS * 1e3) / 1e3} 0 0 ${fx(LS * 1e3) / 1e3} ${fx(CX - LCX * LS)} ${fx(CY - LCY * LS)})`;
+
+    /* ---------------- module grid: 120 px cells, gaps at the logo's slit ratio ---------------- */
+    const CELL = 120, GAP = 6.6, MOD = CELL - GAP, IN = GAP / 2;
+    const cellRect = (x, y) => [x + IN, y + IN, MOD, MOD];
+    const MASS_L = [], MASS_R = [];
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) MASS_L.push([360 + c * CELL, 420 + r * CELL]);
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) MASS_R.push([1080 + c * CELL, 420 + r * CELL]);
+    const CENTER_MOD = cellRect(900, 480);
+    const BEAM = [720 - IN, 480 + IN, 1080 + IN - (720 - IN), MOD];   // spans the gap, touching both masses
+    const GX = 420, GY = 240, gx = (c) => GX + c * CELL, gy = (r) => GY + r * CELL;
+    const QUAD = [];
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) if (r !== 2 && c !== 4) QUAD.push({ c, r, q: (r < 2 ? 0 : 2) + (c < 4 ? 0 : 1) });
+    const massToGrid = (m, west) => [m[0] + (west ? 60 : -60), m[1] === 420 ? 360 : 600];
+    const MOVERS = [...MASS_L.map((m) => ({ from: m, to: massToGrid(m, true) })), ...MASS_R.map((m) => ({ from: m, to: massToGrid(m, false) }))];
+    const RISERS = QUAD.filter((q) => !MOVERS.some((m) => m.to[0] === gx(q.c) && m.to[1] === gy(q.r)));
+    const RINGS = [[[3, 2], [5, 2], [4, 1], [4, 3]], [[2, 2], [6, 2], [4, 0], [4, 4]], [[1, 2], [7, 2]], [[0, 2], [8, 2]]];
+    const RING_T = [7.0, 7.125, 7.5, 7.625];
+    // back quadrants step up towards the far corner; front quadrants stay low so the channel reads
+    const landH = (c, r) => (r < 2 ? 118 + 17 * c + 38 * (1 - r) + ((c * 7 + r * 5) % 3) * 12 : 38 + 6 * c + 12 * ((c + r) % 2) + 8 * (r - 3));
+
+    /* ---------------- typography: Geist 500 / 700 / 900 as outlines ---------------- */
+    const gid = (w, ch) => 'g' + w + (ch === '.' ? 'dot' : ch);
+    const memo = {};
+    function measure(word, w, F, track) {
+      const key = word + '|' + w + '|' + F + '|' + track; if (memo[key]) return memo[key];
+      const G = GLY[w], s = F / G.upm, chars = []; let pen = 0;
+      for (let i = 0; i < word.length; i++) {
+        const ch = word[i], g = G.g[ch];
+        chars.push({ ch, pen, l: g.b ? pen + g.b[0] * s : pen, r: g.b ? pen + g.b[2] * s : pen, ink: !!g.b, b: g.b });
+        pen += g.adv * s + track * F + (i < word.length - 1 ? (G.k[ch + word[i + 1]] || 0) * s : 0);
+      }
+      const ink = chars.filter((c) => c.ink);
+      return (memo[key] = { chars, width: pen, left: ink[0].l, right: ink[ink.length - 1].r, cap: G.cap * s, s });
+    }
+    // a line of type; a final full stop becomes the spark, a small square on the baseline
+    function makeLine(word, w, F, track, x, base, align) {
+      const M = measure(word, w, F, track);
+      let x0 = x - M.left;
+      if (align === 'right') x0 = x - M.right;
+      if (align === 'center') x0 = x - (M.left + M.right) / 2;
+      const L = { word, w, F, track, M, x0, base };
+      if (word.endsWith('.')) {
+        const c = M.chars[M.chars.length - 1], q = 0.19 * F, cx = c.pen + (c.b[0] + c.b[2]) / 2 * M.s;
+        L.sq = [cx - q / 2, -q, q];                        // relative to (x0, base)
+      }
+      return L;
+    }
+    const lineInk = (L) => [L.x0 + L.M.left, L.x0 + L.M.right];
+    const wordBox = (L) => {
+      const cs = L.M.chars.filter((c, i) => c.ink && !(L.sq && i === L.M.chars.length - 1)), s = L.M.s;
+      let top = Infinity, bot = -Infinity;
+      for (const c of cs) { top = Math.min(top, L.base - c.b[3] * s); bot = Math.max(bot, L.base - c.b[1] * s); }
+      const x0 = L.x0 + cs[0].l, x1 = L.x0 + cs[cs.length - 1].r;
+      return [x0, top, x1 - x0, bot - top];
+    };
+    // draws the glyphs of a line; sq: colour of the full stop (null = leave it out)
+    function drawLine(L, color, sq, dx = 0, dy = 0) {
+      const s = fx(L.M.s * 1e4) / 1e4;
+      let out = `\x3cg fill="${color}">`;
+      L.M.chars.forEach((c, i) => {
+        if (!c.ink) return;
+        if (L.sq && i === L.M.chars.length - 1) return;
+        out += `\x3cuse href="#${gid(L.w, c.ch)}" transform="matrix(${s} 0 0 ${-s} ${fx(L.x0 + c.pen + dx)} ${fx(L.base + dy)})"/>`;
+      });
+      push(out + '\x3c/g>');
+      if (L.sq && sq) rect(L.x0 + L.sq[0] + dx, L.base + L.sq[1] + dy, L.sq[2], L.sq[2], sq);
+    }
+    function glyphUse(L, i, color, dx = 0) {
+      const c = L.M.chars[i], s = fx(L.M.s * 1e4) / 1e4;
+      push(`\x3cuse href="#${gid(L.w, c.ch)}" fill="${color}" transform="matrix(${s} 0 0 ${-s} ${fx(L.x0 + c.pen + dx)} ${fx(L.base)})"/>`);
+    }
+
+    /* ---------------- bands along the cut ---------------- */
+    function bandPts(o0, o1, cx = CX, cy = CY, L = 4000) {
+      const p = (o, s) => [cx + NRM[0] * o + DIR[0] * s, cy + NRM[1] * o + DIR[1] * s];
+      return [p(o0, -L), p(o1, -L), p(o1, L), p(o0, L)];
+    }
+
+    /* ============================== BARS 1–2: the spark, the message ============================== */
+    let IDEAS, L2a, L2b, L6, SLOT_TL = {}, SLOT_BR = {};
+    function sparkState(t) {
+      const blade = expoOut(seg(t, 0.06, 0.34));
+      const open = spring(seg(t, 0.5, 0.46), 8);
+      const push_ = expoInOut(seg(t, 0.92, 0.8));
+      return { blade, g: 26 + 88 * open + 112 * push_, sh: 22 * open * (1 - push_), Z: lerp(1, 4.6, push_) };
+    }
+    function sparkPieces(st) {
+      // the square minus the 26 px slit; the halves keep their outer edges until the slit opens wider
+      const h = 240, k = DIR[0] / DIR[1], dx = 13 / NRM[0];
+      const T = [CX - h * k, CY - h], B = [CX + h * k, CY + h], o = (st.g - 26) / 2;
+      let A = [[CX - h, CY - h], [T[0] - dx, T[1]], [B[0] - dx, B[1]], [CX - h, CY + h]];
+      let Bp = [[T[0] + dx, T[1]], [CX + h, CY - h], [CX + h, CY + h], [B[0] + dx, B[1]]];
+      A = tr(A, -NRM[0] * o - DIR[0] * st.sh, -NRM[1] * o - DIR[1] * st.sh);
+      Bp = tr(Bp, NRM[0] * o + DIR[0] * st.sh, NRM[1] * o + DIR[1] * st.sh);
+      A = zoomPts(A, st.Z); Bp = zoomPts(Bp, st.Z);
+      return { A, B: Bp, gapQ: [A[1], Bp[0], Bp[3], A[2]] };
+    }
+    function drawSparkScene(t, st, k, mask) {
+      rect(-3000, -3000, W + 6000, H + 6000, WHITE);
+      const drift = 44 * (1 - expoOut(seg(t, 0.95, 1.1)));
+      const pIn = expoOut(seg(t, 1.5, 0.24));
+      const tf = `matrix(${fx(k * 1e4) / 1e4} 0 0 ${fx(k * 1e4) / 1e4} ${fx(CX - k * CX + k * drift)} ${fx(CY - k * CY)})`;
+      const type = (col, per) => {
+        drawLine(IDEAS, col, null);
+        if (pIn > 0) { const off = (1 - pIn) * 170, q = IDEAS.sq; rect(IDEAS.x0 + q[0] - DIR[0] * off, IDEAS.base + q[1] - DIR[1] * off, q[2], q[2], per); }
+      };
+      if (st.blade < 1 && st.g <= 26.001 && st.Z === 1) {
+        // beat 1: the blade cuts the slit; what lies under the square shows behind it as it travels
+        rect(CX - 240, CY - 240, 480, 480, RED);
+        if (st.blade > 0) {
+          const P0 = sparkPieces(st), h = 240, T = [CX - h * DIR[0] / DIR[1], CY - h], L = 480 / DIR[1] + 90;
+          const s0 = [T[0] - DIR[0] * 40, T[1] - DIR[1] * 40], e = [s0[0] + DIR[0] * L * st.blade, s0[1] + DIR[1] * L * st.blade];
+          clipOpen(ptsD(P0.gapQ));
+          clipOpen(ptsD([[s0[0] - NRM[0] * 60, s0[1] - NRM[1] * 60], [s0[0] + NRM[0] * 60, s0[1] + NRM[1] * 60], [e[0] + NRM[0] * 60, e[1] + NRM[1] * 60], [e[0] - NRM[0] * 60, e[1] - NRM[1] * 60]]));
+          rect(CX - 300, CY - 300, 600, 600, WHITE); gOpen(tf); type(BLACK, RED); gClose();
+          gClose(); gClose();
+        }
+        return;
+      }
+      const P = sparkPieces(st);
+      poly(P.A, RED); poly(P.B, RED);
+      clipOpen(ptsD(P.gapQ)); gOpen(tf); type(BLACK, RED); gClose(); gClose();
+      if (mask) { clipOpen(ptsD(P.A) + ptsD(P.B)); gOpen(tf); type(WHITE, WHITE); gClose(); gClose(); }
+    }
+    // bar 2: BECOME / MESSAGES.
+    function scene2B(t, mX) {
+      rect(-3000, -3000, W + 6000, H + 6000, WHITE);
+      drawLine(L2a, BLACK, null);
+      if (mX != null) drawLine(L2b, BLACK, RED, mX);
+    }
+    const letterRect = (L, i) => { const c = L.M.chars[i]; return [L.x0 + c.l, L.base - L.M.cap, c.r - c.l, L.M.cap]; };
+    // beat 8 + bar 3 (flat): the letters fill, become modules; the full stop becomes the red module, then the beam
+    function modulesScene(t) {
+      rect(-10, -10, W + 20, H + 20, WHITE);
+      // letters fold into their masses two by two (B E | C O | M E), in reading order; each moving block keeps
+      // an off-white keyline the width of the logo's slits, so blocks pass over each other and never merge
+      const KEY = ` stroke="${WHITE}" stroke-width="${2 * GAP - 0.7}" stroke-linejoin="miter"`;
+      for (const [L, mass, i0, cols] of [[L2a, MASS_L, 0, 3], [L2b, MASS_R, 6, 4]]) {
+        const n = mass.length;
+        for (let i = 0; i < n; i++) {
+          const k = i0 + i, f = expoOut(seg(t, 3.5 + 0.012 * k, 0.14)), m = spring(seg(t, 3.56 + 0.017 * k, 0.3), 9);
+          const ink = letterRect(L, i), tm = mass[(i % 2) * cols + (i >> 1)], tg = cellRect(tm[0], tm[1]);
+          if (m <= 0) {
+            glyphUse(L, i, BLACK);
+            if (f > 0) { const cx = ink[0] + ink[2] / 2, cy = ink[1] + ink[3] / 2; rect(lerp(cx, ink[0], f), lerp(cy, ink[1], f), ink[2] * f, ink[3] * f, BLACK); }
+          } else {
+            const r = [lerp(ink[0], tg[0], m), lerp(ink[1], tg[1], m), lerp(ink[2], tg[2], m), lerp(ink[3], tg[3], m)];
+            rect(r[0], r[1], r[2], r[3], 'none', KEY); rect(r[0], r[1], r[2], r[3], BLACK, SEAM(BLACK));
+          }
+        }
+      }
+      const pm = spring(seg(t, 3.66, 0.4), 9), q = L2b.sq;
+      const r0 = [lerp(L2b.x0 + q[0], CENTER_MOD[0], pm), lerp(L2b.base + q[1], CENTER_MOD[1], pm), lerp(q[2], MOD, pm), lerp(q[2], MOD, pm)];
+      const u = expoOut(seg(t, 4.06, 0.34));
+      const x0 = lerp(r0[0], BEAM[0], u), x1 = lerp(r0[0] + r0[2], BEAM[0] + BEAM[2], u);
+      rect(x0, r0[1], x1 - x0, r0[3], RED, SEAM(RED));
+    }
+
+    /* ============================== BARS 3–5: three dimensions, drawn as SVG ============================== */
+    const LW = [-DIR[0] * Math.cos(ELEV), DIR[1] * Math.cos(ELEV), Math.sin(ELEV)];   // world, towards the light
+    function makeCam(beta, alpha, zoom, tx, ty) {
+      const b = beta * D2R, a = alpha * D2R, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+      return { r: [ca, sa, 0], u: [-cb * sa, cb * ca, sb], k: [sb * sa, -sb * ca, cb], z: zoom, tx, ty };
+    }
+    const proj = (cam, X, Y, Z) => { const x = X - cam.tx, y = Y - cam.ty; return [CX + cam.z * (cam.r[0] * x + cam.r[1] * y), CY - cam.z * (cam.u[0] * x + cam.u[1] * y + cam.u[2] * Z)]; };
+    const projF = (cam, x, y, z) => proj(cam, x - CX, CY - y, z || 0);      // flat-screen point at height z
+    const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+    // a chamfered box: 26 planar faces (main faces inset by the bevel, 12 bevel strips, 8 corner facets)
+    function boxGeom(B) {
+      const c = B.c, a = (B.X1 - B.X0) / 2, b = (B.Y1 - B.Y0) / 2, e = (B.Z1 - B.Z0) / 2, ox = (B.X0 + B.X1) / 2, oy = (B.Y0 + B.Y1) / 2, oz = (B.Z0 + B.Z1) / 2;
+      const V = (sx, sy, sz, k) => (k === 0 ? [sx * a, sy * (b - c), sz * (e - c)] : k === 1 ? [sx * (a - c), sy * b, sz * (e - c)] : [sx * (a - c), sy * (b - c), sz * e]);
+      const F = [], q2 = Math.SQRT1_2, q3 = 1 / Math.sqrt(3), S2 = [-1, 1];
+      for (const s of S2) {
+        F.push({ p: [V(s, -1, -1, 0), V(s, 1, -1, 0), V(s, 1, 1, 0), V(s, -1, 1, 0)], n: [s, 0, 0], main: 'x' });
+        F.push({ p: [V(-1, s, -1, 1), V(1, s, -1, 1), V(1, s, 1, 1), V(-1, s, 1, 1)], n: [0, s, 0], main: 'y' });
+        F.push({ p: [V(-1, -1, s, 2), V(1, -1, s, 2), V(1, 1, s, 2), V(-1, 1, s, 2)], n: [0, 0, s], main: 'z' });
+      }
+      for (const s1 of S2) for (const s2 of S2) {
+        F.push({ p: [V(s1, s2, -1, 0), V(s1, s2, 1, 0), V(s1, s2, 1, 1), V(s1, s2, -1, 1)], n: [s1 * q2, s2 * q2, 0] });
+        F.push({ p: [V(s1, -1, s2, 0), V(s1, 1, s2, 0), V(s1, 1, s2, 2), V(s1, -1, s2, 2)], n: [s1 * q2, 0, s2 * q2] });
+        F.push({ p: [V(-1, s1, s2, 1), V(1, s1, s2, 1), V(1, s1, s2, 2), V(-1, s1, s2, 2)], n: [0, s1 * q2, s2 * q2] });
+      }
+      for (const sx of S2) for (const sy of S2) for (const sz of S2) F.push({ p: [V(sx, sy, sz, 0), V(sx, sy, sz, 1), V(sx, sy, sz, 2)], n: [sx * q3, sy * q3, sz * q3] });
+      let corners = [];
+      for (const sx of S2) for (const sy of S2) for (const sz of S2) corners.push([sx * a, sy * b, sz * e]);
+      let place;
+      if (B.roll) {   // rolling east about the bottom east edge
+        const ca = Math.cos(B.roll), sa = Math.sin(B.roll), px = a, pz = -e;            // pivot in local coords
+        const rot = (v) => [v[0] * ca + v[2] * sa, v[1], -v[0] * sa + v[2] * ca];
+        place = (v) => { const r = rot([v[0] - px, v[1], v[2] - pz]); return [ox + px + r[0], oy + r[1], oz + pz + r[2]]; };
+        for (const f of F) f.n = rot(f.n);
+      } else place = (v) => [ox + v[0], oy + v[1], oz + v[2]];
+      for (const f of F) f.p = f.p.map(place);
+      corners = corners.map(place);
+      B.faces = F; B.corners = corners;
+      B.min = [0, 1, 2].map((i) => Math.min(...corners.map((p) => p[i])));
+      B.max = [0, 1, 2].map((i) => Math.max(...corners.map((p) => p[i])));
+    }
+    function hull2(P) {
+      const p = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      if (p.length < 3) return p;
+      const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      const lo = [], up = [];
+      for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 1e-9) lo.pop(); lo.push(q); }
+      for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 1e-9) up.pop(); up.push(q); }
+      up.pop(); lo.pop(); return lo.concat(up);
+    }
+    // convex polygon ∩ axis-aligned rectangle
+    function clipRect(P, x0, x1, y0, y1) {
+      const edge = (P, inside, cut) => { const out = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], ia = inside(a), ib = inside(b); if (ia) out.push(a); if (ia !== ib) out.push(cut(a, b)); } return out; };
+      const cx = (v) => (a, b) => { const u = (v - a[0]) / (b[0] - a[0]); return [v, a[1] + (b[1] - a[1]) * u]; };
+      const cy = (v) => (a, b) => { const u = (v - a[1]) / (b[1] - a[1]); return [a[0] + (b[0] - a[0]) * u, v]; };
+      P = edge(P, (p) => p[0] >= x0, cx(x0)); if (P.length < 3) return null;
+      P = edge(P, (p) => p[0] <= x1, cx(x1)); if (P.length < 3) return null;
+      P = edge(P, (p) => p[1] >= y0, cy(y0)); if (P.length < 3) return null;
+      P = edge(P, (p) => p[1] <= y1, cy(y1)); if (P.length < 3) return null;
+      return P;
+    }
+    const kx = -LW[0] / LW[2], ky = LW[1] / LW[2];
+    const aabbCorners = (x0, x1, y0, y1, z0, z1) => [[x0, y0, z0], [x1, y0, z0], [x0, y1, z0], [x1, y1, z0], [x0, y0, z1], [x1, y0, z1], [x0, y1, z1], [x1, y1, z1]];
+    // shadow of a caster on the horizontal plane z = h, inside rect [x0,x1]×[y0,y1]
+    function castZ(C, h, x0, x1, y0, y1) {
+      if (C.max[2] <= h + 0.3) return null;
+      const zr = C.max[2] - h;
+      if (C.min[0] > x1 || C.max[0] + zr * kx < x0 || C.max[1] < y0 || C.min[1] - zr * ky > y1) return null;
+      const pts = (h <= 0.01 && C.roll ? C.corners : aabbCorners(C.min[0], C.max[0], C.min[1], C.max[1], Math.max(C.min[2], h), C.max[2]))
+        .map((p) => [p[0] + (p[2] - h) * kx, p[1] - (p[2] - h) * ky]);
+      const hl = hull2(pts);
+      return x0 === -Infinity ? hl : clipRect(hl, x0, x1, y0, y1);
+    }
+    // shadow of a caster on the west face of a receiver (plane X = xw), inside [y0,y1]×[z0,z1]
+    function castX(C, xw, y0, y1, z0, z1) {
+      if (C.min[0] >= xw - 0.3) return null;
+      const tmax = (xw - C.min[0]) / -LW[0];
+      if (C.max[1] < y0 || C.min[1] - tmax * LW[1] > y1 || C.max[2] < z0 || C.min[2] - tmax * LW[2] > z1) return null;
+      const pts = aabbCorners(C.min[0], Math.min(C.max[0], xw), C.min[1], C.max[1], C.min[2], C.max[2]).map((p) => { const t = (p[0] - xw) / LW[0]; return [p[1] - t * LW[1], p[2] - t * LW[2]]; });
+      return clipRect(hull2(pts), y0, y1, z0, z1);
+    }
+    // painter's order from separating axes: exact for disjoint boxes
+    function sortBoxes(BX, cam) {
+      const n = BX.length, after = BX.map(() => []), indeg = new Array(n).fill(0);
+      const sb = BX.map((B) => { const P = B.corners.map((p) => proj(cam, p[0], p[1], p[2])); return [Math.min(...P.map((p) => p[0])), Math.max(...P.map((p) => p[0])), Math.min(...P.map((p) => p[1])), Math.max(...P.map((p) => p[1]))]; });
+      BX.forEach((B, i) => { B.depth = dot3(cam.k, [(B.min[0] + B.max[0]) / 2, (B.min[1] + B.max[1]) / 2, (B.min[2] + B.max[2]) / 2]); B.sbb = sb[i]; });
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        const a = sb[i], b = sb[j];
+        if (a[1] <= b[0] || b[1] <= a[0] || a[3] <= b[2] || b[3] <= a[2]) continue;
+        const A = BX[i], B = BX[j];
+        for (const ax of [2, 0, 1]) {
+          const v = cam.k[ax]; if (Math.abs(v) < 1e-7) continue;
+          let first = -1;
+          if (A.max[ax] <= B.min[ax] + 1e-4) first = v > 0 ? i : j;
+          else if (B.max[ax] <= A.min[ax] + 1e-4) first = v > 0 ? j : i;
+          if (first < 0) continue;
+          const second = first === i ? j : i; after[first].push(second); indeg[second]++; break;
+        }
+      }
+      const order = [], ready = [];
+      for (let i = 0; i < n; i++) if (!indeg[i]) ready.push(i);
+      const byDepth = (p, q) => BX[p].depth - BX[q].depth || p - q;
+      const done = new Array(n).fill(false);
+      while (order.length < n) {
+        if (!ready.length) { const rest = []; for (let i = 0; i < n; i++) if (!done[i]) rest.push(i); rest.sort(byDepth); ready.push(rest[0]); indeg[rest[0]] = 0; }
+        ready.sort(byDepth);
+        const i = ready.shift(); if (done[i]) continue; done[i] = true; order.push(BX[i]);
+        for (const j of after[i]) if (!done[j] && --indeg[j] === 0) ready.push(j);
+      }
+      return order;
+    }
+    function render3D(Wd) {
+      const cam = makeCam(Wd.beta, Wd.alpha, Wd.zoom, Wd.tx, Wd.ty), d = Wd.depth;
+      rect(-10, -10, W + 20, H + 20, WHITE);
+      const BX = Wd.list.map((b) => {
+        const h = Math.max(0.6, b.h), X0 = b.x - CX, Y1 = CY - b.y;
+        const B = { X0, X1: X0 + b.w, Y0: Y1 - b.d, Y1, Z0: b.z0 || 0, Z1: (b.z0 || 0) + h, base: b.red ? RED : BLACK, roll: b.roll || 0 };
+        B.c = Math.min(2.6, h * 0.45, b.w * 0.2, b.d * 0.2);
+        boxGeom(B); return B;
+      });
+      const lit = d > 0.002;
+      if (lit) {
+        // shadows on the floor, united into one shape
+        let sd = '';
+        for (const C of BX) { const hl = castZ(C, 0, -Infinity, Infinity, -Infinity, Infinity); if (hl && hl.length > 2) sd += ptsD(hl.map((p) => proj(cam, p[0], p[1], 0))); }
+        if (sd) push(`\x3cpath d="${sd}" fill="${faceColor(WHITE, AMB, d)}"/>`);
+        // contact occlusion
+        const o = proj(cam, 0, 0, 0), ex = proj(cam, 1, 0, 0), ey = proj(cam, 0, -1, 0);
+        const ux = [ex[0] - o[0], ex[1] - o[1]], uy = [ey[0] - o[0], ey[1] - o[1]];
+        let ao = '';
+        for (const B of BX) {
+          if (B.min[2] > 0.5 || B.Z1 - B.Z0 < 1) continue;
+          const w = B.max[0] - B.min[0], dd = B.max[1] - B.min[1], mw = w * 2, md = dd * 2, X = B.min[0] - w / 2, Y = B.max[1] + dd / 2;
+          const p = proj(cam, X, Y, 0);
+          ao += `\x3cuse href="#ao" opacity="${fx(0.5 * clamp((B.Z1 - B.Z0) / 70) * d)}" transform="matrix(${fx(ux[0] * mw)} ${fx(ux[1] * mw)} ${fx(uy[0] * md)} ${fx(uy[1] * md)} ${fx(p[0])} ${fx(p[1])})"/>`;
+        }
+        push(ao);
+      }
+      const order = sortBoxes(BX, cam);
+      for (const B of order) {
+        let out = '';
+        const vis = [];
+        for (const f of B.faces) {
+          if (dot3(f.n, cam.k) <= 1e-6) continue;
+          const b = AMB + DIF * Math.max(0, dot3(f.n, LW));
+          const col = faceColor(B.base, b, d);
+          const P = f.p.map((p) => proj(cam, p[0], p[1], p[2]));
+          vis.push(...P);
+          out += `\x3cpath d="${ptsD(P)}" fill="${col}" stroke="${col}" stroke-width="0.7" stroke-linejoin="round"/>`;
+        }
+        push(out);
+        if (!lit || B.roll) continue;
+        // shadows cast on this block: its top, and its lit west face
+        let sd = '';
+        const h = B.Z1;
+        for (const C of BX) {
+          if (C === B) continue;
+          const top = castZ(C, h, B.X0, B.X1, B.Y0, B.Y1);
+          if (top) sd += ptsD(top.map((p) => proj(cam, p[0], p[1], h)));
+          if (cam.k[0] < -1e-6) { const wf = castX(C, B.X0, B.Y0, B.Y1, B.Z0, B.Z1); if (wf) sd += ptsD(wf.map((p) => proj(cam, B.X0, p[0], p[1]))); }
+        }
+        if (sd) { clipOpen(ptsD(hull2(vis))); push(`\x3cpath d="${sd}" fill="${faceColor(B.base, AMB, d)}"/>`); gClose(); }
+      }
+      return cam;
+    }
+
+    /* ---- the 3D timeline ---- */
+    function world3D(t) {
+      const list = [];
+      let beta, alpha, zoom, tx = 0, ty = 0, depth;
+      if (t < 6) {
+        // BAR 3 — the two masses rise; the beam rises with them, wedged between, at the top
+        const hm = 150 * expoInOut(seg(t, 4.62, 0.72));
+        for (const m of [...MASS_L, ...MASS_R]) { const r = cellRect(m[0], m[1]); list.push({ x: r[0], y: r[1], w: r[2], d: r[3], h: hm }); }
+        const tb = Math.min(hm, 46);
+        list.push({ x: BEAM[0], y: BEAM[1], w: BEAM[2], d: BEAM[3], h: Math.max(0.6, tb), z0: hm - tb, red: true });
+        const u = expoInOut(seg(t, 4.58, 1.05)), v = expoInOut(seg(t, 4.58, 1.42));
+        beta = 52 * u; alpha = -22 * v; zoom = lerp(1, 0.96, v); depth = expoInOut(seg(t, 4.6, 0.62));
+        tx = lerp(0, -10, v); ty = lerp(0, 40, v);
+      } else if (t < 8) {
+        // BAR 4 — one idea: the beam slides down the gap and closes into one red module; the masses step into a grid
+        const HG = 64;
+        const hm = lerp(150, HG, expoInOut(seg(t, 6.0, 0.36)));
+        MOVERS.forEach((mv, k) => {
+          const sv = spring(seg(t, 6.26 + 0.012 * k, 0.3), 9), sh = spring(seg(t, 6.5 + 0.012 * k, 0.3), 9);
+          const r = cellRect(lerp(mv.from[0], mv.to[0], sh), lerp(mv.from[1], mv.to[1], sv));
+          list.push({ x: r[0], y: r[1], w: MOD, d: MOD, h: hm });
+        });
+        RISERS.forEach((q, k) => { const h = HG * expoOut(seg(t, 6.56 + 0.009 * k, 0.3)); if (h > 0.3) { const r = cellRect(gx(q.c), gy(q.r)); list.push({ x: r[0], y: r[1], w: MOD, d: MOD, h }); } });
+        const bz = lerp(150 - 46, 0, expoInOut(seg(t, 6.0, 0.3))), bh = lerp(46, HG, expoInOut(seg(t, 6.22, 0.3)));
+        const bu = expoInOut(seg(t, 6.26, 0.3)), bx0 = lerp(BEAM[0], CENTER_MOD[0], bu), bx1 = lerp(BEAM[0] + BEAM[2], CENTER_MOD[0] + MOD, bu);
+        list.push({ x: bx0, y: BEAM[1], w: bx1 - bx0, d: MOD, h: bh, z0: bz, red: true });
+        RINGS.forEach((ring, ri) => ring.forEach(([c, r], k) => { const h = HG * spring(seg(t, RING_T[ri] + 0.03 * k, 0.24), 9); if (h > 0.3) { const rr = cellRect(gx(c), gy(r)); list.push({ x: rr[0], y: rr[1], w: MOD, d: MOD, h, red: true }); } }));
+        const u = expoInOut(seg(t, 6.0, 2.0));
+        beta = lerp(52, 57, u); alpha = lerp(-22, -31, u); zoom = lerp(0.96, 1.04, u); depth = 1; tx = lerp(-10, 0, u); ty = lerp(40, 60, u);
+      } else {
+        // BAR 5 — impact: a landscape rises, one red cube rolls to the centre, the quadrants make way
+        const HG = 64, rise = (c, r) => expoInOut(seg(t, 8.0 + 0.028 * (Math.abs(4 - c) + Math.abs(2 - r)), 0.44));
+        const flat = expoInOut(seg(t, 10.0, 0.46));
+        QUAD.forEach((q) => {
+          let x = gx(q.c), y = gy(q.r);
+          const ns = q.r < 2 ? -1 : 1, ew = q.c < 4 ? -1 : 1;
+          const trig = q.c < 4 ? 8.5 + 0.25 * q.c : 9.33 + 0.045 * (q.c - 5);
+          y += ns * 60 * spring(seg(t, trig, 0.3), 9);
+          x += ew * 60 * spring(seg(t, 9.52, 0.36), 9);
+          const h = lerp(lerp(HG, landH(q.c, q.r), rise(q.c, q.r)), 0.6, flat), r = cellRect(x, y);
+          list.push({ x: r[0], y: r[1], w: MOD, d: MOD, h });
+        });
+        const sink = HG * (1 - expoInOut(seg(t, 8.0, 0.26)));
+        if (sink > 0.3) {
+          RINGS.forEach((ring) => ring.forEach(([c, r]) => { if (c === 0 && r === 2) return; const rr = cellRect(gx(c), gy(r)); list.push({ x: rr[0], y: rr[1], w: MOD, d: MOD, h: sink, red: true }); }));
+          list.push({ x: CENTER_MOD[0], y: CENTER_MOD[1], w: MOD, d: MOD, h: sink, red: true });
+        }
+        const grow = expoInOut(seg(t, 8.04, 0.4)), x0 = lerp(gx(0) + IN, gx(0) + IN + 26.4, expoInOut(seg(t, 8.28, 0.2)));
+        let k = 0, a = 0;
+        for (let i = 0; i < 4; i++) { const s = seg(t, 8.5 + 0.25 * i, 0.21); if (s >= 1) k = i + 1; else if (s > 0) { a = expoInOut(s) * Math.PI / 2; k = i; break; } }
+        const cube = { x: x0 + MOD * k, y: CENTER_MOD[1], w: MOD, d: MOD, h: lerp(lerp(HG, MOD, grow), 0.6, flat), red: true };
+        if (a > 0) cube.roll = a;
+        list.push(cube);
+        const u = expoInOut(seg(t, 8.0, 1.9));
+        beta = lerp(57, 61, u); alpha = lerp(-31, -40, u); zoom = lerp(1.04, 0.86, u); tx = lerp(0, 10, u); ty = lerp(60, 96, u); depth = 1;
+        if (t > 10) { beta = lerp(beta, 0, flat); alpha = lerp(alpha, 0, flat); zoom = lerp(zoom, 1, flat); tx = lerp(tx, 0, flat); ty = lerp(ty, 0, flat); depth = 1 - flat; }
+      }
+      return { list, beta, alpha, zoom, tx, ty, depth };
+    }
+
+    /* ---- copy for bars 3–5: two slots on the frame's own diagonal; each new line pushes the last one out ---- */
+    const COPY_F = 112, COPY_TR = -0.035;
+    const TL_SEQ = [[4.02, 'MESSAGES'], [6.0, 'ONE IDEA.'], [8.0, 'CREATE'], [10.0, null]];
+    const BR_SEQ = [[5.0, 'CONNECT.'], [6.0, null], [7.0, 'MANY VOICES.'], [8.0, null], [9.5, 'IMPACT.'], [10.0, null]];
+    function slot(t, seq, lines, top, pitch) {
+      let k = -1; for (let i = 0; i < seq.length; i++) if (seq[i][0] <= t) k = i;
+      if (k < 0) return;
+      const u = expoInOut(seg(t, seq[k][0], 0.38));
+      const show = [];
+      if (seq[k][1]) show.push([lines[seq[k][1]], (1 - u) * pitch]);
+      if (u < 1 && k > 0 && seq[k - 1][1]) show.push([lines[seq[k - 1][1]], -u * pitch]);
+      if (!show.length) return;
+      clipOpen(rectD(-10, top, W + 20, pitch));
+      for (const [L, dy] of show) drawLine(L, BLACK, RED, 0, dy);
+      gClose();
+    }
+    function copy(t) {
+      const cap = measure('H', 900, COPY_F, 0).cap, pad = COPY_F * 0.16, pitch = cap + 2 * pad;
+      slot(t, TL_SEQ, SLOT_TL, 96 - pad, pitch);
+      slot(t, BR_SEQ, SLOT_BR, 984 - cap - pad, pitch);
+    }
+    /* ---- bar 4: indexing and measurement ---- */
+    const seg2 = (a, b, u) => [a, [lerp(a[0], b[0], u), lerp(a[1], b[1], u)]];
+    function measures(t, cam) {
+      return;
+      const out = expoIn(seg(t, 8.0, 0.24)), HG = 64;
+      let ln = '', lab = '';
+      const L = (a, b, u) => { const [p, q] = seg2(a, b, u); ln += `M${fx(p[0])} ${fx(p[1])}L${fx(q[0])} ${fx(q[1])}`; };
+      const label = (s, p, al) => { const Lb = makeLine(s, 500, 15, 0.06, p[0], p[1], al); lab += ''; drawLine(Lb, BLACK, null); };
+      const ua = expoOut(seg(t, 6.62, 0.32)) * (1 - out), ub = expoOut(seg(t, 6.7, 0.32)) * (1 - out);
+      const P = (x, y, z) => projF(cam, x, y, z);
+      if (ua > 0) {
+        L(P(gx(0), gy(0) - 30), P(gx(9), gy(0) - 30), ua);
+        for (let i = 0; i <= 9; i++) if (i / 9 <= ua) L(P(gx(i), gy(0) - 30), P(gx(i), gy(0) - 44), 1);
+      }
+      if (ub > 0) {
+        L(P(gx(0) - 30, gy(0)), P(gx(0) - 30, gy(5)), ub);
+        for (let i = 0; i <= 5; i++) if (i / 5 <= ub) L(P(gx(0) - 30, gy(i)), P(gx(0) - 44, gy(i)), 1);
+      }
+      if (ln) push(`\x3cpath d="${ln}" stroke="${BLACK}" stroke-width="1.5" fill="none"/>`);
+      if (ua > 0) for (let i = 0; i < 9; i++) if ((i + 0.5) / 9 <= ua) label(String(i + 1).padStart(2, '0'), P(gx(i) + 60, gy(0) - 56), 'center');
+      if (ub > 0) for (let i = 0; i < 5; i++) if ((i + 0.5) / 5 <= ub) label(String.fromCharCode(65 + i), P(gx(0) - 60, gy(i) + 66), 'center');
+      // the voices: measured out from the one idea, ring by ring
+      const o = P(CX, CY, HG);
+      let rl = '', n = 0; const dots = [];
+      RINGS.forEach((ring, ri) => ring.forEach(([cc, rr], k) => {
+        n++;
+        const u = expoOut(seg(t, RING_T[ri] + 0.03 * k + 0.06, 0.26)) * (1 - out);
+        if (u <= 0) return;
+        const p = P(gx(cc) + 60, gy(rr) + 60, HG), [a, b] = seg2(o, p, u);
+        rl += `M${fx(a[0])} ${fx(a[1])}L${fx(b[0])} ${fx(b[1])}`;
+        if (u > 0.98) dots.push([p, n]);
+      }));
+      if (rl) push(`\x3cpath d="${rl}" stroke="${RED}" stroke-width="2" fill="none"/>`);
+      for (const [p, n2] of dots) { rect(p[0] - 4, p[1] - 4, 8, 8, RED); label(String(n2).padStart(2, '0'), [p[0] + 12, p[1] + 22], 'left'); }
+      // reach: the cross carries on to the frame
+      const ur = expoOut(seg(t, 7.72, 0.3)) * (1 - out);
+      if (ur > 0) {
+        let rd = '';
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const [a, b] = seg2(P(CX + dx * 4.5 * CELL, CY + dy * 2.5 * CELL, 0), P(CX + dx * 30 * CELL, CY + dy * 30 * CELL, 0), ur); rd += `M${fx(a[0])} ${fx(a[1])}L${fx(b[0])} ${fx(b[1])}`; }
+        push(`\x3cpath d="${rd}" stroke="${BLACK}" stroke-width="1.2" stroke-dasharray="2 6" fill="none"/>`);
+      }
+    }
+
+    /* ============================== BARS 6–7: make your mark ============================== */
+    function quadModuleRects() {
+      return QUAD.map((q) => { const ns = q.r < 2 ? -1 : 1, ew = q.c < 4 ? -1 : 1; return { q: q.q, c: q.c, r: q.r, rect: cellRect(gx(q.c) + ew * 60, gy(q.r) + ns * 60) }; });
+    }
+    const MODS6 = quadModuleRects();
+    function compressedRect(m, u) {
+      const B = LB[QKEY[m.q]], cc = m.c < 4 ? m.c : m.c - 5, rr = m.r < 2 ? m.r : m.r - 3;
+      const sub = [B[0] + B[2] * cc / 4, B[1] + B[3] * rr / 2, B[2] / 4, B[3] / 2];
+      return [lerp(m.rect[0], sub[0], u), lerp(m.rect[1], sub[1], u), lerp(m.rect[2], sub[2], u), lerp(m.rect[3], sub[3], u)];
+    }
+    const CUT_O = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((j) => j * 250);
+    const CUT_T = { R: [12.5, 12.56, 12.6], E: [12.625], D: [12.75, 12.75, 12.8], Z: [12.875, 12.9] };
+    function cutPiece(cut, prog, color) {
+      if (prog <= 0) return;
+      const [ox, oy] = cut.o, [ax, ay] = cut.a, L = cut.len * prog, px = -ay, py = ax, F = 400;
+      clipOpen(ptsD([[ox - ax * 4 + px * F, oy - ay * 4 + py * F], [ox + ax * L + px * F, oy + ay * L + py * F], [ox + ax * L - px * F, oy + ay * L - py * F], [ox - ax * 4 - px * F, oy - ay * 4 - py * F]]));
+      poly(cut.p, color); gClose();
+    }
+    function markScene(t) {
+      rect(-10, -10, W + 20, H + 20, WHITE);
+      if (t < 12.5) {
+        // beats 21–25: the four blocks fold away into the one red idea; MAKE, YOUR and MARK. are cut in on clear
+        // paper; each word then fills into a solid block, the red full stop grows into the fourth, and the four
+        // blocks become the Redz mark. Words and blocks never overlap, and no two blocks ever cross
+        const col = expoInOut(seg(t, 10.5, 0.32));
+        if (col < 1) {
+          // each of the four blocks closes up into one solid shape and folds, whole, into the red square
+          const QC = {};
+          for (const m of MODS6) { const r = m.rect, q = QC[m.q] || (QC[m.q] = { x: 0, y: 0, n: 0 }); q.x += r[0] + r[2] / 2; q.y += r[1] + r[3] / 2; q.n++; }
+          const k = Math.pow(1 - col, 1.5);
+          let ms = '';
+          for (const m of MODS6) {
+            const r = m.rect, q = QC[m.q], qx = q.x / q.n, qy = q.y / q.n, cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;
+            const nx = lerp(qx, CX, col) + (cx - qx) * k, ny = lerp(qy, CY, col) + (cy - qy) * k, sw = (r[2] + GAP * Math.min(1, col * 3)) * k, sh = (r[3] + GAP * Math.min(1, col * 3)) * k;
+            ms += rectD(nx - sw / 2, ny - sh / 2, sw, sh);
+          }
+          push(`\x3cpath d="${ms}" fill="${BLACK}"${SEAM(BLACK)}/>`);
+        }
+        // the words, cut in by a diagonal wipe with a red blade
+        const ins = [10.68, 10.93, 11.18];
+        const boxes = L6.map(wordBox);
+        L6.forEach((L, i) => {
+          const a = expoOut(seg(t, ins[i], 0.22));
+          if (a <= 0) return;
+          const f = expoInOut(seg(t, 11.58 + 0.06 * i, 0.22)), mx = expoInOut(seg(t, 11.9, 0.3)), my = expoInOut(seg(t, 12.05, 0.3));
+          const B = boxes[i];
+          // into the mark: each block slides across into its column, then up or down into place, so no two blocks ever cross
+          if (mx > 0) { const T = LB[QKEY[i]]; rect(lerp(B[0], T[0], mx), lerp(B[1], T[1], my), lerp(B[2], T[2], mx), lerp(B[3], T[3], my), BLACK, SEAM(BLACK)); return; }
+          const top = L.base - L.M.cap - 40, bot = L.base + 40, [i0, i1] = lineInk(L), x0 = i0 - 260, x1 = i1 + 260;
+          const ex = lerp(x0, x1, a), sk = (y) => (y - L.base) * DIR[0] / DIR[1];
+          clipOpen(ptsD([[x0 + sk(top), top], [ex + sk(top), top], [ex + sk(bot), bot], [x0 + sk(bot), bot]]));
+          drawLine(L, BLACK, null);
+          gClose();
+          // the word fills into its block by a sweep along the same diagonal
+          if (f > 0) { const bt = B[1], bb = B[1] + B[3], ef = lerp(B[0] - 10, B[0] + B[2] - sk(bt) + 4, f); clipOpen(ptsD([[B[0] - 400, bt], [ef + sk(bt), bt], [ef + sk(bb), bb], [B[0] - 400, bb]])); rect(B[0], B[1], B[2], B[3], BLACK); gClose(); }
+          if (a < 1) { clipOpen(rectD(-10, top, W + 20, bot - top)); poly([[ex + sk(top) - 5, top], [ex + sk(top) + 5, top], [ex + sk(bot) + 5, bot], [ex + sk(bot) - 5, bot]], RED); gClose(); }
+        });
+        // the one red idea: it moves to where MARK.'s full stop will be and waits; MARK. lands on it; then it grows into the fourth block
+        {
+          // the full stop keeps a clear gap from the K, wider than the keylines, so the two blocks never touch
+          const L = L6[2], KB = boxes[2], dot = [Math.max(L.x0 + L.sq[0], KB[0] + KB[2] + 2 * GAP + 1), L.base + L.sq[1], L.sq[2], L.sq[2]], C0 = [CX - MOD / 2, CY - MOD / 2, MOD, MOD];
+          const v = expoInOut(seg(t, 10.74, 0.36)), mx = expoInOut(seg(t, 11.9, 0.3)), my = expoInOut(seg(t, 12.05, 0.3)), T = LB.Z;   // moves in step with MARK
+          let r = [0, 1, 2, 3].map((j) => lerp(C0[j], dot[j], v));
+          // it grows as a square, standing on its baseline, then rises into place with the others
+          if (mx > 0) { const hh = lerp(dot[3], T[3], mx), bb = lerp(dot[1] + dot[3], T[1] + T[3], my); r = [lerp(dot[0], T[0], mx), bb - hh, lerp(dot[2], T[2], mx), hh]; }
+          const c = mx > 0 ? toHex(RGB[RED].map((x, j) => lerp(x, RGB[BLACK][j], expoInOut(seg(t, 12.0, 0.3))))) : RED;
+          rect(r[0], r[1], r[2], r[3], c, SEAM(c));
+        }
+        // the cuts slot into the blocks: R E / D Z
+        if (t >= 12.5 - 1e-9) { gOpen(LOGO_TF); for (const k of QKEY) CUTS[k].forEach((c, i) => cutPiece(c, expoOut(seg(t, CUT_T[k][i], 0.13)), WHITE)); gClose(); }
+        return;
+      }
+      // from beat 26: the logo itself
+      const exact = t >= 13.0;
+      const logo = (fg, bg, ex) => {
+        gOpen(LOGO_TF);
+        for (const k of QKEY) {
+          if (ex) { push(`\x3cpath d="${LOGO[k].d}" fill="${fg}" fill-rule="evenodd"/>`); continue; }
+          const b = LOGO[k].box; rect(b[0], b[1], b[2], b[3], fg);
+          CUTS[k].forEach((c, i) => cutPiece(c, expoOut(seg(t, CUT_T[k][i], 0.13)), bg));
+        }
+        gClose();
+      };
+      logo(BLACK, WHITE, exact);
+      const bw = 2400 * expoInOut(seg(t, 13.0, 0.58));
+      if (bw > 0) { clipOpen(ptsD(bandPts(-bw / 2, bw / 2))); rect(-10, -10, W + 20, H + 20, RED); logo(WHITE, RED, true); gClose(); }
+      // THE / COMM. slide out from behind the blocks
+      const theU = expoOut(seg(t, 13.5, 0.32)), comU = expoOut(seg(t, 13.62, 0.32));
+      gOpen(LOGO_TF);
+      if (theU > 0) { clipOpen(rectD(400, 300, 400, 390.16 - 300 - 0.5)); gOpen(`translate(0 ${fx((1 - theU) * 34)})`); push(`\x3cpath d="${LOGO.THE.d}" fill="${WHITE}" fill-rule="evenodd"/>`); gClose(); gClose(); }
+      if (comU > 0) { clipOpen(rectD(600, 632.635 + 0.5, 300, 60)); gOpen(`translate(0 ${fx(-(1 - comU) * 34)})`); push(`\x3cpath d="${LOGO.COMM.d}" fill="${WHITE}" fill-rule="evenodd"/>`); gClose(); gClose(); }
+      gClose();
+    }
+    /* ---- beats 29–30: the lockup breathes, then closes back into the red square ---- */
+    function loopScene(t) {
+      const pz = 1 + 0.026 * smooth(seg(t, 14.0, 0.5)) * (1 - expoInOut(seg(t, 14.5, 0.5)));
+      const close = expoInOut(seg(t, 14.5, 0.5)), half = lerp(1000, 240, close) * pz;
+      rect(-10, -10, W + 20, H + 20, WHITE);
+      rect(CX - half, CY - half, half * 2, half * 2, RED);
+      const shrink = 1 - expoIn(seg(t, 14.5, 0.46));
+      clipOpen(rectD(CX - half, CY - half, half * 2, half * 2));
+      gOpen(`matrix(${pz} 0 0 ${pz} ${fx(CX - pz * CX)} ${fx(CY - pz * CY)})`); gOpen(LOGO_TF);
+      if (shrink > 0) for (const k of QKEY) {
+        const b = LOGO[k].box, cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2;
+        push(`\x3cpath d="${LOGO[k].d}" fill="${WHITE}" fill-rule="evenodd" transform="matrix(${fx(shrink * 1e4) / 1e4} 0 0 ${fx(shrink * 1e4) / 1e4} ${fx(cx - shrink * cx)} ${fx(cy - shrink * cy)})"/>`);
+      }
+      push(`\x3cpath d="${LOGO.THE.d} ${LOGO.COMM.d}" fill="${WHITE}" fill-rule="evenodd"/>`);
+      gClose(); gClose(); gClose();
+    }
+
+    /* ============================== layout and the frame at t ============================== */
+    function layout() {
+      IDEAS = makeLine('IDEAS.', 900, 300, -0.045, CX, 0, 'center');
+      IDEAS.base = CY + IDEAS.M.cap / 2;
+      { const q = IDEAS.sq, inkL = IDEAS.x0 + IDEAS.M.left, inkR = IDEAS.x0 + q[0] + q[2]; IDEAS.x0 += CX - (inkL + inkR) / 2; }
+      const m = measure('MESSAGES.', 900, 100, -0.045), F2 = Math.floor(100 * 1728 / (m.right - m.left));
+      const cap2 = measure('BECOME', 900, F2, -0.045).cap, lead = F2 * 0.9, b1 = CY + (cap2 + lead) / 2 - lead;
+      L2a = makeLine('BECOME', 900, F2, -0.045, 96, b1, 'left');
+      L2b = makeLine('MESSAGES.', 900, F2, -0.045, 96, b1 + lead, 'left');
+      const F6 = 296, lead6 = F6 * 0.98, cap6 = measure('MAKE', 900, F6, -0.045).cap, b6 = CY + (cap6 + 2 * lead6) / 2 - 2 * lead6;
+      L6 = ['MAKE', 'YOUR', 'MARK.'].map((w, i) => makeLine(w, 900, F6, -0.045, 96, b6 + i * lead6, 'left'));
+      const cap = measure('H', 900, COPY_F, 0).cap;
+      for (const [, w] of TL_SEQ) if (w) SLOT_TL[w] = makeLine(w, 900, COPY_F, COPY_TR, 96, 96 + cap, 'left');
+      for (const [, w] of BR_SEQ) if (w) SLOT_BR[w] = makeLine(w, 900, COPY_F, COPY_TR, 1824, 984, 'right');
+    }
+    function drawFrame(t) {
+      if (t < 2.5) { drawSparkScene(t, sparkState(t), lerp(1, 2.5, expoInOut(seg(t, 2.0, 0.56))), t >= 2.0); return; }
+      if (t < 3.5) {
+        // beat 6: the frame is cut into six strips along the diagonal; they shuttle IDEAS. out and the message in
+        const st = sparkState(t), k = lerp(1, 2.5, expoInOut(seg(t, 2.0, 0.56))), D = 1960, n = 6, span = 2240;
+        const mX = lerp(W + 80, 0, expoOut(seg(t, 3.0, 0.46)));
+        for (let i = 0; i < n; i++) {
+          const o0 = -span / 2 + span * i / n - 0.5, o1 = o0 + span / n + 1, sg = i % 2 ? 1 : -1;
+          const e = expoInOut(seg(t, 2.52 + 0.035 * i, 0.5)), off = sg * D * e;
+          clipOpen(ptsD(bandPts(o0, o1)));
+          if (e < 1) { gOpen(`translate(${fx(DIR[0] * off)} ${fx(DIR[1] * off)})`); clipOpen(FRAME_D); drawSparkScene(t, st, k, true); gClose(); gClose(); }
+          if (e > 0) { const o2 = off - sg * D; gOpen(`translate(${fx(DIR[0] * o2)} ${fx(DIR[1] * o2)})`); clipOpen(FRAME_D); scene2B(t, t >= 3.0 ? mX : null); gClose(); gClose(); }
+          gClose();
+        }
+        return;
+      }
+      if (t < 4.5) { modulesScene(t); if (t >= 4.0) copy(t); return; }
+      if (t < 10.5) {
+        const Wd = world3D(t);
+        const cam = render3D(Wd);
+        measures(t, cam);
+        copy(t);
+        return;
+      }
+      if (t < 14.0) { markScene(t); return; }
+      loopScene(t);
+    }
+
+    function aoCanvas() {
+      const N = 128, c = document.createElement('canvas'); c.width = c.height = N;
+      const g = c.getContext('2d'), im = g.createImageData(N, N);
+      const erf = (x) => { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x); return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); };
+      const sg = 0.075, prof = (u) => 0.5 * (erf((u - 0.25) / (sg * Math.SQRT2)) - erf((u - 0.75) / (sg * Math.SQRT2)));
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const v = prof((x + 0.5) / N) * prof((y + 0.5) / N), i = (y * N + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = 0; im.data[i + 3] = Math.round(255 * v); }
+      g.putImageData(im, 0, 0); return c;
+    }
+
+
+    layout();
+    const gp = {};
+    for (const w of [500, 700, 900]) for (const ch in GLY[w].g) if (GLY[w].g[ch].b) gp['#' + gid(w, ch)] = new Path2D(GLY[w].g[ch].d);
+    return { DUR, gp, ao: aoCanvas(), pc: new Map(), frame(t) { S = []; DEFS = []; NID = 0; drawFrame(Math.min(DUR, Math.max(0, t))); return [S.join(''), DEFS]; } };
+  }
+  // paints one SVG frame of the film on the canvas: paths, glyphs, clips, transforms and the occlusion image
+  _filmDraw(F, k) {
+    const E = F.E, g = F.g || (F.g = F.cv.getContext('2d')), out = E.frame(F.ft), str = out[0], clips = {};
+    for (const d of out[1]) { const m = /id="([^"]+)"[^\x3c]*\x3cpath d="([^"]*)"/.exec(d); if (m) clips[m[1]] = m[2]; }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, F.cv.width, F.cv.height);
+    g.setTransform(k, 0, 0, k, 0, 0); g.lineCap = 'butt'; g.miterLimit = 4; g.setLineDash([]); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    const P = (d) => { let p = E.pc.get(d); if (!p) { if (E.pc.size > 4000) E.pc.clear(); p = new Path2D(d); E.pc.set(d, p); } return p; };
+    const tf = (s) => {
+      const re = /(matrix|translate|scale)\(([^)]*)\)/g; let m;
+      while ((m = re.exec(s))) {
+        const v = m[2].split(/[\s,]+/).filter(Boolean).map(Number);
+        if (m[1] === 'matrix') g.transform(v[0], v[1], v[2], v[3], v[4], v[5]); else if (m[1] === 'translate') g.translate(v[0], v[1] || 0); else g.scale(v[0], v[1] == null ? v[0] : v[1]);
+      }
+    };
+    const TAG = /\x3c(\/?)([a-zA-Z]+)([^>]*?)(\/?)>/g, AT = /([a-zA-Z:-]+)="([^"]*)"/g, stack = [];
+    let fill = '#000', m;
+    while ((m = TAG.exec(str))) {
+      const tag = m[2];
+      if (m[1]) { if (tag === 'g') { const e = stack.pop(); if (e) { if (e.s) g.restore(); fill = e.f; } } continue; }
+      if (tag === 'defs') continue;
+      const a = {}; let q; AT.lastIndex = 0;
+      while ((q = AT.exec(m[3]))) a[q[1]] = q[2];
+      if (tag === 'g') {
+        const e = { s: false, f: fill };
+        if (a.transform || a['clip-path']) {
+          g.save(); e.s = true;
+          if (a.transform) tf(a.transform);
+          if (a['clip-path']) { const d = clips[a['clip-path'].slice(5, -1)]; if (d) g.clip(P(d)); }
+        }
+        if (a.fill) fill = a.fill;
+        if (m[4]) { if (e.s) g.restore(); fill = e.f; } else stack.push(e);
+        continue;
+      }
+      let p = null, img = false;
+      if (tag === 'path') p = P(a.d);
+      else if (tag === 'rect') { p = new Path2D(); p.rect(+a.x || 0, +a.y || 0, +a.width, +a.height); }
+      else if (tag === 'use') { const h = a.href || a['xlink:href']; if (h === '#ao') img = true; else p = E.gp[h]; }
+      if (!p && !img) continue;
+      const sv = !!(a.transform || a.opacity);
+      if (sv) { g.save(); if (a.transform) tf(a.transform); if (a.opacity) g.globalAlpha *= +a.opacity; }
+      if (img) g.drawImage(E.ao, 0, 0, 1, 1);
+      else {
+        const f = a.fill || fill;
+        if (f !== 'none') { g.fillStyle = f; g.fill(p, a['fill-rule'] === 'evenodd' ? 'evenodd' : 'nonzero'); }
+        if (a.stroke && a.stroke !== 'none') {
+          g.strokeStyle = a.stroke; g.lineWidth = +(a['stroke-width'] || 1); g.lineJoin = a['stroke-linejoin'] || 'miter';
+          if (a['stroke-dasharray']) g.setLineDash(a['stroke-dasharray'].split(/[\s,]+/).map(Number));
+          g.stroke(p);
+          if (a['stroke-dasharray']) g.setLineDash([]);
+        }
+      }
+      if (sv) g.restore();
+    }
+    while (stack.length) { const e = stack.pop(); if (e.s) g.restore(); }
+  }
+  // the film loops in real time while it is on screen; off screen it waits where it was. Its paper is the page's own
+  // background, so it has no box: dark ink on the light page, light ink on the dark page; red stays red
+  _filmTick(t, ih, root) {
+    const F = this._film || (this._film = { ft: 0, last: null, drawn: -1, theme: '' });
+    if (!F.box || !F.box.isConnected) {
+      F.box = root.querySelector('[data-film]'); F.cv = F.box && F.box.querySelector('[data-fcv]'); F.g = null; F.drawn = -1;
+    }
+    if (!F.cv) return;
+    const r = F.box.getBoundingClientRect();
+    if (r.bottom < -20 || r.top > ih + 20 || !r.width) { F.last = null; return; }
+    const theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    if (!F.E || F.theme !== theme) {
+      F.E = this._filmMake(theme === 'dark' ? { paper: '#0E0E0E', ink: '#E9E7E2' } : { paper: '#F3F0E9', ink: '#141414' });
+      F.theme = theme; F.drawn = -1;
+    }
+    if (F.last != null) F.ft = (F.ft + Math.min(0.1, Math.max(0, t - F.last))) % F.E.DUR;
+    F.last = t;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+    if (F.cv.width !== w || F.cv.height !== h) { F.cv.width = w; F.cv.height = h; F.g = null; F.drawn = -1; }
+    if (F.drawn !== F.ft) { this._filmDraw(F, w / 1920); F.drawn = F.ft; }
+  }
+  // under the nav, the film section gets the blurred plate, so the nav reads over any frame
+  _s_film() { return 'plate'; }
+  _s_services(S, p, q, c) {
+    const { ss, lerp, eio, eo, cl } = this.U, { W, H } = c;
+    let r = 0; [0.25, 0.5, 0.75].forEach((b) => { r += eio(ss(b - 0.085, b + 0.085, p)); });
+    const act = Math.round(r), e = eo(ss(-0.75, 0, q));
+    const k = cl(Math.min(W * (c.narrow ? 0.52 : 0.3), H * (c.narrow ? 0.3 : 0.5)) / 380, 0.3, 2.4) * lerp(0.55, 1, e);
+    const ax = c.narrow ? 0 : -W * 0.22, ay = (c.narrow ? -H * 0.27 : 0) + Math.sin(c.t * 0.9) * 8;
+    const rx = -16 - c.py * 5 + Math.sin(c.t * 0.7) * 2, ry = -90 * r - 24 + c.px * 8 - (1 - e) * 150;
+    this._world(S, 'translate3d(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px,0) scale3d(' + k.toFixed(4) + ',' + k.toFixed(4) + ',' + k.toFixed(4) + ') rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)');
+    const wm = this._rot(rx, ry, 0);
+    this._fx = 1;
+    S.cubes.forEach((cube, i) => this._light(cube, this._mul(wm, this._rot(0, 90 * i, 0))));
+    S.rows.forEach((row, i) => { this._set(row, 'opacity', i === act ? '1' : '0.66'); const on = i === act ? '1' : '0'; if (row.getAttribute('data-on') !== on) row.setAttribute('data-on', on); });
+    return 'fg';
+  }
+  _s_language(S, p, q, c) {
+    const { ss, lerp, eio } = this.U, { W, H } = c;
+    const e = eio(ss(0.04, 0.86, p)), cover = Math.max(W / 1280, H / 800) * 1.03, k = lerp(cover * 1.7, cover, e);
+    this._world(S, 'translate3d(' + lerp(-W * 0.16, 0, e).toFixed(1) + 'px,' + lerp(H * 0.1, 0, e).toFixed(1) + 'px,0) scale3d(' + k.toFixed(4) + ',' + k.toFixed(4) + ',' + k.toFixed(4) + ') rotateX(' + lerp(62, 0, e).toFixed(2) + 'deg) rotateZ(' + lerp(-32, 0, e).toFixed(2) + 'deg)');
+    S.tiles.forEach((tile, i) => {
+      const col = i % 8, row = (i - col) / 8, d = 0.1 + ((col + row * 1.3) / 12.2) * 0.5, f = eio(ss(d, d + 0.26, p));
+      this._set(tile, 'transform', 'translateZ(' + (Math.sin(Math.PI * f) * 90).toFixed(1) + 'px) rotateY(' + (180 * f).toFixed(2) + 'deg)');
+    });
+    return 'plate';
+  }
+  _s_work(S, p, q, c) {
+    const { ss, eo } = this.U, { W, H } = c;
+    const s = p * 5, i0 = Math.min(4, Math.floor(s)), pos = i0 + ss(0.12, 0.88, s - i0), th = -pos * 60, e = eo(ss(-0.8, 0, q));
+    const k = c.narrow ? (W * 0.76) / 460 : Math.min((W * 0.46) / 460, (H * 0.5) / 320);
+    this._world(S, 'scale3d(' + k.toFixed(4) + ',' + k.toFixed(4) + ',' + k.toFixed(4) + ') translateZ(-440px) rotateX(' + (-6 - c.py * 3).toFixed(2) + 'deg) rotateY(' + (th + (1 - e) * 80 + c.px * 4).toFixed(2) + 'deg)');
+    S.cards.forEach((card, i) => { const a = (((i * 60 + th) % 360) + 540) % 360 - 180; this._set(card.dim, 'opacity', Math.min(0.62, (Math.abs(a) / 60) * 0.44).toFixed(3)); });
+    S.caps.forEach((cap, i) => { const o = 1 - Math.min(1, Math.abs(pos - i) * 2.4); this._set(cap, 'opacity', o.toFixed(3)); this._set(cap, 'visibility', o < 0.01 ? 'hidden' : 'visible'); });
+    return 'fg';
+  }
+  _s_contact(S, p, q, c) {
+    const { ss } = this.U;
+    const lo = ss(0.84, 0.97, p).toFixed(3);
+    S.lock.forEach((n) => this._set(n, 'opacity', lo));
+    return 'fg';
+  }
+}
+(function () {
+  const props = {"mode": "dark", "grain": 10};
+  const c = new Component(props);
+  const root = document.querySelector('[data-rz-root]');
+  const btn = document.querySelector('[data-toggle]');
+  const label = document.querySelector('[data-mode-label]');
+  const apply = () => {
+    const v = c.renderVals();
+    root.setAttribute('data-theme', v.theme);
+    root.style.setProperty('--rz-go', v.grainO);
+    if (btn) btn.setAttribute('aria-label', v.modeAria);
+    if (label) label.textContent = v.modeLabel;
+    if (c.componentDidUpdate && c._on) c.componentDidUpdate();
+  };
+  window.__rzApply = apply;
+  c.renderVals(); c._root = root;
+  if (btn) btn.addEventListener('click', () => c.renderVals().toggle());
+  apply();
+  c.componentDidMount();
+})();
+</script>
+</body>
+</html>

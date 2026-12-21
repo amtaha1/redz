@@ -33,3 +33,12 @@ Each job lists camera frames; a frame with `crop` renders only that part of the 
 ## Credits
 
 Motorcycle model: "Harley-Davidson FLHRXS Road King Special" on Sketchfab, credited in the site footer. Keep the credit.
+
+## Website (GitHub Pages)
+
+`docs/` is a stand-alone copy of the site that runs without claude.ai, served by GitHub Pages from `main` / `docs`.
+After changing `site/Main.dc.html`, rebuild it with the canvas uploads folder:
+
+```
+python3 tools/build/standalone.py <uploads folder>
+```
