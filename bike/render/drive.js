@@ -18,6 +18,7 @@ const srv = http.createServer((req, res) => {
   if (nt) { await pg.evaluate(() => window.bbox()); await pg.waitForFunction(n => (window.__texReady || 0) >= n, nt, { timeout: 60000 }); }
   if (job.bbox) { console.log('BBOX', JSON.stringify(await pg.evaluate(() => window.bbox()))); }
   if (job.info) console.log('INFO', JSON.stringify(await pg.evaluate(n => window.meshInfo(n), job.info)));
+  if (job.low) console.log('LOW', JSON.stringify(await pg.evaluate(y => window.low(y), job.low)));
   if (job.tips) console.log('TIPS', JSON.stringify(await pg.evaluate(t => window.tips(t[0], t[1]), job.tips)));
   if (job.project) { const out = []; for (const f of job.frames) out.push(await pg.evaluate(([f, p]) => window.project(f, p), [f, job.project])); fs.writeFileSync(job.projectOut, JSON.stringify(out)); console.log('projected', out.length); return b.close().then(() => srv.close()); }
   fs.mkdirSync(job.out, { recursive: true });
