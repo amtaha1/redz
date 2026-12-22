@@ -41,6 +41,31 @@ viewer. Perspective: the stage has `perspective: 1500px`, and the mark is scaled
 0.8–1.0 on a desktop, so a camera about 1700 px (17 units) from the mark's centre, looking
 straight at it, matches well.
 
+## The motion the user wants (this replaces the plain turn above)
+
+The user's direction: **the letter blocks fly, as in an earlier version, not just rotate**,
+in better light, with the camera's focus blurring in a real 3D scene. The formulas above
+are only today's live turn; use them for the start pose and the timing of the closing.
+
+- **Start (p = 0):** the four blocks hang apart in deep space at different distances from
+  the camera, each turned at its own angle, e.g. R up-left and near, E up-right and far,
+  D low-left and mid, Z low-right and near. Spread them about 2–4 block widths apart, with
+  a slow idle drift.
+- **Flight (p 0 → 0.6):** as you scroll, each block flies on its own curved path toward
+  the mark's position, tumbling and settling its rotation. Stagger them so they don't
+  arrive together (e.g. Z first, then R, E, D). Meanwhile the whole formation makes the
+  slow quarter-to-half turn (the rx and ry above), so the light slides over every block.
+- **Lock (p 0.6 → 0.83):** the blocks slot into the 2 × 2 mark: a small overshoot and
+  settle, the gap closing from 105.5 to 99.6 as above. They end straight on (rx and ry
+  both 0), blending to brand red `#C60000`.
+- **Camera and focus:** a real camera with depth of field (Cycles DOF, an aperture around
+  f/1.8 at this scale). The focus follows whichever block is nearest its landing spot, so
+  near and far blocks blur and come into focus as they fly in. At the lock the whole mark
+  is sharp. Add a slight camera drift for life, but finish exactly straight on.
+- **Light:** fixed in the world. A soft key from the upper left, a red rim light from
+  behind (echoing the page's red glow), and a dark studio environment for reflections on
+  the satin black. Optionally add a very thin haze so the rim light reads in depth.
+
 ## What to render
 
 - **Frames:** p from 0 to 0.83 (the moment the blocks join and turn solid), 150 frames
@@ -57,7 +82,7 @@ straight at it, matches well.
 - **Lighting fixed in the world:** a key light and an environment that don't move with the
   camera, so highlights slide over the blocks as they turn. Keep a red rim light from
   behind to echo the glow.
-- **Render a test first:** frames h000, h075 and h149. Show them to the user next to a
+- **Render a test first:** frames h000 (scattered, with focus blur), h075 (mid-flight) and h149 (locked). Show them to the user next to a
   screenshot of the live page at the same scroll points, and wait for their approval.
 
 ## Putting it on the page
