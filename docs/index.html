@@ -9,12 +9,21 @@
 <style>
 body{margin:0}
 a{color:inherit}a:hover{color:var(--rz-red-t)}
-[data-theme=light]{--rz-bg:#F3F0E9;--rz-bg2:#E7E2D7;--rz-fg:#0E0E0E;--rz-mute:#5E5B55;--rz-line:rgba(14,14,14,.16);--rz-red-t:#C60000;--rz-glow:radial-gradient(80% 70% at 72% 22%,rgba(255,255,255,.75),transparent 65%);--rz-shade:rgba(70,20,10,.34)}
-[data-theme=dark]{--rz-bg:#0E0E0E;--rz-bg2:#171514;--rz-fg:#F3F0E9;--rz-mute:#A39E94;--rz-line:rgba(243,240,233,.18);--rz-red-t:#FF5A4D;--rz-glow:radial-gradient(80% 70% at 72% 22%,rgba(198,0,0,.24),transparent 65%);--rz-shade:rgba(0,0,0,.7)}
+[data-theme=light]{--rz-glow-c:rgba(255,255,255,.5);--rz-bg:#F3F0E9;--rz-bg2:#E7E2D7;--rz-fg:#0E0E0E;--rz-mute:#5E5B55;--rz-line:rgba(14,14,14,.16);--rz-red-t:#C60000;--rz-glow:radial-gradient(80% 70% at 72% 22%,rgba(255,255,255,.75),transparent 65%);--rz-shade:rgba(70,20,10,.34)}
+[data-theme=dark]{--rz-glow-c:rgba(198,0,0,.15);--rz-bg:#0E0E0E;--rz-bg2:#171514;--rz-fg:#F3F0E9;--rz-mute:#A39E94;--rz-line:rgba(243,240,233,.18);--rz-red-t:#C60000;--rz-glow:radial-gradient(80% 70% at 72% 22%,rgba(198,0,0,.24),transparent 65%);--rz-shade:rgba(0,0,0,.7)}
 .rz-track{position:relative}
 .rz-stage{position:sticky;top:0;height:var(--rz-vh,820px);overflow:hidden;perspective:1500px}
 .rz-glow{position:absolute;inset:0;pointer-events:none;background:var(--rz-glow) 0 0/100% 100% no-repeat}
+.rz-links a{text-decoration-line:underline!important;text-decoration-color:transparent!important;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:text-decoration-color .15s}
+.rz-links a:hover,.rz-links a:focus-visible{color:inherit!important;text-decoration-color:currentColor!important}
+.rz-logo-hv:hover,.rz-logo-hv:focus-visible{color:var(--rz-nav-hv,#C60000)!important}
+.rz-btn-hv:hover,.rz-btn-hv:focus-visible{color:var(--rz-nav-hv,#C60000)!important}
+.rz-btn-hv:hover span,.rz-btn-hv:focus-visible span{color:var(--rz-nav-hv-in,var(--rz-nav-in,var(--rz-bg)))!important}
+@media (max-width:760px){.rz-cmark{display:none!important}}
+.rz-glow-roam{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--roam-o,0);background:radial-gradient(85% 75% at 72% var(--gy,22%),var(--rz-glow-c),transparent 75%)}
+.rz-glow-film{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:var(--roam-o,0);background:radial-gradient(85% 75% at 72% var(--gy,22%),var(--rz-glow-c),transparent 75%) fixed}
 .rz-grain{position:absolute;inset:-60px;pointer-events:none;z-index:40;opacity:var(--rz-go,.28);animation:rz-g .7s steps(1) infinite}
+.rz-grain.rz-g2{opacity:calc(var(--rz-go,.28) * 1.6)}
 [data-theme=light] .rz-grain,[data-theme] .rz-grain.rz-on-red{background-image:url(assets/f4779c691f54f1b60b810fad4bf3c1af.png)}
 [data-theme=dark] .rz-grain{background-image:url(assets/19a1e288f4a0ced3b166a107c2e0b670.png)}
 @keyframes rz-g{0%{transform:translate(0,0)}25%{transform:translate(-37px,23px)}50%{transform:translate(19px,-41px)}75%{transform:translate(-13px,-19px)}}
@@ -48,8 +57,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 .rz-navbar{-webkit-backdrop-filter:var(--rz-nav-bf,none);backdrop-filter:var(--rz-nav-bf,none)}
 .rz-colL{position:absolute;left:clamp(20px,5.5vw,88px);top:50%;transform:translateY(-50%);width:min(430px,34vw)}
 .rz-cutbike{position:absolute;inset:0;z-index:3}
-.rz-bikegrain{z-index:4;inset:-60px;opacity:.6;background-image:url(assets/19a1e288f4a0ced3b166a107c2e0b670.png),url(assets/f4779c691f54f1b60b810fad4bf3c1af.png)!important;background-position:0 0,120px 80px}
-.rz-zscrim{position:absolute;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none}
+.rz-zscrim{position:absolute;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none}.rz-zcap{position:absolute;left:0;right:0;top:calc(50% + clamp(30px,min(8.4vw,13.6vh),152px) + 22px);z-index:5;text-align:center;font-size:clamp(17px,1.7vw,26px);font-weight:600;letter-spacing:-.01em;color:#F3F0E9;opacity:0;pointer-events:none}
 .rz-zword{position:absolute;left:0;right:0;top:50%;z-index:5;text-align:center;white-space:nowrap;font-weight:900;letter-spacing:-.05em;line-height:.8;font-size:clamp(76px,min(21vw,34vh),380px);color:#F3F0E9;opacity:0;transform:translateY(-50%);pointer-events:none;will-change:transform,opacity}
 .rz-cut{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
 .rz-cutcopy{position:absolute;z-index:6;right:clamp(20px,5.5vw,88px);bottom:clamp(36px,8vh,96px);display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right;opacity:0}
@@ -67,15 +75,17 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 @media (max-width:760px){.rz-colB{left:20px;right:20px;bottom:28px;width:auto}.rz-colL{left:20px;right:20px;top:auto;bottom:28px;transform:none;width:auto}.rz-bikewrap{right:-3vw;width:106vw;top:42%;transform:none}}
 @media (min-width:761px) and (min-aspect-ratio:1/2) and (max-aspect-ratio:4/5){.rz-bikewrap{right:3vw;width:90vw;top:auto;bottom:calc(6% + 2.5vw);transform:none}.rz-colB{width:min(480px,62vw)}}
 @media (max-width:760px) and (orientation:landscape){.rz-colB{left:clamp(20px,5.5vw,88px);right:auto;width:min(430px,40vw)}.rz-bikewrap{right:1vw;width:min(50vw,calc(var(--rz-ih,820px)*1.05));top:54%;transform:translateY(-50%)}}
-@media (max-width:760px){.rz-cta{bottom:172px!important}.rz-links{display:none!important}.rz-col{left:20px;right:20px;top:auto;bottom:24px;transform:none;width:auto}.rz-hide-s{display:none!important}}
+@media (max-width:760px){.rz-cta{bottom:max(172px, calc(var(--rz-ih, 820px) * .5 - 150px))!important}.rz-links{display:none!important}.rz-col{left:20px;right:20px;top:auto;bottom:24px;transform:none;width:auto}.rz-hide-s{display:none!important}}
+.rz-menu{display:none;position:static}.rz-menu>summary{list-style:none}.rz-menu>summary::-webkit-details-marker{display:none}.rz-menu-p{position:absolute;right:clamp(20px,5.5vw,88px);top:62px;min-width:200px;display:flex;flex-direction:column;padding:8px;border-radius:18px;background:var(--rz-bg);color:var(--rz-fg);box-shadow:0 18px 50px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--rz-fg) 14%,transparent)}.rz-menu-p a{display:block;padding:12px 14px;border-radius:12px;color:inherit;text-decoration:none;font-size:17px;font-weight:500}.rz-menu-p a:hover,.rz-menu-p a:focus-visible{background:color-mix(in srgb,var(--rz-fg) 9%,transparent)}
+@media (max-width:760px){.rz-menu{display:block}}
 </style>
 </head>
 <body>
-<div data-rz-root="1" data-theme="dark" style="position: relative; background: var(--rz-bg); color: var(--rz-fg); font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; --rz-go: 0.1">
+<div data-rz-root="1" data-theme="dark" style="position: relative; isolation: isolate; background: var(--rz-bg); color: var(--rz-fg); font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; --rz-go: 0.1">
 
 <header data-nav="1" style="position: sticky; top: 0; height: 0; z-index: 60; color: var(--rz-nav, var(--rz-fg))">
 <div class="rz-navbar" style="position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px clamp(20px, 5.5vw, 88px); background: var(--rz-nav-bg, transparent)">
-<a href="#top" aria-label="The Redz Communications, home" style="display: grid; grid-template-columns: 18px 18px; gap: 2px; padding: 3px; text-decoration: none">
+<a href="#top" class="rz-logo-hv" aria-label="The Redz Communications, home" style="display: grid; grid-template-columns: 18px 18px; gap: 2px; padding: 3px; text-decoration: none">
 <span class="rz-r" style="width: 18px; height: 18px; background: currentColor"></span>
 <span class="rz-e" style="width: 18px; height: 18px; background: currentColor"></span>
 <span class="rz-d" style="width: 18px; height: 18px; background: currentColor"></span>
@@ -88,11 +98,23 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 <a href="#work" style="text-decoration: none; padding: 13px 0">Identity</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 10px">
+<details class="rz-menu">
+<summary aria-label="Menu" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; box-sizing: border-box; border: 1px solid currentColor; border-radius: 999px; cursor: pointer">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M1 4.5h12M1 9.5h12" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+</summary>
+<nav aria-label="Sections" class="rz-menu-p">
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#language">Language</a>
+<a href="#work">Identity</a>
+<a href="#contact">Contact</a>
+</nav>
+</details>
 <button type="button" data-toggle="1" aria-label="Switch to light mode" style="display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 1a6 6 0 0 1 0 12z" fill="currentColor"></path></svg>
 <span data-mode-label="1">Light</span>
 </button>
-<a href="#contact" style="display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 999px; background: currentColor; text-decoration: none; font-size: 13px; font-weight: 500"><span style="color: var(--rz-nav-in, var(--rz-bg))">Start a project</span></a>
+<a href="#contact" class="rz-btn-hv" style="display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 999px; background: currentColor; text-decoration: none; font-size: 13px; font-weight: 500"><span style="color: var(--rz-nav-in, var(--rz-bg))">Start a project</span></a>
 </div>
 </div>
 </header>
@@ -100,6 +122,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 <section id="top" class="rz-track" data-scene="hero" data-poster="0" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 3))">
 <div class="rz-stage" data-stage="1" style="background: var(--rz-bg)">
 <div class="rz-glow"></div>
+<canvas data-hcv="1" data-frames="assets/69f5d2c978ea7e09f8eb3666086ba7d9.webp,assets/e421276dde1d122528f31a24886c34a7.webp,assets/635db0d70bb6ac3ad13d51b40a03859e.webp,assets/a598781c9337e4dbf9ed89d31ee85204.webp,assets/2f5fc640d0feb7e48f45c895a9044aa9.webp,assets/89d3acf9cc7e2f2e1cc497c2df368149.webp,assets/d5522c88216c6e7df4d56cf8422b5c8b.webp,assets/de3e6ee8f1bd685f2af76f58308995ac.webp,assets/65757b8184d31b583d90b3d0fd8a2a4b.webp,assets/3e640985c00421114995b48e4263a647.webp,assets/015ba6bf865171155eab4b0ebc0f092e.webp,assets/c796e8d1d0df5d63e21ef38d1ce4c123.webp,assets/82ff55d166100e18fe4863088d55109d.webp,assets/6984eedc13d8ae3805fa9b8836f7c7ea.webp,assets/98d45602411a60ffb17702ca84848345.webp,assets/0720ab06b5243f7a0c981fb54a9a7fda.webp,assets/f8825f8c4b4eaa7ba7a92374a84682f6.webp,assets/4dd15a4c8e72b00f44b976723018da2d.webp,assets/d09577a81d7751a676832363e2307f96.webp,assets/49f676652ee2e5a18f2ce57f896a2fdc.webp,assets/122a0aabb59a4dc5bba96312c441b461.webp,assets/bf80d34b093884ab1ce2c18f8d547ccc.webp,assets/98e4a529eb37ec1852a451aebf9922f5.webp,assets/bda74e6cec9c08d2e939b510b54b978e.webp,assets/afd0ccbaa29023d5d547cc6b20bd88b1.webp,assets/5e061f624659a8f3d8b96d16c660a795.webp,assets/f231503c24305fcb7852f0c24803987a.webp,assets/97782a954675c0c4f43ebfa93ab99948.webp,assets/32265169b22d7fb0d5172b667789f5d6.webp,assets/714f1c8c361f5bd1700dda1f4d5307b5.webp,assets/cac53e0cf9518ef9d3f0b53573dbaa0a.webp,assets/7293e7ae5a61f2a59a29530921517247.webp,assets/6274a174165490e0fc654b068dd52292.webp,assets/6bb01a408679c29c1d3f67e22839c26b.webp,assets/2469d867a5ffea183d89d023745764a1.webp,assets/9ee00b7a3225b5db6dfa2fdec1cab083.webp,assets/9e1828ba634ed50e4e39320a46807ee9.webp,assets/278cd478b5945448f2c316d3e632f174.webp,assets/10f72ec94ce98f01322defc63895d666.webp,assets/476bfdab807f1ebcf08bb0686b487aad.webp,assets/cce6d228bb14f0da4359f5da2b901e0a.webp,assets/37b92a4cd8e175858914f95911c36cd4.webp,assets/c565e6a78bf53af928064a643d3cece1.webp,assets/f3dc823e6aba0d913b69497d405303db.webp,assets/527b2fbd3003536ff543452574b0efa4.webp,assets/f15d0d62d248d033a215fae5d2d00888.webp,assets/c65100e174e0d65dcfae35e3d47fb6da.webp,assets/7425a4a208e2ddfc0f15c8fda1674a3d.webp,assets/d212d337952c145f5755f133880541b1.webp,assets/82969ba53d9f8593919742ef880201eb.webp,assets/340657c6d5ea1365d78b223daac73180.webp,assets/e85341f4c0c91043a14d4462bdbb3345.webp,assets/4726bc1916546554a9a2c46e324b5f14.webp,assets/c299dc69aea894634c34a2f9f803a299.webp,assets/32e62980f84d1687e5e6f0bc1a3ccc7c.webp,assets/cbbc2619671c7399ed8b989eaed97ade.webp,assets/eaad5624aea2f71cb3220bf99f2776b0.webp,assets/d55141b7d44b2710ed99f62e6c9c9b6c.webp,assets/36e3259447f88b97c19ab6d55a7e6fc1.webp,assets/2fed07213b5876ba17d4c58e51977f9c.webp,assets/49bc61f3d3a196deef427b88735bf178.webp,assets/207748f0d128ac854f8fa5d27ad1dade.webp,assets/067b62d87c0250dc701fda7cc157fb42.webp,assets/6353f18deaba88caf7609a339a7778ea.webp,assets/ebd57f3b0a1cd4c3908f53958cd8425f.webp,assets/ec9d62f6c677b22040453cb1b39321ac.webp,assets/4c0cbbf22f8d661c3139d10307e2b70d.webp,assets/d76a56503d36a7364fa8662a00854be9.webp,assets/c9ba022690cf1173abfda8384c445e7e.webp,assets/b4d1d0ec7225cdbd803b17051427e56f.webp,assets/43c8729cb2223384f123dea123bf23bd.webp,assets/45cf2c9b3caa39418f693ab4b4673427.webp,assets/8361f3ebe2115633ee5546799f3444d7.webp,assets/35fbdb0bcf580c51b9559b416ee16ef2.webp,assets/fdf6a46a610ba2e7a2a4d1b9736ab24c.webp,assets/e93fe9016cd660bed5653bbb0e1a2160.webp,assets/361613182e6d180f3fdc9effd5ca2b33.webp,assets/b3d94ff96717cbfbe86db926eab23cca.webp,assets/c04ef89da1dc953cfc33d536e1ba8976.webp,assets/38f226d1b5eec25b3cc55e9fcd00ceae.webp,assets/eaffd0ba00c6e05bdd7c44cca1ca99ab.webp,assets/a4eb804d73a739cde42d8334e5bd0285.webp,assets/e49f161dd46725abb5c2ec3584dfa48b.webp,assets/bb0e5aca1d8de0f7e265d155e89b83d2.webp,assets/d4a450fd1b0c75f599e73f1bf6e07991.webp,assets/e4580ff186585bb008fc382e2c20d8b8.webp,assets/011c0e5e3b635bb5a7e0bf558d35f838.webp,assets/1c357a612501977f3988549b5ac508cc.webp,assets/f6083754f1cb5dd2c108c168c3eb767d.webp,assets/41edad1e20949045318a9a8c4a6db4b1.webp,assets/808f209db0369d063d3045b20627aec5.webp,assets/15f893dbea7a2478a6d2538e1ec44441.webp,assets/4d3334db4c48351b3ed2323d82196522.webp,assets/80afa13a7bfc58791f2199aca2e2d963.webp,assets/59dce898ed908b9d8713864b78a386c7.webp,assets/34a8d0c231220cd467f00f7c632cd1d3.webp,assets/d1f94d032255b1482174cf23690b1db8.webp,assets/0f0e514072d997dd8a0b968d704a5181.webp,assets/b85ac43ded7ae7e7b6b857b747058904.webp,assets/4be5b6fd34e48a29634c0050fa6a7454.webp,assets/dbb714101233aa98bfc4c626d67444ce.webp,assets/2fb8b6f7bedc5b842dbbd0c73aa59c9f.webp,assets/145d6244f1bdd5192005b3cd3add9306.webp,assets/489d882d647054e89c48439b4add3f1c.webp,assets/8ec81951ec4a9764020b4524e8d61830.webp,assets/b34da4697dc019f24098815ac2261227.webp,assets/a928bb7e3260541fc6a0cb9e47396a70.webp,assets/3c1a888aa72b68b5a5dca6fa0eeab65b.webp,assets/929fefcc3f6105b355544012e8f0aa6d.webp,assets/079b0b99799a10e0e3c980f647ed60a1.webp,assets/419947774f2981b896e59dba26314ee6.webp,assets/b88f2490c6d7f8161fb8ddacb5cc726b.webp,assets/9f720496c03bde1acb38bcb3e9035756.webp,assets/a63d4343f7b692c684a1093db1390853.webp,assets/22cbf4e122170f6d178cd6705adad00b.webp,assets/0e7a185f5be953cd27a9d3b38a611341.webp,assets/5ab1910ca9f9712d3fa87d462569a396.webp,assets/676bc640a19c5a1b78ad004b52d06b67.webp,assets/a1de18a90adf1fdb8b5d0ba3400608d1.webp,assets/a8501b4c8c17720dd14dcfe48d36a6f0.webp,assets/9204061a7f282663d1087493c6238145.webp,assets/b93ec5a7c5e6f8ceb05edd96e9509ca6.webp,assets/b48777fef4be6b4be229d4b012ea15fb.webp,assets/e7a3383e1f21c5e80a117d1cc4a46a65.webp,assets/658aa2cea6dfe50a184e4bee79705e94.webp,assets/27b530ef274a778b94abbb5f5b767d56.webp,assets/ec29d4a176c7cfe936b28b7126f137c6.webp,assets/ae6b912016af96d0345b64749c01a1ce.webp,assets/c9fb0e7f62a08be10e55a8f510d72cfd.webp,assets/b8ed25fb85d247137a29bbb7baaaba3a.webp,assets/cd4f0d567a82713745a9db7747c9bcf6.webp,assets/0268e5126b61c87f4c92a9a7b07171ab.webp,assets/d348b3e25a6b2dbd0ebf201739406137.webp,assets/ca525d9307047882d2e59dfe01f4bf41.webp,assets/31d29b9470ce3bc47be42868b0b24ea3.webp,assets/09a6d5dd8130f082f1b5d5328141a32d.webp,assets/70b6b093cd366a195e02a958c94844d3.webp,assets/d6ffe0080bb367fe4455c3dc06059eca.webp,assets/9e0ff0ce2c7388477f95588c5b5ad844.webp,assets/3d7f156cd01d8eebda746dc0cc9c8654.webp,assets/1b70dd90618b8578399ff3b61ff11b9d.webp,assets/8381a63de2ecee476360dd17670579dd.webp,assets/21db26e8a35da1a037d65ae0b7295d40.webp,assets/3fea44722e074812753fd33a8abe194a.webp,assets/6e01394145b0a523813b9c508721f4b0.webp,assets/e46bef8b8cb132a43966632321dac245.webp,assets/8b5fba818b52d8bc63ada10c6e6f2cd7.webp,assets/450d63ddc3360cfc66f0657ba3da742f.webp,assets/092491f79aca34076fbd3d3a01d1bcd8.webp,assets/01e20a25ea8807fd9d5416d4275d60f9.webp" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
 <div class="rz-3d rz-wire rz-wf" data-world="1" style="transform: translate3d(20vw, -20px, 0) scale(.8) rotateX(-24deg) rotateY(-34deg)">
 <div data-shadow="1" style="position: absolute; left: -340px; top: -340px; width: 680px; height: 680px; background: radial-gradient(closest-side, var(--rz-shade), transparent); transform: translateY(330px) rotateX(90deg)"></div>
 <div class="rz-cube" data-cube="r" style="transform: translate3d(-105.5px, -105.5px, 0)">
@@ -193,7 +216,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 </div>
 </section>
 
-<section id="about" class="rz-track" data-scene="about" data-poster="0.3" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 2)); margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -1.18); scroll-margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -0.5)">
+<section id="about" data-land="0.36" class="rz-track" data-scene="about" data-poster="0.3" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 2)); margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -1.18); scroll-margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -0.5); z-index: 2">
 <div class="rz-stage" data-stage="1" style="background: var(--rz-bg2)">
 <div data-base="1" style="position: absolute; inset: 0; background: #C60000"></div>
 <div data-door="tl" style="position: absolute; left: 0; top: 0; width: 50.05%; height: 50.05%; background: #C60000; transform-origin: left center"></div>
@@ -220,12 +243,13 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 </div>
 </section>
 
-<section id="ride" data-theme="dark" class="rz-track" data-scene="bike" data-poster="1" style="background: var(--rz-bg); color: var(--rz-fg); height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 4.8))">
+<section id="ride" data-theme="dark" class="rz-track" data-scene="bike" data-poster="1" style="background: var(--rz-bg); color: var(--rz-fg); height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 4.8)); margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -1.5)">
 <div class="rz-stage" data-stage="1" style="background: var(--rz-bg)">
-<div data-bike="1" class="rz-cutbike" role="img" aria-label="A red and black touring motorcycle rides out through a cut in a red block; the camera crash-zooms into its exhaust, front wheel and headlight under the words Ride, Build and Lead"><canvas data-bkc="1" class="rz-bikecv" data-hi="assets/d8fb4a1470f30bfb93adbb63058f4e71.webp 25 230 500;assets/5b8c8e7344b29fc11a67a1e714974452.webp 60 1019 520;assets/9769c1f8bbc1268e363d2e3d8515057e.webp 110 920 170" data-frames="assets/63e9d47fc5a850a8fc3b4aecde3b65a5.webp,assets/50459501f35a95d40472bf30018c269f.webp,assets/50129c373092d5f0d80057f4d7d48b90.webp,assets/65947ec5e518d1910b18ca23d57b0a89.webp,assets/74cdf1faad5615b2dbf5eeec3f434790.webp,assets/391aec14fe28cab63b6fe5dd7c32786f.webp,assets/7cba3d45e4abf3bac8dd75e7f7e5ecdb.webp,assets/3393292f63904439412f30c5847a733f.webp,assets/0c25640a19aea0e5653f638173bbea44.webp,assets/1fdc97db58406477fd95b9691e34378b.webp,assets/6c36702fa143832c4fb636e66295bbfe.webp,assets/1571744f346780f3c07a36143331dc2a.webp,assets/3be86039260055d960c2762a51971b77.webp,assets/045a210bec0e99ea36de313b826af1a9.webp,assets/c60ed330b527d8601fc4f15a5001dce9.webp,assets/02b06f1fab5ab12103d9e91da5cf21f4.webp,assets/da37db1f63ccc7ef8720e96cea524698.webp,assets/c65a1a7473b62705cef9b43c9c01ea90.webp,assets/7b0e2b0c8c1509772577445d22ce8afa.webp,assets/6d84eeeaf3b3c007aed366db49cbf789.webp,assets/4411a9b09c1c98ca37bd75b623cdad86.webp,assets/0dae3ea995daf65960a51fbfd4c68453.webp,assets/a4541df8bed01e9de5f5b5133bea5476.webp,assets/3eadd7aed6c5a61adc782085d66c89fc.webp,assets/d09d1efe86619f785d9c61453a36c3ea.webp,assets/0df525048364754da4335d9eb3da3429.webp,assets/8d41fa0ffc3633cb6f67061be9205f07.webp,assets/855e0c15ceb0854f90a41b29f7ae6373.webp,assets/911da7ea18020bc8a29ca0c08d2aa520.webp,assets/2a635ccb3f155df9f6ac32e8d08da08e.webp,assets/39faf3d2d7ec0ecab79d47b1c8f426c0.webp,assets/d9211f8c3fca01742be6fce4e7c9c43d.webp,assets/1a26832e4aa19a9397591a904828bbce.webp,assets/54bf7c87287bb7dfff8565ca33835712.webp,assets/5600d58dabc09cbd5ad135f397f2abe4.webp,assets/e193777b95ed342dc0c8f4210f1949e0.webp,assets/13613c2eda81e02996699c41c7fbe3f2.webp,assets/2a0743139b20fff470abe12fe88da9ec.webp,assets/b1e875cd3faaeffc074cf206207c84e8.webp,assets/00c32ea657ca627c25b1434413a26e8f.webp,assets/507717f0ff7f73e86915796dc841da9b.webp,assets/4a12ab201faf89e87a0f23c232eb3412.webp,assets/bcfd0fadc5fcda8b4fb0e71d39769f49.webp,assets/5da7b298ee73b1de130382392e6640c4.webp,assets/f55e7924824266cd385e1097dc294a56.webp,assets/e89026b9d0f0e4e3f53a1d274a9883d4.webp,assets/34489fde9df1069d171ecb3ee3da48e6.webp,assets/24fd0b78cc265ac89197656e5bb33313.webp,assets/512355ad4393338faba811cdf3ad0546.webp,assets/294ddeae9ffdd8ccd8bb76a448672375.webp,assets/4eb741a76b3156c9063369262a7f1fb6.webp,assets/fc3c5075e7f5b8b2b924d06b00384b74.webp,assets/d9f7647742992cbeec6bd597ad1b0643.webp,assets/db657f2dad7c9819c993e96594f04a27.webp,assets/db97261b57e1281210713d2f4de3995e.webp,assets/d91afb7407f9710c1758bf085ac3d5c1.webp,assets/31afbfb31a591131f727db28d5e6eac9.webp,assets/4d5afa516175e332a22443d23ebe0851.webp,assets/698dd502b2151cdfcd461e13a8bb62a8.webp,assets/7da2a79f4f940a04186a9a9a48a42134.webp,assets/dbfa37796036aa261fe9f1418ed07924.webp,assets/35d92c4618a86fcdaafc837b89ba83a3.webp,assets/9ac5f5d1c3f27da0095cd9c0461e5166.webp,assets/c947efd09a5f55cdd3f61ed2bfd12922.webp,assets/e294e86c48308cc4e1ef58ea72c6695e.webp,assets/5db7bb85feb13d344827883b7ab538e1.webp,assets/db8dd5fd89b7fdb430b1eb57b0372ce2.webp,assets/f4b2a0ff875769e1eabdf3c8c07cba1c.webp,assets/2fe3d04e6c4743cde72e97aef9fbb5f0.webp,assets/17952c202a5120a58ad8878a2a7c6f5f.webp,assets/379f6abfa4f7aa15567d82055eb46730.webp,assets/68396b2bb594b263207bab664e32a4c8.webp,assets/59e13615fb51eb38e8d38659c50120e8.webp,assets/43745a09c5f5735271043f80a8ad1d3c.webp,assets/5de21a9b0a9a16b29532cf9a6dd28b14.webp,assets/65c3e1a4c1ff35129179e481d8cfb40c.webp,assets/577bf88a2025da52bc2ee1a0fc89f6a5.webp,assets/3d00d1f687eb32d93df8eba3c6550004.webp,assets/0c747c1cbd6177215902da463c7eae2f.webp,assets/530c5719dbc8d38de9ff33be7d963977.webp,assets/deb5a074296da02ae920916715576cdf.webp,assets/4a0b115e2609760c5173ca069520c549.webp,assets/5a56252a54a4f762b7c73b6c6cdc8273.webp,assets/70736721c5321ef38c62caaefb8d0c20.webp,assets/967c639a19126702ac5d67870c6faba1.webp,assets/78d19f4399358862052bbf3779cfc08f.webp,assets/23d0e2b86e0863e4293f1a60e89692d0.webp,assets/45d2ba3418489ce71eb876fa2a0ac75a.webp,assets/a89b9bc5c86589149bed276fa07be89a.webp,assets/c72df6e77ed0843aaa82825699ec01fb.webp,assets/f9e06ad2f9fd5920156be0fa639e1f55.webp,assets/520000ab47880b52f4371a911f750e8f.webp,assets/2f1b13acacaf20777f9220fc95168ef2.webp,assets/3ec78a58a8f1be4327b7659e01df24e8.webp,assets/ef93faf833cf16819de31cb578bee517.webp,assets/b5a445f72b8cdda669f06cf1f4d59196.webp,assets/2e3f2cd86fa9c2a01ceb09e4d102b9d5.webp,assets/1a68f54231c96929d6ad74e675f992fd.webp,assets/1abb648881751e740224804da03c7b9b.webp,assets/7393f8c5375d1cca2b05b07894d3f329.webp,assets/71bcb5a263c82091608bf4a816c0a4fb.webp,assets/dbc48799a13d793c9c64f360e482a852.webp,assets/5dc0ea780f849ffa59dee4021165fed6.webp,assets/dfb17d5c4aff8ce1ff725c7b3b9d9da9.webp,assets/351c62fe9a7b8a157bd4cd964ab217c1.webp,assets/ecfe4d9795068177d86b18b57cd57745.webp,assets/ba096dfd26de5fdd808b1ae8661d7e3c.webp,assets/0f082042826763cf548272faa793dabd.webp,assets/e0d121c43d8dad180bfc9b18ca80e41a.webp,assets/74b9ced14f44c2d7840d7b2c80058d75.webp,assets/f7123d91c4fdd2c638b58a01cd6d48d1.webp,assets/e386a32531e94715f205d58f89c840f5.webp,assets/4ec65efff11d1f52e41d8f3c16c06ed5.webp,assets/6e7dfc29b0d2091086b06972766db176.webp,assets/e7864eac64feb3590bb66dc33f8198de.webp,assets/9f0942638d46b9d19f61d3e63df44bbd.webp,assets/05148ca0e0be2340c69f31902712e986.webp,assets/43ec528df8beb16ec72972f8e4036034.webp,assets/ad1b5997d6b2882d75754587ceaee2ac.webp,assets/0ebcf63d92cc2cfa8bbcb35530ea900d.webp"></canvas></div>
-<div class="rz-grain rz-bikegrain"></div>
+<div data-bike="1" class="rz-cutbike" role="img" aria-label="A red and black touring motorcycle rides out through a cut in a red block; the camera crash-zooms into its exhaust, front wheel and headlight under the words Ride, Build and Lead"><canvas data-bkc="1" data-full="120" class="rz-bikecv" data-hi="assets/f456ea4b5914b81a6e333cf85b8d9617.webp 25 330 520;assets/73e10d9931108d9adbc53d74b5c2a7af.webp 60 1019 520;assets/aedea0748a1e2e97f16ea32ea40c925d.webp 110 920 170" data-frames="assets/e423e955cfed32070dc15cc4fb69add6.webp,assets/520ef884a9a3e945a532340e4725057f.webp,assets/6ef85587117be8d60ee4dae1dafa87b5.webp,assets/b6ce9d532f9b578874ff79b660298c5a.webp,assets/18501009793d6543685f3617bd423b15.webp,assets/3742f636826ecca566da879df426139e.webp,assets/e62fb7866089d689491ac199810f5b7e.webp,assets/9d3bbea683ac5c60034b52e4275f7277.webp,assets/7d2546e9efe2b03280b4c2c373f10e3f.webp,assets/b0501d12cc2be1c4018e25bf246d94da.webp,assets/e00956c5129bcfaa9b50c6c25788a88d.webp,assets/6f17b0833e3221660bceb9499b98ac98.webp,assets/17ca816787a65c50029f3572195b6296.webp,assets/71d9bab336d7fb52e98ce95bce395612.webp,assets/7ad7d8e84bfc2b3f77889696617128cc.webp,assets/4e61817b2d8ec68eda7d960721d9856d.webp,assets/9ded5486d0b8ba0a3b35f4c96a78f36a.webp,assets/cb99c5400d34eeb42e3779e2151eeab4.webp,assets/c55f303448d9bbe59ba3d632b06cc34f.webp,assets/fa2ee223da36782be8a2b72dc8e55a71.webp,assets/0ce6a379a4f9794b2c200438671f00a8.webp,assets/abc44b73444c6523189943a710b05231.webp,assets/57248f17ca564690819761701d7b8a1d.webp,assets/96c002bf91589460b6f209c09808acbc.webp,assets/06b4e01170593d81063e63cfcf53afab.webp,assets/76442965bac2c4ee1cfe3efe7dc8a890.webp,assets/4940f3650c39ef30dbbc13e3fe56804b.webp,assets/20e299428a2439ccceeb206e8ed9e687.webp,assets/2c49b117a5b16a960ee716eb19359387.webp,assets/9898ba8ae9628a22538362ae54d5e365.webp,assets/3108feb62f0f1028dbe049941dac4fb5.webp,assets/f932fe1b7df330d81b8a2f947f557a38.webp,assets/6b4e6b8465494bb3326121e239c87c96.webp,assets/d76d15e976d574a664e31db83e339ef1.webp,assets/4678c39c1677414b6172a904950a41e2.webp,assets/70134e878cd07b0fe8a2f70d11b34467.webp,assets/d432b8d8e67ded67a523ec801d8904a3.webp,assets/cfac167e3c142e047d0c4a8d40b08f04.webp,assets/f7b3649a8a05bb8cd6f79838a62a2bd3.webp,assets/21654b77b34357a93f2e2437a56dc430.webp,assets/70874435085e3a713624646560f4d42c.webp,assets/be6749d1513f69f9d38e48697f6b43cc.webp,assets/3bb8815639b4ab2fdc5ba89a4e2bc59f.webp,assets/b785c9fe6f86b232a4908db043371dd2.webp,assets/20324ebed19c8354468bfa6cac0674c9.webp,assets/d6614302dc416c7253f7385a3fbbb343.webp,assets/11ff83f71d4d3cada15fa2e043e2173d.webp,assets/d57ca5aa7c0b2781a1fb716fe932de07.webp,assets/60f74f6711ee6c7309b1881d4faaa872.webp,assets/5578ce9c146b5e03c871cd36303a6b32.webp,assets/0323bd661c5725a183625a5a4d6e5498.webp,assets/90f96586aaae37efaf9875af5475e123.webp,assets/512e44d6c035e425459860ded3d4f53d.webp,assets/f3576a1b80f7dee9ee65a5c3cc49cf5f.webp,assets/88524660c30c836cd4375caf1f475fd9.webp,assets/3f58933b6119d885450d28dbd47175a5.webp,assets/40e750df636311a1974210dec53f8ebd.webp,assets/785e08d35bb2c2549edeeb8ec5b100e1.webp,assets/25ab36e6779b55717a870db4a7a49fa5.webp,assets/3a7df66b304e2aed828f9880c25c1637.webp,assets/da9156eb1b3c12403d5ac7470ee7592a.webp,assets/e384f88de96d397d04db90240b4a4890.webp,assets/0bcacd7725db1e5917e5913db99d3064.webp,assets/2051a2d679dfae94df91e0b018cf26a1.webp,assets/c0a06ce364f16c5ac0ccac4bc6a09bf8.webp,assets/354b8f4e1b973a6db9c3bc62a764c3d0.webp,assets/787b2e5a9c22c7b49a11df2fa7d498ca.webp,assets/48441cfea6af05c6304948e07e945493.webp,assets/d4d63f0214860275de6f837207d9394b.webp,assets/a190b4cd760165ea4fbbc16fc3df3d07.webp,assets/674aaef1347bc840c91f9344dc330e58.webp,assets/c9ac359b20ac0c17323ab68eafc885f6.webp,assets/b3b0dd57b5f3c1ae9bf2a9784f83aec4.webp,assets/1282ca23cc6f91a65f9414537a903400.webp,assets/e72907460e0979d72b13d92c182db5db.webp,assets/9d036e2336d46ad8cbb8b17697f13e45.webp,assets/26c3d8cfeb946aaef6b1860592ba5748.webp,assets/acc2a446b313982ff923d0c79f25c2ee.webp,assets/942ef0ccb6295046ad493bedea078ae2.webp,assets/934b12f5171aa07fe95d792a1d813082.webp,assets/c4e45a7b8bf2f3190e95d351cba9b285.webp,assets/b7fe60b3e1ef8f2afd7539ca18413c3c.webp,assets/07a59497bb3d82f507f0a31075ab7e1b.webp,assets/fcb963ef6e9d0b1bf988fadbbc1d8ea9.webp,assets/512c93c6e2c51252763aceb7df1d52fb.webp,assets/52463a57557b038cc54f583835114e9f.webp,assets/4352f1c7704da6327c25108ed8325eae.webp,assets/e154f381328d9fc05cb8a46d8a9aca34.webp,assets/a7881426c45b65b3071090d5882c1cba.webp,assets/8a462acedb4fa8ab1f80a62f35df0a4c.webp,assets/b8a38414fdb33e05ce71acd7dd3c07ef.webp,assets/13a9e1a685e23d8035f3b05655f2aebb.webp,assets/0f8edb017eaa5cb4e1e4277325b72b3f.webp,assets/cc85aa8f9604d88232dd060b0fbed14e.webp,assets/d5b2058383fba6e2d0ae0d4d1165f47c.webp,assets/1e3179e3140a2f6b996890c5d1b4821c.webp,assets/9418cfec8f1e3c90578e17efe7fa4f82.webp,assets/b11713e96a45bf96b33bf84459f11e93.webp,assets/f991eeb02fa156039e6de52fcaf9a255.webp,assets/5ed035e5dca839973e5a5c52ea5110a4.webp,assets/045a1c7c367974118f48c01794847f54.webp,assets/5dde0fed712405838986c8546559f9fb.webp,assets/1994b24b2355f0e6d213bc6a07a548c0.webp,assets/1f2d0cc6e368cc5f5de80f9269389629.webp,assets/eba42fcbdbdbda55bd523393b9b7b746.webp,assets/0e53ae30fcbaccb92db39cda6bc86760.webp,assets/84ab2ac82daf6837d083f426dd42322d.webp,assets/e6389d1b6b71ec02b19f855a89d1f878.webp,assets/4cf62abe383d2eeb24d34cfafee474a4.webp,assets/0ce8f4de2ca408abb5902ac65c8d7bcc.webp,assets/01c0493bc5ac7f41498b89f5ab12cc2a.webp,assets/533fa63e8f660a134e978c5ed8e302cc.webp,assets/26021796132fd6d9ba8dc9f550d0f7c7.webp,assets/873a47e1db0958c1f3e477d46a78f8f1.webp,assets/5e1bcb00324a8b5c56a0fd03e2140e20.webp,assets/c7b9b91f49a11e41c88846824a673418.webp,assets/303c018a84c198bb2e18c2f44ae2ae4c.webp,assets/3d9491fc00169c7aa7c4dc527a4741b3.webp,assets/0cb6ec4e95d0b86ce4b957c64f36b0a7.webp,assets/d8a5f6c9d6af8ef0a36fb6a2b33a13e0.webp,assets/73e9dac941a9285158516b4580698b4a.webp,assets/36025036c2f7122d383f9426a3877c9b.webp,assets/51de14b31ddb7f5ee8625f08c09f434e.webp,assets/bff52221be786fa580d8f6a8c190037e.webp,assets/e475e4c1ce988c9a0822fcd34fa396de.webp,assets/33020ae888c09a9d438522a7090148a8.webp,assets/bc78607aaecbcb06f639f9b46a79487e.webp,assets/7f451a08bd6380c8a2823018ccb1b1bd.webp,assets/62a9058dc1497f549d32327e694c4307.webp,assets/4ab05f9f8a1b799db1892fd4a51128ca.webp,assets/47e3fd8027a10dce05ae358e325c89c2.webp,assets/4b3d8528f3d963957ea77b8f022ccb01.webp,assets/282c153f34fb493a44bbec0d4d6b06a4.webp,assets/27ee322a6da0cbdb02d737d13e9b3c9f.webp,assets/1c90577f10f9c723e0db2df2e609f7a0.webp,assets/d3abbdfe9030bb2c89337fbe55a83c99.webp,assets/6ac009d1dd4f9c5b9769e5926c4b2e0b.webp,assets/5d988a53789de9c9003d8f00b88dca1d.webp,assets/476b7591e6f67e7dd2d40238ff93af7a.webp,assets/423523ae0a8c923415b167201786ea23.webp,assets/c9071d9287e7d7311f03e1274a004c7c.webp,assets/e670bde26b846cf80972d6ee1f801fab.webp,assets/72dc1f72aa468f20fb8f18258fc4659c.webp,assets/3de9ed2a8974a72deed42ba612e8cc6c.webp,assets/9488a629672b68ed5b6914462b681d43.webp,assets/bdb181b3999a317b33587f2d1ccac0e5.webp,assets/336aa48f99fee7ad01dc17704d6f9d86.webp,assets/7eb2369cf107dbb849dcab57a37ddd3a.webp,assets/f4f19c78de671baf856c7d51d1f2244b.webp,assets/6d6b14a1fd7c8cf56ea9bf5e0eed490e.webp,assets/dc7049f34f08a99a8352cfa3d77d02bf.webp,assets/79ed846d027998b05049a2beb66aaa13.webp,assets/54927421f8f807eaa2edddab37326276.webp,assets/52d32571e132ae2d77c26292143cd207.webp,assets/21d5c40627dc554851c8f726af3114db.webp,assets/f2864739f478562324b43ee4a1a35a5f.webp,assets/b8ad7d5e827adfcdd17c3ad874520c4f.webp,assets/df6e70e814a219fa683f610ed2722ee9.webp,assets/7626eb1a0bcbefb71798fdf14fcc8a73.webp,assets/f4a2f628dfeb2afc5bdaef9e7d490f48.webp,assets/ef8d4f15405c497ac7d930be1eb053b1.webp,assets/45fda590002abd3a05fd6a8f4206bb89.webp,assets/8d319c43d590f0ac46155795a59c4a13.webp,assets/1aa34f00afc4d92aad0671527cd3e5ce.webp,assets/b8fd44ed29347c03b8b8b3096e9266bb.webp,assets/9917b184cd007e48cef0c672fb290846.webp,assets/990c7b5a2fec3a3af1fda98743ceae22.webp,assets/151b96e9ae93159ecf4152ce95659a40.webp,assets/41ab8101d8a9d3975ada428ca5fcef7b.webp,assets/a97087d71bed1693d01a0608a22d05ce.webp,assets/3c626b666c6ce81897f96e3a7188474f.webp,assets/e7f56c00a7b6582b31cebd85407bb029.webp,assets/03d1cafffb3e4a6eebf6db73150bee82.webp,assets/d0db9d01bd356a5bb4e4931b920b470b.webp,assets/383d3642152bcf96f64d6032f23c7696.webp,assets/e8acd8d862ed797c1bcf813aff47f566.webp,assets/3edc5bff4edf4847e879c8cc1febb51e.webp,assets/1db8bfbfa1e52cc2058a99b8a53f2ff3.webp,assets/2b5fa531d46db0822b6d03eafa6253b4.webp,assets/4ae0e88196bee597ec9ba7f7c69d7100.webp"></canvas></div>
+<div class="rz-grain"></div>
 <div data-zscrim="1" class="rz-zscrim"></div>
 <div data-zword="1" class="rz-zword" aria-hidden="true"><span data-zw="1"></span><span style="color: #C60000">.</span></div>
+<div data-zcap="1" class="rz-zcap" aria-hidden="true"></div>
 
 <div data-cutcopy="1" class="rz-cutcopy">
 <div style="font-size: clamp(12px, .9vw, 16px); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">The rider</div>
@@ -239,75 +263,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 <section id="services" class="rz-track" data-scene="services" data-poster="0.12" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 3.2))">
 <div class="rz-stage" data-stage="1" style="background: var(--rz-bg2)">
 <div class="rz-glow"></div>
-<div class="rz-3d" data-world="1" style="transform: translate3d(-22vw, 0, 0) scale(1.5) rotateX(-16deg) rotateY(-24deg)">
-<div data-shadow="1" style="position: absolute; left: -330px; top: -330px; width: 660px; height: 660px; background: radial-gradient(closest-side, var(--rz-shade), transparent); transform: translateY(150px) rotateX(90deg)"></div>
-<div class="rz-cube rz-thin" data-cube="r" style="transform: rotateY(0deg) translateZ(150px)">
-<div class="rz-p rz-kr" data-nm="0,0,1,1" style="transform: translateZ(40px)"></div>
-<div class="rz-p rz-krb" data-nm="0,0,-1,1" style="transform: rotateY(180deg) translateZ(40px)"></div>
-<div class="rz-w" data-nm="0,1,0,1" style="width: 111.21px; transform: translate3d(0px, 200px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0.83,-0.55,0,0.45" style="width: 102.47px; transform: translate3d(111.21px, 200px, 40.3px) rotateZ(-123.46deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,1,0,0.45" style="width: 12.93px; transform: translate3d(54.71px, 114.52px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="-0.83,0.55,0,0.45" style="width: 102.47px; transform: translate3d(67.64px, 114.52px, 40.3px) rotateZ(56.54deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,1,0,1" style="width: 75.86px; transform: translate3d(124.14px, 200px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,1" style="width: 83.87px; transform: translate3d(200px, 200px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,-1,0,0.45" style="width: 38.56px; transform: translate3d(200px, 116.13px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,1" style="width: 10.48px; transform: translate3d(161.44px, 116.13px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,1,0,0.45" style="width: 38.56px; transform: translate3d(161.44px, 105.64px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,1" style="width: 105.64px; transform: translate3d(200px, 105.64px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,-1,0,1" style="width: 200px; transform: translate3d(200px, 0px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="-1,0,0,1" style="width: 200px; transform: translate3d(0px, 0px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,0.54" style="width: 10.48px; transform: translate3d(56.5px, 58.06px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,1,0,0.45" style="width: 96.86px; transform: translate3d(56.5px, 47.58px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="-1,0,0,0.54" style="width: 10.48px; transform: translate3d(153.36px, 47.58px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,-1,0,0.45" style="width: 96.86px; transform: translate3d(153.36px, 58.06px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
-</div>
-<div class="rz-cube rz-thin" data-cube="e" style="transform: rotateY(90deg) translateZ(150px)">
-<div class="rz-p rz-ke" data-nm="0,0,1,1" style="transform: translateZ(40px)"></div>
-<div class="rz-p rz-keb" data-nm="0,0,-1,1" style="transform: rotateY(180deg) translateZ(40px)"></div>
-<div class="rz-w" data-nm="0,1,0,1" style="width: 200px; transform: translate3d(0px, 200px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,1" style="width: 59.68px; transform: translate3d(200px, 200px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,-1,0,0.45" style="width: 145.29px; transform: translate3d(200px, 140.32px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,1" style="width: 10.48px; transform: translate3d(54.71px, 140.32px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,1,0,0.45" style="width: 113px; transform: translate3d(54.71px, 129.84px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,1" style="width: 59.68px; transform: translate3d(167.71px, 129.84px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,-1,0,0.45" style="width: 113px; transform: translate3d(167.71px, 70.16px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,1" style="width: 10.48px; transform: translate3d(54.71px, 70.16px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,1,0,0.45" style="width: 145.29px; transform: translate3d(54.71px, 59.68px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,1" style="width: 59.68px; transform: translate3d(200px, 59.68px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,-1,0,1" style="width: 200px; transform: translate3d(200px, 0px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="-1,0,0,1" style="width: 200px; transform: translate3d(0px, 0px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
-</div>
-<div class="rz-cube rz-thin" data-cube="d" style="transform: rotateY(180deg) translateZ(150px)">
-<div class="rz-p rz-kd" data-nm="0,0,1,1" style="transform: translateZ(40px)"></div>
-<div class="rz-p rz-kdb" data-nm="0,0,-1,1" style="transform: rotateY(180deg) translateZ(40px)"></div>
-<div class="rz-w" data-nm="0,1,0,1" style="width: 145.29px; transform: translate3d(0px, 200px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0.67,0.74,0,1" style="width: 73.57px; transform: translate3d(145.29px, 200px, 40.3px) rotateZ(-41.96deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,1" style="width: 101.61px; transform: translate3d(200px, 150.81px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0.67,-0.74,0,1" style="width: 73.57px; transform: translate3d(200px, 49.19px, 40.3px) rotateZ(-138.04deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,-1,0,1" style="width: 145.29px; transform: translate3d(145.29px, 0px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="-1,0,0,1" style="width: 200px; transform: translate3d(0px, 0px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,0.45" style="width: 116.13px; transform: translate3d(91.03px, 158.06px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,1,0,0.56" style="width: 11.66px; transform: translate3d(91.03px, 41.93px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="-1,0,0,0.45" style="width: 116.13px; transform: translate3d(102.69px, 41.93px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,-1,0,0.56" style="width: 11.66px; transform: translate3d(102.69px, 158.06px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
-</div>
-<div class="rz-cube rz-thin" data-cube="z" style="transform: rotateY(270deg) translateZ(150px)">
-<div class="rz-p rz-kz" data-nm="0,0,1,1" style="transform: translateZ(40px)"></div>
-<div class="rz-p rz-kzb" data-nm="0,0,-1,1" style="transform: rotateY(180deg) translateZ(40px)"></div>
-<div class="rz-w" data-nm="0,1,0,1" style="width: 200px; transform: translate3d(0px, 200px, 40.3px) rotateZ(0deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,1" style="width: 87.5px; transform: translate3d(200px, 200px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="-0.31,-0.95,0,0.45" style="width: 161.56px; transform: translate3d(200px, 112.5px, 40.3px) rotateZ(161.67deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,0.48" style="width: 10.96px; transform: translate3d(46.64px, 163.31px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0.31,0.95,0,0.45" style="width: 161.56px; transform: translate3d(46.64px, 152.34px, 40.3px) rotateZ(-18.33deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="1,0,0,1" style="width: 101.54px; transform: translate3d(200px, 101.54px, 40.3px) rotateZ(-90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0,-1,0,1" style="width: 200px; transform: translate3d(200px, 0px, 40.3px) rotateZ(180deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="-1,0,0,1" style="width: 87.5px; transform: translate3d(0px, 0px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="0.32,0.95,0,0.45" style="width: 159.86px; transform: translate3d(0px, 87.5px, 40.3px) rotateZ(-18.53deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="-1,0,0,0.48" style="width: 10.96px; transform: translate3d(151.57px, 36.69px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="-0.32,-0.95,0,0.45" style="width: 159.86px; transform: translate3d(151.57px, 47.65px, 40.3px) rotateZ(161.47deg) rotateX(-90deg)"></div>
-<div class="rz-w" data-nm="-1,0,0,1" style="width: 101.54px; transform: translate3d(0px, 98.46px, 40.3px) rotateZ(90deg) rotateX(-90deg)"></div>
-</div>
-</div>
+<svg data-ltr="1" viewBox="0 0 200 200" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 200px; height: 200px; overflow: visible; transform-origin: 0 0; pointer-events: none"><path data-lp="1" pathLength="1" fill="rgba(198,0,0,.05)" stroke="#C60000" stroke-width="1.6" stroke-linejoin="miter" vector-effect="non-scaling-stroke" d=""></path></svg>
 <div class="rz-col" style="z-index: 5">
 <div data-io="-0.5 0 2 3" style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 26px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">Services</div>
@@ -547,13 +503,13 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 <div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase">The visual language</div>
 <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 54px); font-weight: 600; letter-spacing: -.035em; line-height: 1.02">One module. Repeated, scaled, rearranged.</h2>
 </div>
-<div class="rz-grain"></div>
+<div class="rz-grain rz-g2"></div>
+<div class="rz-grain rz-on-red rz-g2"></div>
 </div>
 </section>
 
 <section id="work" class="rz-track" data-scene="work" data-poster="0" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 3.4))">
-<div class="rz-stage" data-stage="1" style="background: var(--rz-bg2)">
-<div class="rz-glow"></div>
+<div class="rz-stage" data-stage="1" style="background: transparent">
 <div data-io="-0.5 0 2 3" style="position: absolute; z-index: 5; left: clamp(20px, 5.5vw, 88px); top: clamp(104px, 9vw, 128px); display: flex; flex-direction: column; gap: 12px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">Identity in use</div>
 <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 54px); font-weight: 700; letter-spacing: -.035em; line-height: 1">The Block, applied.</h2>
@@ -578,16 +534,19 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 </div>
 </section>
 
-<section id="film" data-scene="film" data-poster="0" style="position: relative; overflow: hidden; background: var(--rz-bg); color: var(--rz-fg); padding: clamp(64px, 7vw, 120px) 0">
+<section id="film" data-scene="film" data-poster="0" style="position: relative; overflow: hidden; background: transparent; color: var(--rz-fg); padding: 0">
 <div data-film="1" style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden">
+<div class="rz-glow-film" aria-hidden="true" style="z-index: 1"></div>
 <canvas data-fcv="1" role="img" aria-label="The Redz Communication identity film: ideas become messages, one idea finds many voices, and the cuts make the Redz mark. Make your mark." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 </div>
 <div class="rz-grain"></div>
 </section>
 
-<section id="contact" class="rz-track" data-scene="contact" data-poster="1" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 1.8))">
-<div class="rz-stage" data-stage="1" style="background: var(--rz-bg)">
-<div data-io="-0.4 0.1 2 3" class="rz-cta" style="position: absolute; z-index: 5; left: clamp(20px, 5.5vw, 88px); bottom: clamp(124px, 11vw, 150px); width: min(88vw, max(44vw, 300px)); display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<section id="contact" class="rz-track" data-scene="contact" data-poster="1" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 0.2))">
+<div class="rz-stage" data-stage="1" style="background: transparent">
+<div data-cbg="1" aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%); mask-image: linear-gradient(180deg, transparent 0%, #000 32%)"><img data-cimg="1" src="assets/7b75ac944c00434be842ac1e119282e7.jpg" alt="" loading="lazy" decoding="async" style="position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; object-position: 50% 50%; transform-origin: 50% 50%; filter: grayscale(1) brightness(.42) contrast(1.08) blur(.5px)"><div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,14,14,.92) 0%, rgba(14,14,14,.4) 42%, rgba(14,14,14,.25) 75%, rgba(14,14,14,.45) 100%), linear-gradient(0deg, rgba(14,14,14,.95) 0%, rgba(14,14,14,0) 34%, rgba(14,14,14,0) 80%, rgba(14,14,14,.7) 100%)"></div></div>
+<svg class="rz-cmark" data-ink="1" viewBox="-2 -2 426 426" aria-hidden="true" style="position: absolute; z-index: 4; opacity: .7; right: clamp(20px, 5.5vw, 88px); top: calc(50% - var(--m) * 1.055); --m: min(15vw, 22vh); width: calc(var(--m) * 2.11); height: calc(var(--m) * 2.11); overflow: visible"><defs><clipPath id="rz-ink-0"><path data-inkc="0" d="M0 200H200V200H0Z"></path></clipPath><clipPath id="rz-ink-1"><path data-inkc="1" d="M0 200H200V200H0Z"></path></clipPath><clipPath id="rz-ink-2"><path data-inkc="2" d="M0 200H200V200H0Z"></path></clipPath><clipPath id="rz-ink-3"><path data-inkc="3" d="M0 200H200V200H0Z"></path></clipPath></defs><g transform="translate(0 0)"><path data-inkf="0" d="M0 200L111.21 200L54.71 114.52L67.64 114.52L124.14 200L200 200L200 116.13L161.44 116.13L161.44 105.64L200 105.64L200 0L0 0ZM56.5 58.06L56.5 47.58L153.36 47.58L153.36 58.06Z" fill="#C60000" fill-rule="evenodd" clip-path="url(#rz-ink-0)"></path><path data-inko="0" d="M0 200L111.21 200L54.71 114.52L67.64 114.52L124.14 200L200 200L200 116.13L161.44 116.13L161.44 105.64L200 105.64L200 0L0 0ZM56.5 58.06L56.5 47.58L153.36 47.58L153.36 58.06Z" pathLength="1" fill="none" stroke="none" stroke-width="1.5" stroke-dasharray="1" stroke-dashoffset="1" vector-effect="non-scaling-stroke"></path></g><g transform="translate(222 0)"><path data-inkf="1" d="M0 200L200 200L200 140.32L54.71 140.32L54.71 129.84L167.71 129.84L167.71 70.16L54.71 70.16L54.71 59.68L200 59.68L200 0L0 0Z" fill="#C60000" fill-rule="evenodd" clip-path="url(#rz-ink-1)"></path><path data-inko="1" d="M0 200L200 200L200 140.32L54.71 140.32L54.71 129.84L167.71 129.84L167.71 70.16L54.71 70.16L54.71 59.68L200 59.68L200 0L0 0Z" pathLength="1" fill="none" stroke="none" stroke-width="1.5" stroke-dasharray="1" stroke-dashoffset="1" vector-effect="non-scaling-stroke"></path></g><g transform="translate(0 222)"><path data-inkf="2" d="M0 200L145.29 200L200 150.81L200 49.19L145.29 0L0 0ZM91.03 158.06L91.03 41.93L102.69 41.93L102.69 158.06Z" fill="#C60000" fill-rule="evenodd" clip-path="url(#rz-ink-2)"></path><path data-inko="2" d="M0 200L145.29 200L200 150.81L200 49.19L145.29 0L0 0ZM91.03 158.06L91.03 41.93L102.69 41.93L102.69 158.06Z" pathLength="1" fill="none" stroke="none" stroke-width="1.5" stroke-dasharray="1" stroke-dashoffset="1" vector-effect="non-scaling-stroke"></path></g><g transform="translate(222 222)"><path data-inkf="3" d="M0 200L200 200L200 112.5L46.64 163.31L46.64 152.34L200 101.54L200 0L0 0L0 87.5L151.57 36.69L151.57 47.65L0 98.46Z" fill="#C60000" fill-rule="evenodd" clip-path="url(#rz-ink-3)"></path><path data-inko="3" d="M0 200L200 200L200 112.5L46.64 163.31L46.64 152.34L200 101.54L200 0L0 0L0 87.5L151.57 36.69L151.57 47.65L0 98.46Z" pathLength="1" fill="none" stroke="none" stroke-width="1.5" stroke-dasharray="1" stroke-dashoffset="1" vector-effect="non-scaling-stroke"></path></g></svg>
+<div data-io="-0.4 0.1 2 3" class="rz-cta" style="position: absolute; z-index: 5; left: clamp(20px, 5.5vw, 88px); bottom: max(clamp(124px, 11vw, 150px), calc(var(--rz-ih, 820px) * .5 - 170px)); width: min(88vw, max(44vw, 300px)); display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">Contact</div>
 <h2 style="margin: 0; font-size: clamp(42px, 6.4vw, 104px); font-weight: 700; letter-spacing: -.04em; line-height: .94">Make your mark.</h2>
 <p style="margin: 0; max-width: 420px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--rz-mute)">Tell us what your brand has to say. We will help it stand out.</p>
@@ -596,11 +555,12 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 <div style="position: absolute; z-index: 5; left: clamp(20px, 5.5vw, 88px); right: clamp(20px, 5.5vw, 88px); bottom: 0; box-sizing: border-box; padding: 18px 0 22px; border-top: 1px solid var(--rz-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; font-size: 14px; color: var(--rz-mute)">
 <span>© 2026 <span style="color: var(--rz-red-t); font-weight: 600">The Redz Communications</span></span>
 <span>Fifth Settlement, Cairo, Egypt</span>
-<span style="flex-basis: 100%; font-size: 12px; opacity: .8">Motorcycle model: <a href="https://sketchfab.com/3d-models/harley-davidson-flhrxs-road-king-special-881433de7df245b3bc435360bb5006a9">Road King Special</a> by everhard, CC BY 4.0, recoloured.</span>
+<span style="flex-basis: 100%; font-size: 12px; opacity: .8">Motorcycle model: <a href="https://sketchfab.com/3d-models/harley-davidson-police-79dc00298bf449d7bcfdf6eb32bd15ac">Harley-Davidson Police</a> by <a href="https://sketchfab.com/comrade1280">Comrade1280</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; police markings and equipment removed, recoloured.</span>
 </div>
 <div class="rz-grain"></div>
 </div>
 </section>
+<div class="rz-glow-roam" data-roam="1" aria-hidden="true"></div>
 
 </div>
 </x-dc>
@@ -654,6 +614,30 @@ class Component extends DCLogic {
     this._poke = () => { this._dirty = 12; };
     window.addEventListener('pointermove', this._move, { passive: true });
     window.addEventListener('resize', this._poke);
+    // the phone menu closes on a link, a tap outside it, or Escape
+    this._menu = (e) => { document.querySelectorAll('details.rz-menu[open]').forEach((d) => { if (e.type === 'keydown' ? e.key === 'Escape' : (!d.contains(e.target) || (e.target.closest && e.target.closest('a')))) d.removeAttribute('open'); }); };
+    // links to a section (the menu, the logo, the buttons) glide there instead of jumping; any wheel or touch takes over
+    this._jump = (e) => {
+      const l = e.target.closest && e.target.closest('a[href^="#"]'); if (!l || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const id = l.getAttribute('href').slice(1), el = id && document.getElementById(id); if (!el) return;
+      e.preventDefault();
+      // a scene can name where in its scroll to land (data-land, 0–1), so it arrives with its words already up
+      const ih = window.innerHeight, rr = el.getBoundingClientRect(), land = this._mq.matches ? 0 : +(el.getAttribute('data-land') || 0);
+      const y1 = Math.max(0, Math.min(rr.top + window.scrollY + land * Math.max(0, rr.height - ih), document.documentElement.scrollHeight - ih));
+      // far away: skip straight to a screen and a half short of it, so the glide doesn't drag every scene in between past
+      if (!this._mq.matches && Math.abs(y1 - window.scrollY) > ih * 2) window.scrollTo(0, y1 - Math.sign(y1 - window.scrollY) * ih * 1.5);
+      const y0 = window.scrollY, d = y1 - y0;
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+      cancelAnimationFrame(this._jr); this._jstop && this._jstop();
+      if (this._mq.matches || Math.abs(d) < 2) { window.scrollTo(0, y1); return; }
+      const T = Math.min(1.1, 0.5 + Math.abs(d) / 3000) * 1000, t0 = performance.now(), ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const stop = () => { cancelAnimationFrame(this._jr); ['wheel', 'touchstart', 'keydown'].forEach((k) => window.removeEventListener(k, stop)); this._jstop = null; };
+      ['wheel', 'touchstart', 'keydown'].forEach((k) => window.addEventListener(k, stop, { passive: true })); this._jstop = stop;
+      const step = (t) => { const x = Math.min(1, (t - t0) / T); window.scrollTo(0, y0 + d * ease(x)); if (x < 1) this._jr = requestAnimationFrame(step); else stop(); };
+      this._jr = requestAnimationFrame(step);
+    };
+    document.addEventListener('click', this._jump);
+    document.addEventListener('click', this._menu); document.addEventListener('keydown', this._menu);
     if (this._mq.addEventListener) this._mq.addEventListener('change', this._poke);
     const loop = (t) => { if (!this._on) return; try { this._frame(t / 1000); } catch (e) { if (!this._err) { this._err = 1; console.error(e); } } this._raf = requestAnimationFrame(loop); };
     this._raf = requestAnimationFrame(loop);
@@ -662,6 +646,8 @@ class Component extends DCLogic {
   componentWillUnmount() {
     this._on = false; cancelAnimationFrame(this._raf);
     window.removeEventListener('pointermove', this._move); window.removeEventListener('resize', this._poke);
+    document.removeEventListener('click', this._menu); document.removeEventListener('keydown', this._menu);
+    document.removeEventListener('click', this._jump); this._jstop && this._jstop();
     if (this._mq && this._mq.removeEventListener) this._mq.removeEventListener('change', this._poke);
   }
   _set(el, prop, v) { if (el && el['_' + prop] !== v) { el['_' + prop] = v; el.style[prop] = v; } }
@@ -714,12 +700,12 @@ class Component extends DCLogic {
     });
     this._scenes = all(root, '[data-scene]').map((el) => ({
       el, name: el.getAttribute('data-scene'), poster: parseFloat(el.getAttribute('data-poster')) || 0,
-      stage: el.querySelector('[data-stage]'), glow: el.querySelector('.rz-glow'), world: el.querySelector('[data-world]'),
+      stage: el.querySelector('[data-stage]'), glow: el.querySelector('.rz-glow'), world: el.querySelector('[data-world]'), hcv: el.querySelector('[data-hcv]'), ltr: el.querySelector('[data-ltr]'), ink: el.querySelector('[data-ink]'), cimg: el.querySelector('[data-cimg]'), inko: all(el, '[data-inko]'), inkc: all(el, '[data-inkc]'), lp: el.querySelector('[data-lp]'),
       cubes: all(el, '[data-cube]').map((c) => ({ el: c, parts: all(c, '[data-nm]').map((n) => ({ el: n, n: n.getAttribute('data-nm').split(',').map(Number) })) })),
       io: all(el, '[data-io]').map((n) => ({ el: n, v: n.getAttribute('data-io').split(/\s+/).map(Number) })),
       hv: all(el, '[data-hv]'), lock: all(el, '[data-lock]'), shadow: el.querySelector('[data-shadow]'), flood: el.querySelector('[data-flood]'),
       doors: all(el, '[data-door]'), tilt: el.querySelector('[data-tilt]'), lit: el.querySelector('[data-lit]'), rows: all(el, '[data-row]'),
-      bike: (this._bikeLoad(el.querySelector('[data-bkc]')), el.querySelector('[data-bike]')), bkc: el.querySelector('[data-bkc]'), prog: el.querySelector('[data-prog]'), halves: all(el, '[data-half]'), zword: el.querySelector('[data-zword]'), zw: el.querySelector('[data-zw]'), zscrim: el.querySelector('[data-zscrim]'), cutcopy: el.querySelector('[data-cutcopy]'), cutnote: el.querySelector('[data-cutnote]'),
+      bike: (this._bikeLoad(el.querySelector('[data-bkc]')), el.querySelector('[data-bike]')), bkc: el.querySelector('[data-bkc]'), prog: el.querySelector('[data-prog]'), halves: all(el, '[data-half]'), zword: el.querySelector('[data-zword]'), zw: el.querySelector('[data-zw]'), zcap: el.querySelector('[data-zcap]'), zscrim: el.querySelector('[data-zscrim]'), cutcopy: el.querySelector('[data-cutcopy]'), cutnote: el.querySelector('[data-cutnote]'),
       wrow: el.querySelector('[data-wrow]'), wds: all(el, '[data-wd]').map((n) => ({ el: n, s: n.querySelector('[data-ws]'), o: n.querySelector('.rz-ol') })), wdi: all(el, '[data-wdi]'),
       kl: all(el, '[data-kl]').map((n) => ({ el: n, v: n.getAttribute('data-kl').split(/\s+/).map(Number) })),
       tiles: all(el, '[data-tile]'), cards: all(el, '[data-card]').map((c) => ({ el: c, dim: c.querySelector('[data-dim]') })), caps: all(el, '[data-cap]'),
@@ -737,6 +723,7 @@ class Component extends DCLogic {
     if (root.style.getPropertyValue('--rz-on') !== (poster ? '0' : '1')) { root.style.setProperty('--rz-on', poster ? '0' : '1'); this._dirty = 12; }
     if (!this._scenes || this._dirty > 0 || this._n % 90 === 0 || this._scenes.some((s) => !s.el.isConnected)) this._collect(root);
     this._filmTick(t, ih, root);
+    this._roam(root, ih);
     if (poster && this._dirty <= 0 && this._n % 30) return;
     const force = this._dirty > 0; if (force) this._dirty--;
     const p = this._ptr; p.x += (p.tx - p.x) * 0.06; p.y += (p.ty - p.y) * 0.06;
@@ -770,8 +757,8 @@ class Component extends DCLogic {
     if (this._manual && this._nav) this._set(this._nav, 'transform', 'translate3d(0,' + Math.max(0, -root.getBoundingClientRect().top).toFixed(1) + 'px,0)');
     if (this._tone !== tone || force) {
       this._tone = tone;
-      if (tone === 'paper') { root.style.setProperty('--rz-nav', '#F3F0E9'); root.style.setProperty('--rz-nav-in', '#C60000'); }
-      else { root.style.removeProperty('--rz-nav'); root.style.removeProperty('--rz-nav-in'); }
+      if (tone === 'paper') { root.style.setProperty('--rz-nav', '#F3F0E9'); root.style.setProperty('--rz-nav-in', '#C60000'); root.style.setProperty('--rz-nav-hv', '#0E0E0E'); root.style.setProperty('--rz-nav-hv-in', '#F3F0E9'); }
+      else { ['--rz-nav', '--rz-nav-in', '--rz-nav-hv', '--rz-nav-hv-in'].forEach((k) => root.style.removeProperty(k)); }
       if (tone === 'plate') { root.style.setProperty('--rz-nav-bg', 'color-mix(in srgb, var(--rz-bg) 38%, transparent)'); root.style.setProperty('--rz-nav-bf', 'blur(18px) saturate(1.25)'); }
       else { root.style.removeProperty('--rz-nav-bg'); root.style.removeProperty('--rz-nav-bf'); }
     }
@@ -802,6 +789,14 @@ class Component extends DCLogic {
     if (S.world && S.world._wf !== wf) { S.world._wf = wf; S.world.classList.toggle('rz-wf', wf); }
     // the faces are filled with the page's own colour, so they hide the lines behind them; the light behind stays on from the start
     S.cubes.forEach((cube, i) => this._cube(cube, sgx[i] * gp * sep, sgy[i] * gp * sep, 0, 0, 0, 0, wm));
+    // the Blender frames (scattered blocks flying in and locking) play until the lock, drawn where the mark is and at its
+    // size: 1300 css px of the scene per frame, scaled so the locked frame matches the live mark's front faces exactly
+    const hf = S.hcv && S.hcv.getAttribute('data-frames') ? this._hLoad(S.hcv) : null, useF = !!hf && p < 0.83;
+    if (S.world) this._set(S.world, 'opacity', useF && hf._any ? '0' : '1');
+    if (S.hcv) {
+      this._set(S.hcv, 'visibility', useF ? 'visible' : 'hidden');
+      if (useF) this._heroDraw(S.hcv, Math.min(hf.length - 1, (p / 0.83) * (hf.length - 1)), W / 2 + ax, H / 2 + ay, 1300 * k * (399.2 * 1500 / (1500 - 100 * k)) / 423.15, W, H);
+    }
     // while the mark turns, the headline steps through five lines: say it, shape it, get it heard, stand out, leave a mark
     S.hv.forEach((v, i, all) => {
       const d = p / 0.07 - i, a = i === 0 ? 1 : ss(0, 0.12, d), o = i === all.length - 1 ? 0 : ss(0.86, 0.98, d), op = a * (1 - o);
@@ -826,6 +821,9 @@ class Component extends DCLogic {
     this._set(S.lit, 'opacity', lerp(0.3, 1, ss(0.16, 0.36, p)).toFixed(3));
     const g = ss(0.58, 0.66, p) * 5;
     this._set(S.base || (S.base = S.el.querySelector('[data-base]')), 'visibility', p < 0.575 ? 'visible' : 'hidden');
+    // the seams and the space behind the doors stay solid while they swing
+    const sv = c.poster ? 0 : ss(0.93, 0.99, p);   // the bike shows only as the last door finishes opening
+    this._set(S.stage, 'background', sv <= 0 ? 'var(--rz-bg2)' : sv >= 1 ? 'transparent' : 'color-mix(in srgb, var(--rz-bg2) ' + (100 - sv * 100).toFixed(1) + '%, transparent)');
     S.doors.forEach((d, j) => {
       const o = eio(ss(0.64 + 0.035 * j, 0.885 + 0.035 * j, p)), a = (89.5 * o).toFixed(2);
       const k = d.getAttribute('data-door');
@@ -836,6 +834,90 @@ class Component extends DCLogic {
       this._set(d, 'visibility', o > 0.997 ? 'hidden' : 'visible');
     });
     return p < 0.7 ? 'paper' : 'fg';
+  }
+  // the hero's frames: loaded once, decoded off the main thread a few at a time around the one on screen
+  _ltrShapes() {
+    if (this._ltr) return this._ltr;
+    // the four letter outlines (same paths as the logo), each resampled to the same points
+    const D = [
+      'M0 200L111.21 200L54.71 114.52L67.64 114.52L124.14 200L200 200L200 116.13L161.44 116.13L161.44 105.64L200 105.64L200 0L0 0ZM56.5 58.06L56.5 47.58L153.36 47.58L153.36 58.06Z',
+      'M0 200L200 200L200 140.32L54.71 140.32L54.71 129.84L167.71 129.84L167.71 70.16L54.71 70.16L54.71 59.68L200 59.68L200 0L0 0Z',
+      'M0 200L145.29 200L200 150.81L200 49.19L145.29 0L0 0ZM91.03 158.06L91.03 41.93L102.69 41.93L102.69 158.06Z',
+      'M0 200L200 200L200 112.5L46.64 163.31L46.64 152.34L200 101.54L200 0L0 0L0 87.5L151.57 36.69L151.57 47.65L0 98.46Z'];
+    const NO = 360;
+    const parse = (d) => d.split('Z').filter((s) => s.trim()).map((s) => s.replace(/[ML]/g, ' ').trim().split(/\s+/).map(Number).reduce((a, v, i, arr) => (i % 2 ? a : a.concat([[v, arr[i + 1]]])), []));
+    const area = (P) => P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0);
+    const samp = (P, n) => {
+      if (area(P) < 0) P = P.slice().reverse();
+      let k = 0; P.forEach((p, i) => { if (p[0] + p[1] < P[k][0] + P[k][1]) k = i; });
+      P = P.slice(k).concat(P.slice(0, k));
+      const seg = P.map((p, i) => { const q = P[(i + 1) % P.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]); }), L = seg.reduce((a, b) => a + b, 0);
+      const out = []; let i = 0, acc = 0;
+      for (let j = 0; j < n; j++) {
+        const t = (j / n) * L; while (acc + seg[i] < t) { acc += seg[i]; i++; }
+        const p = P[i], q = P[(i + 1) % P.length], f = seg[i] ? (t - acc) / seg[i] : 0; out.push([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]);
+      }
+      return out;
+    };
+    // outer outlines only (the inner slots of R and D are left out, for a calmer morph)
+    const L = D.map((d) => samp(parse(d)[0], NO));
+    // for each pair of neighbours, turn the next outline's points so every point travels the least
+    this._ltrNext = L.slice(0, 3).map((A, i) => {
+      const B = L[i + 1]; let best = 0, bd = Infinity;
+      for (let sh = 0; sh < NO; sh++) { let d2 = 0; for (let k = 0; k < NO; k += 4) { const q = B[(k + sh) % NO]; d2 += (A[k][0] - q[0]) ** 2 + (A[k][1] - q[1]) ** 2; } if (d2 < bd) { bd = d2; best = sh; } }
+      return B.map((_, k) => B[(k + best) % NO]);
+    });
+    return (this._ltr = L);
+  }
+  _ltrPath(r) {
+    const S = this._ltrShapes(), i = Math.max(0, Math.min(3, Math.floor(r))), t = Math.min(1, Math.max(0, r - i));
+    if (i >= 3 || t === 0) return 'M' + S[i].map((p) => p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join('L') + 'Z';
+    const A = S[i], B = this._ltrNext[i];
+    return 'M' + A.map((p, k) => { const q = B[k]; return (p[0] + (q[0] - p[0]) * t).toFixed(2) + ' ' + (p[1] + (q[1] - p[1]) * t).toFixed(2); }).join('L') + 'Z';
+  }
+
+  _hLoad(cv) {
+    if (cv._hf) return cv._hf;
+    const fr = cv._hf = cv.getAttribute('data-frames').split(',').filter(Boolean).map((u) => {
+      const im = new Image(); im.decoding = 'async';
+      im.onload = () => { im._ok = 1; fr._any = 1; cv._key = ''; };
+      im.onerror = () => { if (!im._re) { im._re = 1; setTimeout(() => { im.src = u + (u.includes('?') ? '&' : '?') + 'r=1'; }, 1500); } };
+      im.src = u; return im;
+    });
+    // the first and last frames first, so the start and the lock are ready before the rest
+    return fr;
+  }
+  _heroDraw(cv, x, cx, cy, size, W, H, wrap) {
+    const fr = cv._hf, N = fr.length, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(1, Math.round(W * dpr)), h = Math.max(1, Math.round(H * dpr));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv._key = ''; }
+    const md = (i) => wrap ? ((i % N) + N) % N : i;
+    let a = md(Math.round(x));
+    const bm = (i) => {
+      const im = fr[md(i)]; if (!im || !im._ok) return null;
+      if (!im._bm && !im._bp && typeof createImageBitmap === 'function') { im._bp = 1; createImageBitmap(im).then((b) => { im._bm = b; im._bp = 0; cv._key = ''; }, () => { im._bp = 0; im._bm = im; }); }
+      return im._bm || null;
+    };
+    for (let d = -6; d <= 6; d++) bm(a + d);
+    // let go of decoded frames far from the current one
+    fr.forEach((im, i) => { if (im._bm && im._bm !== im && (wrap ? Math.min(Math.abs(i - a), N - Math.abs(i - a)) : Math.abs(i - a)) > 14) { im._bm.close && im._bm.close(); im._bm = null; } });
+    let src = bm(a);
+    if (!src) { for (let d = 1; d < N && !src; d++) src = bm(a - d) || bm(a + d); }
+    if (!src) { for (let d = 0; d < N && !src; d++) { const i = fr[md(a - d)] && fr[md(a - d)]._ok ? md(a - d) : fr[md(a + d)] && fr[md(a + d)]._ok ? md(a + d) : -1; if (i >= 0) src = fr[i]; } }
+    if (!src) return;
+    const key = (src._k || (src._k = Math.random())) + ':' + w + ':' + cx.toFixed(1) + ':' + cy.toFixed(1) + ':' + size.toFixed(1);
+    if (cv._key === key) return; cv._key = key;
+    const g = cv._g || (cv._g = cv.getContext('2d'));
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    const x0 = cx - size / 2, y0 = cy - size / 2, fe = size * 0.12;
+    g.drawImage(src, x0, y0, size, size);
+    // fade the square's edges so haze that reaches the frame border leaves no line
+    g.globalCompositeOperation = 'destination-out';
+    [[x0, 0, x0 + fe, 0, x0, y0, fe, size], [x0 + size, 0, x0 + size - fe, 0, x0 + size - fe, y0, fe, size], [0, y0, 0, y0 + fe, x0, y0, size, fe], [0, y0 + size, 0, y0 + size - fe, x0, y0 + size - fe, size, fe]].forEach(([a, b, c2, d, rx, ry, rw, rh]) => {
+      const gr = g.createLinearGradient(a, b, c2, d); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(rx, ry, rw, rh);
+    });
+    g.globalCompositeOperation = 'source-over';
   }
   _bikeLoad(cv) {
     if (!cv || cv._fr) return;
@@ -885,22 +967,27 @@ class Component extends DCLogic {
       cv._his = {};
       cv.getAttribute('data-hi').split(';').forEach((e) => {
         const [u, f, x0, y0] = e.trim().split(/\s+/); const im = new Image(); im.decoding = 'async';
-        im.onload = () => { im._ok = 1; cv._key = ''; }; im.onerror = () => { if (!im._re) { im._re = 1; setTimeout(() => { im.src = u + (u.includes('?') ? '&' : '?') + 'r=1'; }, 1500); } };
+        im.onload = () => { im._ok = 1; cv._key = ''; this._hbmp(cv, cv._his[+f]); }; im.onerror = () => { if (!im._re) { im._re = 1; setTimeout(() => { im.src = u + (u.includes('?') ? '&' : '?') + 'r=1'; }, 1500); } };
         im.src = u; cv._his[+f] = { im, x0: +x0, y0: +y0 };
       });
     }
     const W = S.stage.clientWidth || c.W, H = S.stage.clientHeight || c.H, up = W < H * 0.8;
     // the progress follows the scroll with a soft lag, so wheel steps and flicks glide instead of jumping
     const sm = S.el._sm || (S.el._sm = { p, t: c.t }), dt = Math.min(0.1, Math.max(0, c.t - sm.t)); sm.t = c.t;
-    sm.p = Math.abs(p - sm.p) > 0.3 ? p : sm.p + (p - sm.p) * (1 - Math.exp(-dt * 6));
+    sm.p = Math.abs(p - sm.p) > 0.3 ? p : sm.p + (p - sm.p) * (1 - Math.exp(-dt * 14));
     const P = c.poster ? 0.92 : sm.p;
-    const B = [{ f: 25, x: 440, y: 660, w: 'RIDE' }, { f: 60, x: 1229, y: 680, w: 'BUILD' }, { f: 110, x: 1062, y: 318, w: 'LEAD' }];
+    const B = [{ f: 25, x: 440, y: 660, w: 'RIDE', c: 'Read the road.' }, { f: 60, x: 1229, y: 680, w: 'BUILD', c: 'Pick a line.' }, { f: 110, x: 1062, y: 318, w: 'LEAD', c: 'Commit to it.' }];
+    // frame numbers are given for the 120-frame turn; a longer turn list (data-full, e.g. 239) is scaled to match
+    const NF = +(cv && cv.getAttribute('data-full')) || 120;
+    if (NF !== 120) B.forEach((o) => { o.f = Math.round(o.f * (NF - 1) / 119); });
     const T0 = 0.12, BL = 0.24, bi = Math.max(0, Math.min(2, Math.floor((P - T0) / BL))), u = P < T0 ? 0 : Math.min(1.2, (P - T0 - bi * BL) / BL);
     const inB = P >= T0 && P < T0 + 3 * BL;
     // the camera angle: into the first view during the opening, then turning to the next view while zoomed out
     let T;
     if (P < T0) T = io(ss(0.02, T0, P)) * B[0].f;
     else if (!inB) T = B[2].f;
+    // once, between RIDE and BUILD, the bike makes one full turn (the frames after the turn list) instead of swinging straight to its next angle
+    else if (bi === 0 && u > 0.72 && cv && cv._fr && cv._fr.length >= NF + 2) T = NF + io(Math.min(1, (u - 0.72) / 0.28)) * (cv._fr.length - NF - 1);
     else T = bi < 2 && u > 0.8 ? lerp(B[bi].f, B[bi + 1].f, io((u - 0.8) / 0.2)) : B[bi].f;
     const b = S.el._bk || (S.el._bk = { x: T, last: T, idle: 0 });
     if (c.poster) b.x = T; else {
@@ -926,22 +1013,27 @@ class Component extends DCLogic {
     };
     if (S.halves.length === 2) { this._attr(S.halves[0], 'points', half(1)); this._attr(S.halves[1], 'points', half(-1)); }
     // the bike, drawn into a screen-sized canvas: its frame box (1600 x 1068 units) at scale z
-    const BW = Math.min(up ? W * 0.94 : W * 0.6, (up ? H * 0.42 : H * 0.62) * 1.5), z0 = (BW / 1600) * lerp(up ? 0.5 : 0.42, 1, io(ss(0.02, T0, P)));
+    const BW = Math.min(up ? W * 1.04 : W * 0.69, (up ? H * 0.48 : H * 0.71) * 1.5), z0 = (BW / 1600) * lerp(up ? 0.5 : 0.42, 1, io(ss(0.02, T0, P)));
+    if (cv) { const dp = Math.min(2, window.devicePixelRatio || 1); cv._bw = Math.min(1600, Math.ceil(BW * dp * 1.25 / 16) * 16); cv._hw = Math.ceil(420 * Math.max(W / 300, H / 250) * 1.08 * dp / 16) * 16; }
     // the zoom: in fast, a slow drift while held, out fast
     const zin = inB ? io(ss(0, 0.26, u)) : 0, zout = inB ? io(ss(0.56, 0.82, u)) : 0, zz = zin * (1 - zout);
-    const F = B[bi], zEnd = Math.max(W / 300, H / 250) * (1 + 0.07 * ss(0.2, 0.6, u));
+    const F = B[bi], zEnd = Math.max(W / 420, H / 320) * (1 + 0.05 * ss(0.2, 0.6, u));   // the close-up just fills the screen: closer shows the model's facets
     const z = z0 * Math.pow(zEnd / z0, zz);
     const ox = lerp(800, F.x, zz), oy = lerp(1068 * (up ? 0.56 : 0.58), F.y, zz);
     const band = null;
     this._cutDraw(cv, b.x, z, cx - ox * z, cy - oy * z, W, H, band);
-    const bv = inB ? 1 - ss(0.1, 0.18, u) * (1 - ss(0.5, 0.6, u)) : 1;
-    this._set(S.bike, 'opacity', bv.toFixed(3));   // no slivers of bike in the thin slit
-    // the word lands just after the zoom, a touch large, and settles; it leaves as the zoom pulls out
-    const wa = inB ? ss(0.18, 0.27, u) * (1 - ss(0.42, 0.5, u)) : 0;
+        // the word lands just after the zoom, a touch large, and settles; it leaves as the zoom pulls out
+    const wa = inB ? ss(0.16, 0.25, u) * (1 - ss(0.54, 0.62, u)) : 0;
     if (S.zw && S.zw.textContent !== F.w) S.zw.textContent = F.w;
     this._set(S.zword, 'opacity', wa.toFixed(3));
-    this._set(S.zword, 'transform', 'translateY(-50%) scale(' + (1 + 0.12 * (1 - io(ss(0.18, 0.32, u)))).toFixed(4) + ')');
-    this._set(S.zscrim, 'opacity', (0.3 * zz).toFixed(3));
+    // the word never runs off a narrow screen: measured once per word and screen size
+    const fk = F.w + ':' + W + 'x' + H;
+    if (S._fk !== fk && S.zw) { S._fk = fk; const ww = S.zw.offsetWidth + (S.zw.nextElementSibling ? S.zw.nextElementSibling.offsetWidth : 0); S._fit = ww > 0 ? Math.min(1, (W * 0.88) / ww) : 1; }
+    this._set(S.zword, 'transform', 'translateY(-50%) scale(' + ((S._fit || 1) * (1 + 0.12 * (1 - io(ss(0.16, 0.3, u))))).toFixed(4) + ')');
+    this._set(S.zscrim, 'opacity', (0.75 * zz).toFixed(3));   // a darker veil over the close-up while the word is up
+    if (S.zcap && S.zcap.textContent !== F.c) S.zcap.textContent = F.c;
+    this._set(S.zcap, 'opacity', (inB ? ss(0.22, 0.3, u) * (1 - ss(0.54, 0.62, u)) : 0).toFixed(3));
+    this._set(S.zcap, 'transform', 'translateY(' + (14 * (1 - io(ss(0.24, 0.36, u)))).toFixed(1) + 'px)');
     const cop = ss(0.88, 0.94, P);
     this._set(S.cutcopy, 'opacity', cop.toFixed(3));
     this._set(S.cutnote, 'opacity', cop.toFixed(3));
@@ -953,11 +1045,20 @@ class Component extends DCLogic {
     const w = Math.max(1, Math.round(W * dpr)), h = Math.max(1, Math.round(H * dpr));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv._key = ''; }
     let a = Math.min(N - 1, Math.max(0, Math.round(x)));
-    const want = a;
-    if (!fr[a]._ok) { let f = -1; for (let d = 0; d < N && f < 0; d++) { if (fr[a - d] && fr[a - d]._ok) f = a - d; else if (fr[a + d] && fr[a + d]._ok) f = a + d; } a = f; }
-    if (a < 0) return;
-    const hs = cv._his && cv._his[want], hi = hs && hs.im._ok && z * dpr > 0.9 ? hs : null;
-    const key = a + ':' + w + 'x' + h + ':' + z.toFixed(5) + ':' + X.toFixed(2) + ':' + Y.toFixed(2) + ':' + (band ? band[0][0].toFixed(1) + ',' + band[0][1].toFixed(1) : '-') + ':' + (hi ? 1 : 0);
+    const want = a, bw = cv._bw || 1600;
+    // ask for decoded copies of this frame and its neighbours ahead of time, then draw the nearest one that is ready
+    for (let d = -8; d <= 8; d++) this._bmp(fr, a + d, bw);
+    const ready = (i) => fr[i] && (this._bmp(fr, i, bw) || (fr[i]._raw && fr[i]._ok));
+    if (!ready(a)) { let f = -1; for (let d = 1; d < N && f < 0; d++) { if (ready(a - d)) f = a - d; else if (ready(a + d)) f = a + d; } a = f; }
+    if (a < 0) {   // nothing decoded yet (first moments): draw what has loaded, once
+      for (let d = 0; d < N && a < 0; d++) { if (fr[want - d] && fr[want - d]._ok) a = want - d; else if (fr[want + d] && fr[want + d]._ok) a = want + d; }
+      if (a < 0) return;
+      fr[a]._raw = 1;
+    }
+    const src = this._bmp(fr, a, bw) || fr[a];
+    this._bmGc(fr, a);
+    const hs = cv._his && cv._his[want], hb = hs && this._hbmp(cv, hs), hi = hb && z * dpr > 0.9 ? hs : null;
+    const key = a + ':' + w + 'x' + h + ':' + z.toFixed(5) + ':' + X.toFixed(2) + ':' + Y.toFixed(2) + ':' + (band ? band[0][0].toFixed(1) + ',' + band[0][1].toFixed(1) : '-') + ':' + (hi ? 1 : 0) + ':' + (src === fr[a] ? 0 : 1);
     if (cv._key === key) return; cv._key = key;
     const g = cv._g || (cv._g = cv.getContext('2d'));
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
@@ -968,12 +1069,73 @@ class Component extends DCLogic {
     if (hi) {
       // the close-up: a 10x render of 420 x 320 frame units around this view's focus, drawn over the frame where it reaches
       const hx = X + hi.x0 * z, hy = Y + hi.y0 * z, hw = 420 * z, hh = 320 * z;
-      if (hx > 0 || hy > 0 || hx + hw < W || hy + hh < H) g.drawImage(fr[a], X, Y, 1600 * z, 1068 * z);
-      const k = (hi.im.naturalWidth || 1680) / 420;
+      g.drawImage(src, X, Y, 1600 * z, 1068 * z);   // always under the close-up, whose edges are faded
+      const fb = this._feather(hs, hb), k = fb.width / 420;
       const s0x = Math.max(0, (0 - hx) / z * k), s0y = Math.max(0, (0 - hy) / z * k), s1x = Math.min(420 * k, (W - hx) / z * k), s1y = Math.min(320 * k, (H - hy) / z * k);
-      if (s1x > s0x && s1y > s0y) g.drawImage(hi.im, s0x, s0y, s1x - s0x, s1y - s0y, hx + s0x * z / k, hy + s0y * z / k, (s1x - s0x) * z / k, (s1y - s0y) * z / k);
-    } else g.drawImage(fr[a], X, Y, 1600 * z, 1068 * z);
+      if (s1x > s0x && s1y > s0y) g.drawImage(fb, s0x, s0y, s1x - s0x, s1y - s0y, hx + s0x * z / k, hy + s0y * z / k, (s1x - s0x) * z / k, (s1y - s0y) * z / k);
+    } else g.drawImage(src, X, Y, 1600 * z, 1068 * z);
+    // the render's floor stops at the frame's border: fade the frame's edges into the page black so no line shows when zoomed in
+    const fw = 1600 * z, fh = 1068 * z, e = Math.min(fw, fh) * 0.12;
+    g.globalCompositeOperation = 'destination-out';
+    [[X, 0, X + e, 0, X, Y, e, fh], [X + fw, 0, X + fw - e, 0, X + fw - e, Y, e, fh], [0, Y, 0, Y + e, X, Y, fw, e], [0, Y + fh, 0, Y + fh - e, X, Y + fh - e, fw, e]].forEach(([x0, y0, x1, y1, rx, ry, rw, rh]) => {
+      if (rx + rw < 0 || ry + rh < 0 || rx > W || ry > H) return;
+      const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.5, 'rgba(0,0,0,.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.fillRect(rx, ry, rw, rh);
+    });
+    g.globalCompositeOperation = 'source-over';
     g.restore();
+  }
+  // a copy of a close-up with its edges faded out, so it melts into the frame under it instead of showing a rectangle
+  _feather(hs, hb) {
+    if (hs.fb && hs.fbSrc === hb) return hs.fb;
+    const c = document.createElement('canvas'); c.width = hb.width; c.height = hb.height;
+    const x = c.getContext('2d'); x.drawImage(hb, 0, 0);
+    x.globalCompositeOperation = 'destination-in';
+    const e = Math.min(c.width, c.height) * 0.22;
+    const gx = x.createLinearGradient(0, 0, c.width, 0); gx.addColorStop(0, 'rgba(0,0,0,0)'); gx.addColorStop(e / c.width, '#000'); gx.addColorStop(1 - e / c.width, '#000'); gx.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = gx; x.fillRect(0, 0, c.width, c.height);
+    const gy = x.createLinearGradient(0, 0, 0, c.height); gy.addColorStop(0, 'rgba(0,0,0,0)'); gy.addColorStop(e / c.height, '#000'); gy.addColorStop(1 - e / c.height, '#000'); gy.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = gy; x.fillRect(0, 0, c.width, c.height);
+    hs.fb = c; hs.fbSrc = hb; return c;
+  }
+  // a decoded copy of frame i at width bw, made with createImageBitmap so the decode happens off the main thread
+  // (drawing an undecoded image into a canvas decodes it on the spot, which is what made the scroll stutter)
+  _bmp(fr, i, bw) {
+    const im = fr[i];
+    if (!im || !im._ok || typeof createImageBitmap !== 'function') return null;
+    if (im._bm && im._bw === bw) { im._use = this._n; return im._bm; }
+    if (!im._bp && !im._bmNo) {
+      im._bp = 1;
+      const done = (b) => { im._bp = 0; if (im._bm && im._bm !== b && im._bm.close) im._bm.close(); im._bm = b; im._bw = bw; im._use = this._n; fr._cvs.forEach((k) => { k._key = ''; }); };
+      this._blob(im).then((bl) => createImageBitmap(bl, { resizeWidth: bw, resizeHeight: Math.round(bw * 1068 / 1600), resizeQuality: 'high' })
+        .catch(() => createImageBitmap(bl))).then(done, () => { im._bp = 0; im._bmNo = 1; });
+    }
+    return im._bm || null;   // an older copy at another size still beats decoding on the spot
+  }
+  // the image's file, kept compressed: a bitmap made from it is decoded off the main thread (one made from the <img> is not)
+  _blob(im) {
+    return im._blobP || (im._blobP = fetch(im.currentSrc || im.src).then((r) => { if (!r.ok) throw new Error('fetch'); return r.blob(); }));
+  }
+  // keep at most 48 decoded frames, dropping the ones used longest ago and far from the current one
+  _bmGc(fr, a) {
+    if (fr._gcN === this._n) return; fr._gcN = this._n;
+    const held = []; for (let i = 0; i < fr.length; i++) if (fr[i]._bm) held.push(i);
+    if (held.length <= 48) return;
+    held.filter((i) => Math.abs(i - a) > 12).sort((i, j) => (fr[i]._use || 0) - (fr[j]._use || 0)).slice(0, held.length - 48)
+      .forEach((i) => { if (fr[i]._bm.close) fr[i]._bm.close(); fr[i]._bm = null; fr[i]._bw = 0; });
+  }
+  // the close-ups, decoded once off the main thread at the size the zoom needs
+  _hbmp(cv, hs) {
+    const im = hs.im; if (!im._ok) return null;
+    const hw = Math.min(im.naturalWidth || 4200, cv._hw || 4200);
+    if (hs.bm && (hs.bw === hw || hs.bp)) return hs.bm;
+    if (typeof createImageBitmap !== 'function') return im;
+    if (!hs.bp) {
+      hs.bp = 1;
+      this._blob(im).then((bl) => createImageBitmap(bl, { resizeWidth: hw, resizeHeight: Math.round(hw * (im.naturalHeight || 3200) / (im.naturalWidth || 4200)), resizeQuality: 'high' })
+        .catch(() => createImageBitmap(bl))).then((b) => { hs.bp = 0; if (hs.bm && hs.bm.close) hs.bm.close(); hs.bm = b; hs.bw = hw; cv._key = ''; }, () => { hs.bp = 0; hs.bm = im; hs.bw = hw; });
+    }
+    return hs.bm || null;
   }
   // the giant word's size and the words' places along the row
   _words(S, c, geo) {
@@ -1753,9 +1915,9 @@ class Component extends DCLogic {
         if (f !== 'none') { g.fillStyle = f; g.fill(p, a['fill-rule'] === 'evenodd' ? 'evenodd' : 'nonzero'); }
         if (a.stroke && a.stroke !== 'none') {
           g.strokeStyle = a.stroke; g.lineWidth = +(a['stroke-width'] || 1); g.lineJoin = a['stroke-linejoin'] || 'miter';
-          if (a['stroke-dasharray']) g.setLineDash(a['stroke-dasharray'].split(/[\s,]+/).map(Number));
+          if (a['strokeDasharray']) g.setLineDash(a['stroke-dasharray'].split(/[\s,]+/).map(Number));
           g.stroke(p);
-          if (a['stroke-dasharray']) g.setLineDash([]);
+          if (a['strokeDasharray']) g.setLineDash([]);
         }
       }
       if (sv) g.restore();
@@ -1783,19 +1945,35 @@ class Component extends DCLogic {
     if (F.cv.width !== w || F.cv.height !== h) { F.cv.width = w; F.cv.height = h; F.g = null; F.drawn = -1; }
     if (F.drawn !== F.ft) { this._filmDraw(F, w / 1920); F.drawn = F.ft; }
   }
+  // the red glow that starts at the top of the image wall and slides down over the film and Contact as you scroll:
+  // it fades in as the image wall comes up, and out once Contact has gone
+  _roam(root, ih) {
+    const g = this._roamEl && this._roamEl.isConnected ? this._roamEl : (this._roamEl = root.querySelector('[data-roam]'));
+    const a = root.querySelector('#work'), b = root.querySelector('#contact');
+    if (!g || !a || !b) return;
+    const top = a.getBoundingClientRect().top, bot = b.getBoundingClientRect().bottom;
+    const t = Math.max(0, Math.min(1, -top / Math.max(1, bot - top - ih)));
+    const op = Math.max(0, Math.min(1, 1 - top / ih, bot / ih));
+    const gy = (22 + 68 * t).toFixed(1) + '%', o = op.toFixed(3);
+    if (g._gy !== gy) { g._gy = gy; root.style.setProperty('--gy', gy); }
+    if (g._o !== o) { g._o = o; root.style.setProperty('--roam-o', o); }
+  }
   // under the nav, the film section gets the blurred plate, so the nav reads over any frame
   _s_film() { return 'plate'; }
   _s_services(S, p, q, c) {
-    const { ss, lerp, eio, eo, cl } = this.U, { W, H } = c;
-    let r = 0; [0.25, 0.5, 0.75].forEach((b) => { r += eio(ss(b - 0.085, b + 0.085, p)); });
+    const { ss, lerp, eio, eo } = this.U, { W, H } = c;
+    let r = 0; [0.25, 0.5, 0.75].forEach((b) => { r += eio(ss(b - 0.12, b + 0.12, p)); });
     const act = Math.round(r), e = eo(ss(-0.75, 0, q));
-    const k = cl(Math.min(W * (c.narrow ? 0.52 : 0.3), H * (c.narrow ? 0.3 : 0.5)) / 380, 0.3, 2.4) * lerp(0.55, 1, e);
-    const ax = c.narrow ? 0 : -W * 0.22, ay = (c.narrow ? -H * 0.27 : 0) + Math.sin(c.t * 0.9) * 8;
-    const rx = -16 - c.py * 5 + Math.sin(c.t * 0.7) * 2, ry = -90 * r - 24 + c.px * 8 - (1 - e) * 150;
-    this._world(S, 'translate3d(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px,0) scale3d(' + k.toFixed(4) + ',' + k.toFixed(4) + ',' + k.toFixed(4) + ') rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)');
-    const wm = this._rot(rx, ry, 0);
-    this._fx = 1;
-    S.cubes.forEach((cube, i) => this._light(cube, this._mul(wm, this._rot(0, 90 * i, 0))));
+    // one clean outline of the active letter, morphing into the next as the services change
+    const size = Math.min(W * (c.narrow ? 0.5 : 0.28), H * (c.narrow ? 0.3 : 0.46)) * lerp(0.92, 1, e);
+    const cx = c.narrow ? W / 2 : W * 0.28, cy = c.narrow ? H * 0.24 : H / 2;
+    if (S.ltr) {
+      this._set(S.ltr, 'transform', 'translate3d(' + (cx - size / 2).toFixed(1) + 'px,' + (cy - size / 2).toFixed(1) + 'px,0) scale(' + (size / 200).toFixed(4) + ')');
+      const k = r.toFixed(4); if (S._lk !== k) { S._lk = k; S.lp.setAttribute('d', this._ltrPath(r)); }
+      this._set(S.lp, 'strokeDasharray', '1');
+      this._set(S.lp, 'strokeDashoffset', (1 - e).toFixed(4));
+      this._set(S.lp, 'fillOpacity', e.toFixed(3));
+    }
     S.rows.forEach((row, i) => { this._set(row, 'opacity', i === act ? '1' : '0.66'); const on = i === act ? '1' : '0'; if (row.getAttribute('data-on') !== on) row.setAttribute('data-on', on); });
     return 'fg';
   }
@@ -1819,9 +1997,28 @@ class Component extends DCLogic {
     return 'fg';
   }
   _s_contact(S, p, q, c) {
-    const { ss } = this.U;
+    const { ss, eio } = this.U;
     const lo = ss(0.84, 0.97, p).toFixed(3);
     S.lock.forEach((n) => this._set(n, 'opacity', lo));
+    if (S.cimg) {
+      const s0 = q < 0 ? q : p, z = this.U.eo(ss(-1, 0.2, s0)), col = ss(-0.1, 0.15, s0);
+      // the photo settles in, and its colour comes back once the mark is inked
+      this._set(S.cimg, 'transform', 'scale(' + (1.14 - 0.14 * z).toFixed(4) + ')');
+      this._set(S.cimg, 'filter', 'grayscale(' + (1 - col * 0.85).toFixed(3) + ') brightness(.42) contrast(1.08) blur(.5px)');
+    }
+    // "Make your mark": each letter is drawn as a thin line, then red ink rises inside it
+    if (S.ink) {
+      const s = q < 0 ? q : p;
+      for (let i = 0; i < 4; i++) {
+        const d = i * 0.07, ol = eio(ss(-0.72 + d, -0.38 + d, s)), ink = eio(ss(-0.42 + d, -0.02 + d, s));
+        this._set(S.inko[i], 'strokeDashoffset', (1 - ol).toFixed(4));
+        const y = 204 - ink * 214, a = ink > 0 && ink < 1 ? 5 : 0, ph = c.t * 2.2 + i * 1.7;
+        let w = 'M0 210L0 ' + y.toFixed(1);
+        for (let x = 0; x <= 200; x += 20) w += 'L' + x + ' ' + (y + Math.sin(ph + x / 32) * a).toFixed(1);
+        w += 'L200 210Z';
+        if (S.inkc[i]._d !== w) { S.inkc[i]._d = w; S.inkc[i].setAttribute('d', w); }
+      }
+    }
     return 'fg';
   }
 }
