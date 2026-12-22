@@ -88,30 +88,32 @@ function applyLook() {
       scene.add(new THREE.Mesh(g, mat));
     });
   }
-  // the headlight: the lamp glass glows, a soft beam cone reaches forward and a pool of light lies on the ground ahead
+  // the headlights: the lamp glass glows; each lamp throws a soft beam cone, has a bright halo and lights a pool on the ground where its beam lands
   if (P.lamp && !bike.userData.lamp) {
     bike.userData.lamp = true; bike.updateMatrixWorld(true);
-    const L = P.lamp, warm = new THREE.Color(L.color || '#fff1d6');
-    bike.traverse(o => { if (o.isMesh && (L.glass || []).includes(o.name)) { o.material = o.material.clone(); o.material.transparent = false; o.material.opacity = 1; o.material.emissive = warm.clone(); o.material.emissiveIntensity = L.glow ?? 2.2; o.material.color.set('#ffffff'); } });
-    const pos = new THREE.Vector3(...L.pos), dir = new THREE.Vector3(...L.dir).normalize();
-    const glowTex = (inner, outer) => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, `rgba(255,244,222,${inner})`); r.addColorStop(0.35, `rgba(255,236,205,${inner * 0.35})`); r.addColorStop(1, `rgba(255,230,200,${outer})`); g.fillStyle = r; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
-    // beam: an open cone, brightest at the lamp and along its axis, fading to nothing well before its end
-    const len = L.len ?? 1.8, cone = new THREE.ConeGeometry(L.spread ?? 0.5, len, 64, 24, true);
-    cone.translate(0, -len / 2, 0); cone.rotateX(-Math.PI / 2); // apex at the lamp, opening along +z
-    const beam = new THREE.Mesh(cone, new THREE.ShaderMaterial({
+    const L = P.lamp, col = new THREE.Color(L.color || '#e6eeff');
+    bike.traverse(o => { if (o.isMesh && (L.glass || []).includes(o.name)) { o.material = o.material.clone(); o.material.transparent = false; o.material.opacity = 1; o.material.emissive = col.clone(); o.material.emissiveIntensity = L.glow ?? 1.6; o.material.color.set('#ffffff'); } });
+    const glowTex = (inner) => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = g.createRadialGradient(128, 128, 0, 128, 128, 128); const rgb = [col.r, col.g, col.b].map(v => Math.round(Math.min(1, v * 1.05) * 255)).join(','); r.addColorStop(0, `rgba(255,255,255,${inner})`); r.addColorStop(0.12, `rgba(${rgb},${inner * 0.8})`); r.addColorStop(0.4, `rgba(${rgb},${inner * 0.22})`); r.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = r; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+    const beamMat = (k, len) => new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { col: { value: new THREE.Vector3(warm.r, warm.g, warm.b) }, k: { value: L.beam ?? 0.22 }, len: { value: len } },
-      vertexShader: 'varying float t; varying vec3 n; varying vec3 vd; void main(){ t = position.z; vec4 mv = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); vd = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
-      fragmentShader: 'uniform vec3 col; uniform float k; uniform float len; varying float t; varying vec3 n; varying vec3 vd; void main(){ float u = clamp(t/len,0.0,1.0); float a = k * pow(1.0-u, 2.2) * smoothstep(0.0,0.06,u) * pow(abs(dot(normalize(n), vd)), 1.6); gl_FragColor = vec4(col, a);\n#include <colorspace_fragment>\n}'
-    }));
-    beam.position.copy(pos); beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir); beam.renderOrder = 5; scene.add(beam);
-    // a halo on the lamp itself, always facing the camera
-    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(0.9, 0), depthWrite: false, depthTest: true, transparent: true }));
-    halo.position.copy(pos).addScaledVector(dir, 0.03); halo.scale.setScalar(L.halo ?? 0.42); halo.renderOrder = 6; scene.add(halo);
-    // the pool of light on the ground ahead
-    const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: glowTex(L.pool ?? 0.32, 0), transparent: true, depthWrite: false }));
-    pool.rotation.x = -Math.PI / 2; pool.scale.set(L.poolW ?? 1.3, L.poolL ?? 2.4, 1);
-    const fw = new THREE.Vector3(dir.x, 0, dir.z).normalize(); pool.position.set(pos.x + fw.x * (L.poolAt ?? 1.3), 0.004, pos.z + fw.z * (L.poolAt ?? 1.3)); pool.rotation.z = -Math.atan2(fw.x, fw.z); pool.renderOrder = 4; scene.add(pool);
+      uniforms: { col: { value: new THREE.Vector3(col.r, col.g, col.b) }, k: { value: k }, len: { value: len }, res: { value: new THREE.Vector2(W, H) } },
+      vertexShader: 'varying float t; varying vec3 n; varying vec3 vd; varying vec3 wp; void main(){ t = position.z; vec4 w = modelMatrix * vec4(position,1.0); wp = w.xyz; vec4 mv = viewMatrix * w; n = normalize(normalMatrix * normal); vd = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'uniform vec3 col; uniform float k; uniform float len; uniform vec2 res; varying float t; varying vec3 n; varying vec3 vd; varying vec3 wp; float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719))) * 43758.5453); } void main(){ float u = clamp(t/len,0.0,1.0); float edge = pow(abs(dot(normalize(n), vd)), 1.3); float haze = 0.9 + 0.1 * sin(t * 23.0 + wp.x * 9.0) * sin(t * 11.0 - wp.y * 13.0); float a = k * pow(1.0-u, 1.6) * smoothstep(0.0,0.05,u) * edge * haze * step(0.0, wp.y); vec2 sc = gl_FragCoord.xy / res; a *= smoothstep(0.0, 0.14, min(min(sc.x, 1.0 - sc.x), min(sc.y, 1.0 - sc.y))); gl_FragColor = vec4(col, a);\n#include <colorspace_fragment>\n}'
+    });
+    (L.lamps || []).forEach(l => {
+      const pos = new THREE.Vector3(...l.pos), dir = new THREE.Vector3(...(l.dir || L.dir)).normalize(), len = l.len ?? L.len ?? 2.2;
+      const cone = new THREE.ConeGeometry(l.spread ?? 0.4, len, 64, 32, true); cone.translate(0, -len / 2, 0); cone.rotateX(-Math.PI / 2);
+      const beam = new THREE.Mesh(cone, beamMat(l.beam ?? 0.4, len)); beam.position.copy(pos); beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir); beam.renderOrder = 5; scene.add(beam);
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(1), depthWrite: false, transparent: true })); halo.position.copy(pos).addScaledVector(dir, 0.02); halo.scale.setScalar(l.halo ?? 0.3); halo.renderOrder = 6; scene.add(halo);
+      // where the beam meets the ground (or as far as it reaches), a soft stretched pool
+      const tg = dir.y < -0.02 ? Math.min(len * 0.85, pos.y / -dir.y) : len * 0.7, hit = pos.clone().addScaledVector(dir, tg);
+      const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
+        uniforms: { map: { value: glowTex(l.pool ?? 0.35) }, res: { value: new THREE.Vector2(W, H) } },
+        vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+        fragmentShader: 'uniform sampler2D map; uniform vec2 res; varying vec2 vUv; void main(){ vec4 c = texture2D(map, vUv); vec2 sc = gl_FragCoord.xy / res; c.a *= smoothstep(0.0, 0.14, min(min(sc.x, 1.0 - sc.x), min(sc.y, 1.0 - sc.y))); gl_FragColor = c; }' }));
+      pool.rotation.order = 'YXZ'; pool.rotation.y = Math.atan2(dir.x, dir.z); pool.rotation.x = -Math.PI / 2; pool.scale.set(l.poolW ?? 0.9, l.poolL ?? 1.6, 1);
+      pool.position.set(hit.x, 0.004, hit.z); pool.renderOrder = 4; scene.add(pool);
+    });
   }
   // swap a material's image, e.g. the tank lettering for a sharper one
   Object.entries(P.tex || {}).forEach(([n, url]) => { const m = allMats[n]; if (!m || m.userData.tex === url) return; m.userData.tex = url;
