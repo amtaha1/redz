@@ -208,7 +208,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 </section>
 
 <section id="about" class="rz-track" data-scene="about" data-poster="0.3" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 2)); margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -1.18); scroll-margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -0.5); z-index: 2">
-<div class="rz-stage" data-stage="1" style="background: color-mix(in srgb, var(--rz-bg2) calc(100% - var(--rz-on, 0) * 100%), transparent)">
+<div class="rz-stage" data-stage="1" style="background: var(--rz-bg2)">
 <div data-base="1" style="position: absolute; inset: 0; background: #C60000"></div>
 <div data-door="tl" style="position: absolute; left: 0; top: 0; width: 50.05%; height: 50.05%; background: #C60000; transform-origin: left center"></div>
 <div data-door="tr" style="position: absolute; right: 0; top: 0; width: 50.05%; height: 50.05%; background: #C60000; transform-origin: center top"></div>
@@ -845,6 +845,9 @@ class Component extends DCLogic {
     this._set(S.lit, 'opacity', lerp(0.3, 1, ss(0.16, 0.36, p)).toFixed(3));
     const g = ss(0.58, 0.66, p) * 5;
     this._set(S.base || (S.base = S.el.querySelector('[data-base]')), 'visibility', p < 0.575 ? 'visible' : 'hidden');
+    // the seams and the space behind the doors stay solid while they swing
+    const sv = c.poster ? 0 : ss(0.93, 0.99, p);   // the bike shows only as the last door finishes opening
+    this._set(S.stage, 'background', sv <= 0 ? 'var(--rz-bg2)' : sv >= 1 ? 'transparent' : 'color-mix(in srgb, var(--rz-bg2) ' + (100 - sv * 100).toFixed(1) + '%, transparent)');
     S.doors.forEach((d, j) => {
       const o = eio(ss(0.64 + 0.035 * j, 0.885 + 0.035 * j, p)), a = (89.5 * o).toFixed(2);
       const k = d.getAttribute('data-door');
@@ -949,19 +952,22 @@ class Component extends DCLogic {
     if (cv) { const dp = Math.min(2, window.devicePixelRatio || 1); cv._bw = Math.min(1600, Math.ceil(BW * dp * 1.25 / 16) * 16); cv._hw = Math.ceil(420 * Math.max(W / 300, H / 250) * 1.08 * dp / 16) * 16; }
     // the zoom: in fast, a slow drift while held, out fast
     const zin = inB ? io(ss(0, 0.26, u)) : 0, zout = inB ? io(ss(0.56, 0.82, u)) : 0, zz = zin * (1 - zout);
-    const F = B[bi], zEnd = Math.max(W / 300, H / 250) * (1 + 0.07 * ss(0.2, 0.6, u));
+    const F = B[bi], zEnd = Math.max(W / 420, H / 320) * (1 + 0.05 * ss(0.2, 0.6, u));   // the close-up just fills the screen: closer shows the model's facets
     const z = z0 * Math.pow(zEnd / z0, zz);
     const ox = lerp(800, F.x, zz), oy = lerp(1068 * (up ? 0.56 : 0.58), F.y, zz);
     const band = null;
     this._cutDraw(cv, b.x, z, cx - ox * z, cy - oy * z, W, H, band);
         // the word lands just after the zoom, a touch large, and settles; it leaves as the zoom pulls out
-    const wa = inB ? ss(0.18, 0.27, u) * (1 - ss(0.42, 0.5, u)) : 0;
+    const wa = inB ? ss(0.16, 0.25, u) * (1 - ss(0.54, 0.62, u)) : 0;
     if (S.zw && S.zw.textContent !== F.w) S.zw.textContent = F.w;
     this._set(S.zword, 'opacity', wa.toFixed(3));
-    this._set(S.zword, 'transform', 'translateY(-50%) scale(' + (1 + 0.12 * (1 - io(ss(0.18, 0.32, u)))).toFixed(4) + ')');
-    this._set(S.zscrim, 'opacity', (0.46 * zz).toFixed(3));
+    // the word never runs off a narrow screen: measured once per word and screen size
+    const fk = F.w + ':' + W + 'x' + H;
+    if (S._fk !== fk && S.zw) { S._fk = fk; const ww = S.zw.offsetWidth + (S.zw.nextElementSibling ? S.zw.nextElementSibling.offsetWidth : 0); S._fit = ww > 0 ? Math.min(1, (W * 0.88) / ww) : 1; }
+    this._set(S.zword, 'transform', 'translateY(-50%) scale(' + ((S._fit || 1) * (1 + 0.12 * (1 - io(ss(0.16, 0.3, u))))).toFixed(4) + ')');
+    this._set(S.zscrim, 'opacity', (0.62 * zz).toFixed(3));   // a darker veil over the close-up while the word is up
     if (S.zcap && S.zcap.textContent !== F.c) S.zcap.textContent = F.c;
-    this._set(S.zcap, 'opacity', (inB ? ss(0.24, 0.32, u) * (1 - ss(0.44, 0.5, u)) : 0).toFixed(3));
+    this._set(S.zcap, 'opacity', (inB ? ss(0.22, 0.3, u) * (1 - ss(0.54, 0.62, u)) : 0).toFixed(3));
     this._set(S.zcap, 'transform', 'translateY(' + (14 * (1 - io(ss(0.24, 0.36, u)))).toFixed(1) + 'px)');
     const cop = ss(0.88, 0.94, P);
     this._set(S.cutcopy, 'opacity', cop.toFixed(3));
