@@ -49,7 +49,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 .rz-colL{position:absolute;left:clamp(20px,5.5vw,88px);top:50%;transform:translateY(-50%);width:min(430px,34vw)}
 .rz-cutbike{position:absolute;inset:0;z-index:3}
 .rz-bikegrain{z-index:4;inset:-60px;opacity:.6;background-image:url(assets/19a1e288f4a0ced3b166a107c2e0b670.png),url(assets/f4779c691f54f1b60b810fad4bf3c1af.png)!important;background-position:0 0,120px 80px}
-.rz-zscrim{position:absolute;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none}
+.rz-zscrim{position:absolute;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none}.rz-zcap{position:absolute;left:0;right:0;top:calc(50% + clamp(30px,min(8.4vw,13.6vh),152px) + 22px);z-index:5;text-align:center;font-size:clamp(17px,1.7vw,26px);font-weight:600;letter-spacing:-.01em;color:#F3F0E9;opacity:0;pointer-events:none}
 .rz-zword{position:absolute;left:0;right:0;top:50%;z-index:5;text-align:center;white-space:nowrap;font-weight:900;letter-spacing:-.05em;line-height:.8;font-size:clamp(76px,min(21vw,34vh),380px);color:#F3F0E9;opacity:0;transform:translateY(-50%);pointer-events:none;will-change:transform,opacity}
 .rz-cut{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
 .rz-cutcopy{position:absolute;z-index:6;right:clamp(20px,5.5vw,88px);bottom:clamp(36px,8vh,96px);display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right;opacity:0}
@@ -240,6 +240,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 <div class="rz-grain rz-bikegrain"></div>
 <div data-zscrim="1" class="rz-zscrim"></div>
 <div data-zword="1" class="rz-zword" aria-hidden="true"><span data-zw="1"></span><span style="color: #C60000">.</span></div>
+<div data-zcap="1" class="rz-zcap" aria-hidden="true"></div>
 
 <div data-cutcopy="1" class="rz-cutcopy">
 <div style="font-size: clamp(12px, .9vw, 16px); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">The rider</div>
@@ -737,7 +738,7 @@ class Component extends DCLogic {
       io: all(el, '[data-io]').map((n) => ({ el: n, v: n.getAttribute('data-io').split(/\s+/).map(Number) })),
       hv: all(el, '[data-hv]'), lock: all(el, '[data-lock]'), shadow: el.querySelector('[data-shadow]'), flood: el.querySelector('[data-flood]'),
       doors: all(el, '[data-door]'), tilt: el.querySelector('[data-tilt]'), lit: el.querySelector('[data-lit]'), rows: all(el, '[data-row]'),
-      bike: (this._bikeLoad(el.querySelector('[data-bkc]')), el.querySelector('[data-bike]')), bkc: el.querySelector('[data-bkc]'), prog: el.querySelector('[data-prog]'), halves: all(el, '[data-half]'), zword: el.querySelector('[data-zword]'), zw: el.querySelector('[data-zw]'), zscrim: el.querySelector('[data-zscrim]'), cutcopy: el.querySelector('[data-cutcopy]'), cutnote: el.querySelector('[data-cutnote]'),
+      bike: (this._bikeLoad(el.querySelector('[data-bkc]')), el.querySelector('[data-bike]')), bkc: el.querySelector('[data-bkc]'), prog: el.querySelector('[data-prog]'), halves: all(el, '[data-half]'), zword: el.querySelector('[data-zword]'), zw: el.querySelector('[data-zw]'), zcap: el.querySelector('[data-zcap]'), zscrim: el.querySelector('[data-zscrim]'), cutcopy: el.querySelector('[data-cutcopy]'), cutnote: el.querySelector('[data-cutnote]'),
       wrow: el.querySelector('[data-wrow]'), wds: all(el, '[data-wd]').map((n) => ({ el: n, s: n.querySelector('[data-ws]'), o: n.querySelector('.rz-ol') })), wdi: all(el, '[data-wdi]'),
       kl: all(el, '[data-kl]').map((n) => ({ el: n, v: n.getAttribute('data-kl').split(/\s+/).map(Number) })),
       tiles: all(el, '[data-tile]'), cards: all(el, '[data-card]').map((c) => ({ el: c, dim: c.querySelector('[data-dim]') })), caps: all(el, '[data-cap]'),
@@ -903,16 +904,16 @@ class Component extends DCLogic {
       cv._his = {};
       cv.getAttribute('data-hi').split(';').forEach((e) => {
         const [u, f, x0, y0] = e.trim().split(/\s+/); const im = new Image(); im.decoding = 'async';
-        im.onload = () => { im._ok = 1; cv._key = ''; }; im.onerror = () => { if (!im._re) { im._re = 1; setTimeout(() => { im.src = u + (u.includes('?') ? '&' : '?') + 'r=1'; }, 1500); } };
+        im.onload = () => { im._ok = 1; cv._key = ''; this._hbmp(cv, cv._his[+f]); }; im.onerror = () => { if (!im._re) { im._re = 1; setTimeout(() => { im.src = u + (u.includes('?') ? '&' : '?') + 'r=1'; }, 1500); } };
         im.src = u; cv._his[+f] = { im, x0: +x0, y0: +y0 };
       });
     }
     const W = S.stage.clientWidth || c.W, H = S.stage.clientHeight || c.H, up = W < H * 0.8;
     // the progress follows the scroll with a soft lag, so wheel steps and flicks glide instead of jumping
     const sm = S.el._sm || (S.el._sm = { p, t: c.t }), dt = Math.min(0.1, Math.max(0, c.t - sm.t)); sm.t = c.t;
-    sm.p = Math.abs(p - sm.p) > 0.3 ? p : sm.p + (p - sm.p) * (1 - Math.exp(-dt * 6));
+    sm.p = Math.abs(p - sm.p) > 0.3 ? p : sm.p + (p - sm.p) * (1 - Math.exp(-dt * 14));
     const P = c.poster ? 0.92 : sm.p;
-    const B = [{ f: 25, x: 440, y: 660, w: 'RIDE' }, { f: 60, x: 1229, y: 680, w: 'BUILD' }, { f: 110, x: 1062, y: 318, w: 'LEAD' }];
+    const B = [{ f: 25, x: 440, y: 660, w: 'RIDE', c: 'Read the road.' }, { f: 60, x: 1229, y: 680, w: 'BUILD', c: 'Pick a line.' }, { f: 110, x: 1062, y: 318, w: 'LEAD', c: 'Commit to it.' }];
     const T0 = 0.12, BL = 0.24, bi = Math.max(0, Math.min(2, Math.floor((P - T0) / BL))), u = P < T0 ? 0 : Math.min(1.2, (P - T0 - bi * BL) / BL);
     const inB = P >= T0 && P < T0 + 3 * BL;
     // the camera angle: into the first view during the opening, then turning to the next view while zoomed out
@@ -945,6 +946,7 @@ class Component extends DCLogic {
     if (S.halves.length === 2) { this._attr(S.halves[0], 'points', half(1)); this._attr(S.halves[1], 'points', half(-1)); }
     // the bike, drawn into a screen-sized canvas: its frame box (1600 x 1068 units) at scale z
     const BW = Math.min(up ? W * 0.94 : W * 0.6, (up ? H * 0.42 : H * 0.62) * 1.5), z0 = (BW / 1600) * lerp(up ? 0.5 : 0.42, 1, io(ss(0.02, T0, P)));
+    if (cv) { const dp = Math.min(2, window.devicePixelRatio || 1); cv._bw = Math.min(1600, Math.ceil(BW * dp * 1.25 / 16) * 16); cv._hw = Math.ceil(420 * Math.max(W / 300, H / 250) * 1.08 * dp / 16) * 16; }
     // the zoom: in fast, a slow drift while held, out fast
     const zin = inB ? io(ss(0, 0.26, u)) : 0, zout = inB ? io(ss(0.56, 0.82, u)) : 0, zz = zin * (1 - zout);
     const F = B[bi], zEnd = Math.max(W / 300, H / 250) * (1 + 0.07 * ss(0.2, 0.6, u));
@@ -952,14 +954,15 @@ class Component extends DCLogic {
     const ox = lerp(800, F.x, zz), oy = lerp(1068 * (up ? 0.56 : 0.58), F.y, zz);
     const band = null;
     this._cutDraw(cv, b.x, z, cx - ox * z, cy - oy * z, W, H, band);
-    const bv = inB ? 1 - ss(0.1, 0.18, u) * (1 - ss(0.5, 0.6, u)) : 1;
-    this._set(S.bike, 'opacity', bv.toFixed(3));   // no slivers of bike in the thin slit
-    // the word lands just after the zoom, a touch large, and settles; it leaves as the zoom pulls out
+        // the word lands just after the zoom, a touch large, and settles; it leaves as the zoom pulls out
     const wa = inB ? ss(0.18, 0.27, u) * (1 - ss(0.42, 0.5, u)) : 0;
     if (S.zw && S.zw.textContent !== F.w) S.zw.textContent = F.w;
     this._set(S.zword, 'opacity', wa.toFixed(3));
     this._set(S.zword, 'transform', 'translateY(-50%) scale(' + (1 + 0.12 * (1 - io(ss(0.18, 0.32, u)))).toFixed(4) + ')');
-    this._set(S.zscrim, 'opacity', (0.3 * zz).toFixed(3));
+    this._set(S.zscrim, 'opacity', (0.46 * zz).toFixed(3));
+    if (S.zcap && S.zcap.textContent !== F.c) S.zcap.textContent = F.c;
+    this._set(S.zcap, 'opacity', (inB ? ss(0.24, 0.32, u) * (1 - ss(0.44, 0.5, u)) : 0).toFixed(3));
+    this._set(S.zcap, 'transform', 'translateY(' + (14 * (1 - io(ss(0.24, 0.36, u)))).toFixed(1) + 'px)');
     const cop = ss(0.88, 0.94, P);
     this._set(S.cutcopy, 'opacity', cop.toFixed(3));
     this._set(S.cutnote, 'opacity', cop.toFixed(3));
@@ -971,11 +974,20 @@ class Component extends DCLogic {
     const w = Math.max(1, Math.round(W * dpr)), h = Math.max(1, Math.round(H * dpr));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv._key = ''; }
     let a = Math.min(N - 1, Math.max(0, Math.round(x)));
-    const want = a;
-    if (!fr[a]._ok) { let f = -1; for (let d = 0; d < N && f < 0; d++) { if (fr[a - d] && fr[a - d]._ok) f = a - d; else if (fr[a + d] && fr[a + d]._ok) f = a + d; } a = f; }
-    if (a < 0) return;
-    const hs = cv._his && cv._his[want], hi = hs && hs.im._ok && z * dpr > 0.9 ? hs : null;
-    const key = a + ':' + w + 'x' + h + ':' + z.toFixed(5) + ':' + X.toFixed(2) + ':' + Y.toFixed(2) + ':' + (band ? band[0][0].toFixed(1) + ',' + band[0][1].toFixed(1) : '-') + ':' + (hi ? 1 : 0);
+    const want = a, bw = cv._bw || 1600;
+    // ask for decoded copies of this frame and its neighbours ahead of time, then draw the nearest one that is ready
+    for (let d = -8; d <= 8; d++) this._bmp(fr, a + d, bw);
+    const ready = (i) => fr[i] && (this._bmp(fr, i, bw) || (fr[i]._raw && fr[i]._ok));
+    if (!ready(a)) { let f = -1; for (let d = 1; d < N && f < 0; d++) { if (ready(a - d)) f = a - d; else if (ready(a + d)) f = a + d; } a = f; }
+    if (a < 0) {   // nothing decoded yet (first moments): draw what has loaded, once
+      for (let d = 0; d < N && a < 0; d++) { if (fr[want - d] && fr[want - d]._ok) a = want - d; else if (fr[want + d] && fr[want + d]._ok) a = want + d; }
+      if (a < 0) return;
+      fr[a]._raw = 1;
+    }
+    const src = this._bmp(fr, a, bw) || fr[a];
+    this._bmGc(fr, a);
+    const hs = cv._his && cv._his[want], hb = hs && this._hbmp(cv, hs), hi = hb && z * dpr > 0.9 ? hs : null;
+    const key = a + ':' + w + 'x' + h + ':' + z.toFixed(5) + ':' + X.toFixed(2) + ':' + Y.toFixed(2) + ':' + (band ? band[0][0].toFixed(1) + ',' + band[0][1].toFixed(1) : '-') + ':' + (hi ? 1 : 0) + ':' + (src === fr[a] ? 0 : 1);
     if (cv._key === key) return; cv._key = key;
     const g = cv._g || (cv._g = cv.getContext('2d'));
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
@@ -986,12 +998,51 @@ class Component extends DCLogic {
     if (hi) {
       // the close-up: a 10x render of 420 x 320 frame units around this view's focus, drawn over the frame where it reaches
       const hx = X + hi.x0 * z, hy = Y + hi.y0 * z, hw = 420 * z, hh = 320 * z;
-      if (hx > 0 || hy > 0 || hx + hw < W || hy + hh < H) g.drawImage(fr[a], X, Y, 1600 * z, 1068 * z);
-      const k = (hi.im.naturalWidth || 1680) / 420;
+      if (hx > 0 || hy > 0 || hx + hw < W || hy + hh < H) g.drawImage(src, X, Y, 1600 * z, 1068 * z);
+      const k = hb.width / 420;
       const s0x = Math.max(0, (0 - hx) / z * k), s0y = Math.max(0, (0 - hy) / z * k), s1x = Math.min(420 * k, (W - hx) / z * k), s1y = Math.min(320 * k, (H - hy) / z * k);
-      if (s1x > s0x && s1y > s0y) g.drawImage(hi.im, s0x, s0y, s1x - s0x, s1y - s0y, hx + s0x * z / k, hy + s0y * z / k, (s1x - s0x) * z / k, (s1y - s0y) * z / k);
-    } else g.drawImage(fr[a], X, Y, 1600 * z, 1068 * z);
+      if (s1x > s0x && s1y > s0y) g.drawImage(hb, s0x, s0y, s1x - s0x, s1y - s0y, hx + s0x * z / k, hy + s0y * z / k, (s1x - s0x) * z / k, (s1y - s0y) * z / k);
+    } else g.drawImage(src, X, Y, 1600 * z, 1068 * z);
     g.restore();
+  }
+  // a decoded copy of frame i at width bw, made with createImageBitmap so the decode happens off the main thread
+  // (drawing an undecoded image into a canvas decodes it on the spot, which is what made the scroll stutter)
+  _bmp(fr, i, bw) {
+    const im = fr[i];
+    if (!im || !im._ok || typeof createImageBitmap !== 'function') return null;
+    if (im._bm && im._bw === bw) { im._use = this._n; return im._bm; }
+    if (!im._bp && !im._bmNo) {
+      im._bp = 1;
+      const done = (b) => { im._bp = 0; if (im._bm && im._bm !== b && im._bm.close) im._bm.close(); im._bm = b; im._bw = bw; im._use = this._n; fr._cvs.forEach((k) => { k._key = ''; }); };
+      this._blob(im).then((bl) => createImageBitmap(bl, { resizeWidth: bw, resizeHeight: Math.round(bw * 1068 / 1600), resizeQuality: 'high' })
+        .catch(() => createImageBitmap(bl))).then(done, () => { im._bp = 0; im._bmNo = 1; });
+    }
+    return im._bm || null;   // an older copy at another size still beats decoding on the spot
+  }
+  // the image's file, kept compressed: a bitmap made from it is decoded off the main thread (one made from the <img> is not)
+  _blob(im) {
+    return im._blobP || (im._blobP = fetch(im.currentSrc || im.src).then((r) => { if (!r.ok) throw new Error('fetch'); return r.blob(); }));
+  }
+  // keep at most 48 decoded frames, dropping the ones used longest ago and far from the current one
+  _bmGc(fr, a) {
+    if (fr._gcN === this._n) return; fr._gcN = this._n;
+    const held = []; for (let i = 0; i < fr.length; i++) if (fr[i]._bm) held.push(i);
+    if (held.length <= 48) return;
+    held.filter((i) => Math.abs(i - a) > 12).sort((i, j) => (fr[i]._use || 0) - (fr[j]._use || 0)).slice(0, held.length - 48)
+      .forEach((i) => { if (fr[i]._bm.close) fr[i]._bm.close(); fr[i]._bm = null; fr[i]._bw = 0; });
+  }
+  // the close-ups, decoded once off the main thread at the size the zoom needs
+  _hbmp(cv, hs) {
+    const im = hs.im; if (!im._ok) return null;
+    const hw = Math.min(im.naturalWidth || 4200, cv._hw || 4200);
+    if (hs.bm && (hs.bw === hw || hs.bp)) return hs.bm;
+    if (typeof createImageBitmap !== 'function') return im;
+    if (!hs.bp) {
+      hs.bp = 1;
+      this._blob(im).then((bl) => createImageBitmap(bl, { resizeWidth: hw, resizeHeight: Math.round(hw * (im.naturalHeight || 3200) / (im.naturalWidth || 4200)), resizeQuality: 'high' })
+        .catch(() => createImageBitmap(bl))).then((b) => { hs.bp = 0; if (hs.bm && hs.bm.close) hs.bm.close(); hs.bm = b; hs.bw = hw; cv._key = ''; }, () => { hs.bp = 0; hs.bm = im; hs.bw = hw; });
+    }
+    return hs.bm || null;
   }
   // the giant word's size and the words' places along the row
   _words(S, c, geo) {
