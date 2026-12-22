@@ -48,9 +48,10 @@ camera looks at t; vertical field of view = fov degrees
   (the beacon and its pole).
 - **Fit:** scale so the visible length along z is 2.561 m, centre x at 0, centre z at
   −0.1294, wheels on y = 0.
-- **Paint:** material `main_color` set to red `#c40909`. The installed frames are then
-  darkened by `tools/darken.py` (k = 0.18 on the red paint only). With Cycles, either keep
-  that step or bake the darker red into the material and skip it in `tools/install.py`.
+- **Paint:** material `main_color` in the identity red `#C60000`, and only that red: the
+  user asked for the brand red throughout the site. Let the lighting do the shading, and
+  skip the darkening step in `tools/install.py` (call `put` without `darken`, or with
+  k = 0).
 - **Dark metal:** materials `chrome` and `side_wall` set to `#121212`, metalness 0.35,
   roughness 0.16.
 - **Tank logo:** `police/redz_logo.png` projected onto `main_color`, one per side, centred
