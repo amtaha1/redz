@@ -214,7 +214,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 </div>
 </section>
 
-<section id="about" class="rz-track" data-scene="about" data-poster="0.3" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 2)); margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -1.18); scroll-margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -0.5); z-index: 2">
+<section id="about" data-land="0.36" class="rz-track" data-scene="about" data-poster="0.3" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 2)); margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -1.18); scroll-margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -0.5); z-index: 2">
 <div class="rz-stage" data-stage="1" style="background: var(--rz-bg2)">
 <div data-base="1" style="position: absolute; inset: 0; background: #C60000"></div>
 <div data-door="tl" style="position: absolute; left: 0; top: 0; width: 50.05%; height: 50.05%; background: #C60000; transform-origin: left center"></div>
@@ -684,7 +684,9 @@ class Component extends DCLogic {
       const l = e.target.closest && e.target.closest('a[href^="#"]'); if (!l || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
       const id = l.getAttribute('href').slice(1), el = id && document.getElementById(id); if (!el) return;
       e.preventDefault();
-      const ih = window.innerHeight, y1 = Math.max(0, Math.min(el.getBoundingClientRect().top + window.scrollY, document.documentElement.scrollHeight - ih));
+      // a scene can name where in its scroll to land (data-land, 0–1), so it arrives with its words already up
+      const ih = window.innerHeight, rr = el.getBoundingClientRect(), land = this._mq.matches ? 0 : +(el.getAttribute('data-land') || 0);
+      const y1 = Math.max(0, Math.min(rr.top + window.scrollY + land * Math.max(0, rr.height - ih), document.documentElement.scrollHeight - ih));
       // far away: skip straight to a screen and a half short of it, so the glide doesn't drag every scene in between past
       if (!this._mq.matches && Math.abs(y1 - window.scrollY) > ih * 2) window.scrollTo(0, y1 - Math.sign(y1 - window.scrollY) * ih * 1.5);
       const y0 = window.scrollY, d = y1 - y0;
