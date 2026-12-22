@@ -19,9 +19,6 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 .rz-stage{position:sticky;top:0;height:var(--rz-vh,820px);overflow:hidden;perspective:1500px}
 .rz-glow{position:absolute;inset:0;pointer-events:none;background:var(--rz-glow) 0 0/100% 100% no-repeat}
 .rz-glow-next{position:absolute;left:0;right:0;top:0;height:calc(var(--rz-vh,820px) * .55);z-index:2;pointer-events:none;background:var(--rz-glow-next)}
-.rz-film-edge{position:absolute;left:0;right:0;top:0;height:16%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,var(--rz-bg),rgba(14,14,14,0))}
-[data-theme=light] .rz-film-edge{background:linear-gradient(to bottom,var(--rz-bg),rgba(243,240,233,0))}
-.rz-film-edge-b{top:auto;bottom:0;transform:scaleY(-1)}
 .rz-fade-out{position:absolute;left:0;right:0;bottom:0;height:22%;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--rz-bg))}
 .rz-grain{position:absolute;inset:-60px;pointer-events:none;z-index:40;opacity:var(--rz-go,.28);animation:rz-g .7s steps(1) infinite}
 [data-theme=light] .rz-grain,[data-theme] .rz-grain.rz-on-red{background-image:url(/_blob/f4779c691f54f1b60b810fad4bf3c1af)}
@@ -408,8 +405,6 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 </section>
 
 <section id="film" data-scene="film" data-poster="0" style="position: relative; overflow: hidden; background: var(--rz-bg); color: var(--rz-fg); padding: 0">
-<div class="rz-film-edge" aria-hidden="true"></div>
-<div class="rz-film-edge rz-film-edge-b" aria-hidden="true"></div>
 <div class="rz-glow-next" aria-hidden="true"></div>
 <div data-film="1" style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden">
 <canvas data-fcv="1" role="img" aria-label="The Redz Communication identity film: ideas become messages, one idea finds many voices, and the cuts make the Redz mark. Make your mark." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
