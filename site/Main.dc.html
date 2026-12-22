@@ -754,14 +754,17 @@ class Component extends DCLogic {
     sm.p = Math.abs(p - sm.p) > 0.3 ? p : sm.p + (p - sm.p) * (1 - Math.exp(-dt * 14));
     const P = c.poster ? 0.92 : sm.p;
     const B = [{ f: 25, x: 440, y: 660, w: 'RIDE', c: 'Read the road.' }, { f: 60, x: 1229, y: 680, w: 'BUILD', c: 'Pick a line.' }, { f: 110, x: 1062, y: 318, w: 'LEAD', c: 'Commit to it.' }];
+    // frame numbers are given for the 120-frame turn; a longer turn list (data-full, e.g. 239) is scaled to match
+    const NF = +(cv && cv.getAttribute('data-full')) || 120;
+    if (NF !== 120) B.forEach((o) => { o.f = Math.round(o.f * (NF - 1) / 119); });
     const T0 = 0.12, BL = 0.24, bi = Math.max(0, Math.min(2, Math.floor((P - T0) / BL))), u = P < T0 ? 0 : Math.min(1.2, (P - T0 - bi * BL) / BL);
     const inB = P >= T0 && P < T0 + 3 * BL;
     // the camera angle: into the first view during the opening, then turning to the next view while zoomed out
     let T;
     if (P < T0) T = io(ss(0.02, T0, P)) * B[0].f;
     else if (!inB) T = B[2].f;
-    // once, between RIDE and BUILD, the bike makes one full turn (frames 120-179) instead of swinging straight to its next angle
-    else if (bi === 0 && u > 0.72 && cv && cv._fr && cv._fr.length >= 180) T = 120 + io(Math.min(1, (u - 0.72) / 0.28)) * 59;
+    // once, between RIDE and BUILD, the bike makes one full turn (the frames after the turn list) instead of swinging straight to its next angle
+    else if (bi === 0 && u > 0.72 && cv && cv._fr && cv._fr.length >= NF + 2) T = NF + io(Math.min(1, (u - 0.72) / 0.28)) * (cv._fr.length - NF - 1);
     else T = bi < 2 && u > 0.8 ? lerp(B[bi].f, B[bi + 1].f, io((u - 0.8) / 0.2)) : B[bi].f;
     const b = S.el._bk || (S.el._bk = { x: T, last: T, idle: 0 });
     if (c.poster) b.x = T; else {

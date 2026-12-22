@@ -13,11 +13,21 @@ The page depends on the framing of every frame, so the cameras must match exactl
   frames over black, so anything that isn't the bike, its beams, its ground light or its
   shadow must be transparent (use Film → Transparent; put the ground shadow and the beam
   pools on a shadow-catcher plane).
-- **Frame lists** (all in this folder):
-  - `job_full.json`: 120 frames `f000`–`f119` → `out/full/fNNN.png`
-  - `job_spin.json`: 60 frames `s000`–`s059` (the 360° turn) → `out/spin/sNNN.png`
+- **Frame lists** (all in this folder). Render the finer set: the user asked for more
+  frames so the scroll animation is smooth.
+  - `job_full2.json`: 239 frames `g000`–`g238` → `out/full2/gNNN.png`. The same turn as
+    `job_full.json`, in steps half the size (about 1.5° instead of 3°): every old frame plus
+    one halfway between each pair (old `fNNN` = new `g(2·NNN)`).
+  - `job_spin2.json`: 180 frames `t000`–`t179` (the 360° turn) → `out/spin2/tNNN.png`.
+    The same path as `job_spin.json`, about 2° per frame instead of 6°.
   - `job_hi10.json`: 3 close-ups, each a 420 × 320 crop of a frame rendered at 10×
     (4200 × 3200) → `out/hi10/fNNN.png`. Crop `{x, y, s}` is in 1600 × 1068 frame pixels.
+    These keep their old names (f025, f060, f110).
+  - The old lists (`job_full.json`, 120 frames; `job_spin.json`, 60 frames) still work
+    with the installer if the finer set is too slow to render.
+  - Test first with `g000`, `g050`, `t000`, `t090`.
+- **Render time:** 422 frames in all. Keep samples modest (with denoising on) so a frame
+  takes well under a minute; the page shows them at most about 1600 px wide.
 - **The look** is in each job's `look` block: the paint, the hidden parts, the dark chrome,
   the fit, the tank logo decal and the lamps.
 
@@ -81,11 +91,12 @@ camera looks at t; vertical field of view = fov degrees
 
 ## After rendering
 
-1. Put the PNGs in `out/full`, `out/spin` and `out/hi10` here.
-2. From the repo root run `python3 bike/render/tools/install.py` (needs Pillow and numpy).
-   It writes the master frames to `bike/frames` and `bike/closeups`, writes the darkened
-   site copies to `docs/assets` under the names the page already uses, and adds the 60
-   turn frames to both pages.
+1. Put the PNGs in `out/full2`, `out/spin2` and `out/hi10` here.
+2. From the repo root run `python3 bike/render/tools/install.py` (needs Pillow). It finds
+   `out/full2` and installs the finer set: master frames in `bike/frames2`, site copies in
+   `docs/assets`, the frame list and close-ups in both pages, and `data-full="239"` on the
+   bike canvas, which tells the page how the list is laid out. No darkening: the frames go
+   in as rendered, in the identity red.
 3. The exhaust tip positions in `data-ex` on the bike canvas came from these same cameras,
    so they stay valid while the framing matches.
 4. Check the page (`docs/`, any static server), then commit and push to
