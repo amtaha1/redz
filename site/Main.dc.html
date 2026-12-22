@@ -853,12 +853,34 @@ class Component extends DCLogic {
     if (hi) {
       // the close-up: a 10x render of 420 x 320 frame units around this view's focus, drawn over the frame where it reaches
       const hx = X + hi.x0 * z, hy = Y + hi.y0 * z, hw = 420 * z, hh = 320 * z;
-      if (hx > 0 || hy > 0 || hx + hw < W || hy + hh < H) g.drawImage(src, X, Y, 1600 * z, 1068 * z);
-      const k = hb.width / 420;
+      g.drawImage(src, X, Y, 1600 * z, 1068 * z);   // always under the close-up, whose edges are faded
+      const fb = this._feather(hs, hb), k = fb.width / 420;
       const s0x = Math.max(0, (0 - hx) / z * k), s0y = Math.max(0, (0 - hy) / z * k), s1x = Math.min(420 * k, (W - hx) / z * k), s1y = Math.min(320 * k, (H - hy) / z * k);
-      if (s1x > s0x && s1y > s0y) g.drawImage(hb, s0x, s0y, s1x - s0x, s1y - s0y, hx + s0x * z / k, hy + s0y * z / k, (s1x - s0x) * z / k, (s1y - s0y) * z / k);
+      if (s1x > s0x && s1y > s0y) g.drawImage(fb, s0x, s0y, s1x - s0x, s1y - s0y, hx + s0x * z / k, hy + s0y * z / k, (s1x - s0x) * z / k, (s1y - s0y) * z / k);
     } else g.drawImage(src, X, Y, 1600 * z, 1068 * z);
+    // the render's floor stops at the frame's border: fade the frame's edges into the page black so no line shows when zoomed in
+    const fw = 1600 * z, fh = 1068 * z, e = Math.min(fw, fh) * 0.12;
+    g.globalCompositeOperation = 'destination-out';
+    [[X, 0, X + e, 0, X, Y, e, fh], [X + fw, 0, X + fw - e, 0, X + fw - e, Y, e, fh], [0, Y, 0, Y + e, X, Y, fw, e], [0, Y + fh, 0, Y + fh - e, X, Y + fh - e, fw, e]].forEach(([x0, y0, x1, y1, rx, ry, rw, rh]) => {
+      if (rx + rw < 0 || ry + rh < 0 || rx > W || ry > H) return;
+      const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.5, 'rgba(0,0,0,.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.fillRect(rx, ry, rw, rh);
+    });
+    g.globalCompositeOperation = 'source-over';
     g.restore();
+  }
+  // a copy of a close-up with its edges faded out, so it melts into the frame under it instead of showing a rectangle
+  _feather(hs, hb) {
+    if (hs.fb && hs.fbSrc === hb) return hs.fb;
+    const c = document.createElement('canvas'); c.width = hb.width; c.height = hb.height;
+    const x = c.getContext('2d'); x.drawImage(hb, 0, 0);
+    x.globalCompositeOperation = 'destination-in';
+    const e = Math.min(c.width, c.height) * 0.22;
+    const gx = x.createLinearGradient(0, 0, c.width, 0); gx.addColorStop(0, 'rgba(0,0,0,0)'); gx.addColorStop(e / c.width, '#000'); gx.addColorStop(1 - e / c.width, '#000'); gx.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = gx; x.fillRect(0, 0, c.width, c.height);
+    const gy = x.createLinearGradient(0, 0, 0, c.height); gy.addColorStop(0, 'rgba(0,0,0,0)'); gy.addColorStop(e / c.height, '#000'); gy.addColorStop(1 - e / c.height, '#000'); gy.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = gy; x.fillRect(0, 0, c.width, c.height);
+    hs.fb = c; hs.fbSrc = hb; return c;
   }
   // a decoded copy of frame i at width bw, made with createImageBitmap so the decode happens off the main thread
   // (drawing an undecoded image into a canvas decodes it on the spot, which is what made the scroll stutter)
