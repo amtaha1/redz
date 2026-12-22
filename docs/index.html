@@ -16,6 +16,8 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 .rz-glow{position:absolute;inset:0;pointer-events:none;background:var(--rz-glow) 0 0/100% 100% no-repeat}
 .rz-links a{text-decoration-line:underline!important;text-decoration-color:transparent!important;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:text-decoration-color .15s}
 .rz-links a:hover,.rz-links a:focus-visible{color:inherit!important;text-decoration-color:currentColor!important}
+.rz-btn-hv:hover,.rz-btn-hv:focus-visible{color:var(--rz-nav-hv,#C60000)!important}
+.rz-btn-hv:hover span,.rz-btn-hv:focus-visible span{color:var(--rz-nav-hv-in,var(--rz-nav-in,var(--rz-bg)))!important}
 .rz-glow-roam{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--roam-o,0);background:radial-gradient(85% 75% at 72% var(--gy,22%),var(--rz-glow-c),transparent 75%)}
 .rz-glow-film{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:var(--roam-o,0);background:radial-gradient(85% 75% at 72% var(--gy,22%),var(--rz-glow-c),transparent 75%) fixed}
 .rz-grain{position:absolute;inset:-60px;pointer-events:none;z-index:40;opacity:var(--rz-go,.28);animation:rz-g .7s steps(1) infinite}
@@ -110,7 +112,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 1a6 6 0 0 1 0 12z" fill="currentColor"></path></svg>
 <span data-mode-label="1">Light</span>
 </button>
-<a href="#contact" style="display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 999px; background: currentColor; text-decoration: none; font-size: 13px; font-weight: 500"><span style="color: var(--rz-nav-in, var(--rz-bg))">Start a project</span></a>
+<a href="#contact" class="rz-btn-hv" style="display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 999px; background: currentColor; text-decoration: none; font-size: 13px; font-weight: 500"><span style="color: var(--rz-nav-in, var(--rz-bg))">Start a project</span></a>
 </div>
 </div>
 </header>
@@ -815,8 +817,8 @@ class Component extends DCLogic {
     if (this._manual && this._nav) this._set(this._nav, 'transform', 'translate3d(0,' + Math.max(0, -root.getBoundingClientRect().top).toFixed(1) + 'px,0)');
     if (this._tone !== tone || force) {
       this._tone = tone;
-      if (tone === 'paper') { root.style.setProperty('--rz-nav', '#F3F0E9'); root.style.setProperty('--rz-nav-in', '#C60000'); }
-      else { root.style.removeProperty('--rz-nav'); root.style.removeProperty('--rz-nav-in'); }
+      if (tone === 'paper') { root.style.setProperty('--rz-nav', '#F3F0E9'); root.style.setProperty('--rz-nav-in', '#C60000'); root.style.setProperty('--rz-nav-hv', '#0E0E0E'); root.style.setProperty('--rz-nav-hv-in', '#F3F0E9'); }
+      else { ['--rz-nav', '--rz-nav-in', '--rz-nav-hv', '--rz-nav-hv-in'].forEach((k) => root.style.removeProperty(k)); }
       if (tone === 'plate') { root.style.setProperty('--rz-nav-bg', 'color-mix(in srgb, var(--rz-bg) 38%, transparent)'); root.style.setProperty('--rz-nav-bf', 'blur(18px) saturate(1.25)'); }
       else { root.style.removeProperty('--rz-nav-bg'); root.style.removeProperty('--rz-nav-bf'); }
     }
