@@ -180,6 +180,8 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 <p style="margin: 0; max-width: 440px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--rz-mute)">Financial sector expertise and events that bring the brand into the room.</p></div>
 <div data-hv="3" style="grid-area: 1 / 1; display: flex; flex-direction: column; gap: 22px; opacity: 0; visibility: hidden"><div style="margin: 0; font-size: clamp(42px, 6.4vw, 104px); font-weight: 700; letter-spacing: -.04em; line-height: .94">So it stands out.</div>
 <p style="margin: 0; max-width: 440px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--rz-mute)">One clear idea, carried through every word, every room and every channel.</p></div>
+<div data-hv="4" style="grid-area: 1 / 1; display: flex; flex-direction: column; gap: 22px; opacity: 0; visibility: hidden"><div style="margin: 0; font-size: clamp(42px, 6.4vw, 104px); font-weight: 700; letter-spacing: -.04em; line-height: .94">And it leaves a mark.</div>
+<p style="margin: 0; max-width: 440px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: var(--rz-mute)">Work people remember long after the campaign ends.</p></div>
 </div>
 </div>
 <div data-io="0 0 0.03 0.12" class="rz-hide-s" style="position: absolute; z-index: 5; right: clamp(20px, 5.5vw, 88px); bottom: clamp(48px, 9vw, 104px); display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">
@@ -800,9 +802,9 @@ class Component extends DCLogic {
     if (S.world && S.world._wf !== wf) { S.world._wf = wf; S.world.classList.toggle('rz-wf', wf); }
     // the faces are filled with the page's own colour, so they hide the lines behind them; the light behind stays on from the start
     S.cubes.forEach((cube, i) => this._cube(cube, sgx[i] * gp * sep, sgy[i] * gp * sep, 0, 0, 0, 0, wm));
-    // while the mark turns, the headline steps through four lines: say it, shape it, get it heard, stand out
+    // while the mark turns, the headline steps through five lines: say it, shape it, get it heard, stand out, leave a mark
     S.hv.forEach((v, i, all) => {
-      const d = p / 0.085 - i, a = i === 0 ? 1 : ss(0, 0.12, d), o = i === all.length - 1 ? 0 : ss(0.86, 0.98, d), op = a * (1 - o);
+      const d = p / 0.07 - i, a = i === 0 ? 1 : ss(0, 0.12, d), o = i === all.length - 1 ? 0 : ss(0.86, 0.98, d), op = a * (1 - o);
       this._set(v, 'opacity', op.toFixed(3));
       this._set(v, 'visibility', op > 0.002 ? 'visible' : 'hidden');
       this._set(v, 'transform', 'translate3d(0,' + ((1 - a) * 26 - o * 26).toFixed(1) + 'px,0)');
