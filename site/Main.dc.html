@@ -72,6 +72,8 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 @media (min-width:761px) and (min-aspect-ratio:1/2) and (max-aspect-ratio:4/5){.rz-bikewrap{right:3vw;width:90vw;top:auto;bottom:calc(6% + 2.5vw);transform:none}.rz-colB{width:min(480px,62vw)}}
 @media (max-width:760px) and (orientation:landscape){.rz-colB{left:clamp(20px,5.5vw,88px);right:auto;width:min(430px,40vw)}.rz-bikewrap{right:1vw;width:min(50vw,calc(var(--rz-ih,820px)*1.05));top:54%;transform:translateY(-50%)}}
 @media (max-width:760px){.rz-cta{bottom:172px!important}.rz-links{display:none!important}.rz-col{left:20px;right:20px;top:auto;bottom:24px;transform:none;width:auto}.rz-hide-s{display:none!important}}
+.rz-menu{display:none;position:static}.rz-menu>summary{list-style:none}.rz-menu>summary::-webkit-details-marker{display:none}.rz-menu-p{position:absolute;right:clamp(20px,5.5vw,88px);top:62px;min-width:200px;display:flex;flex-direction:column;padding:8px;border-radius:18px;background:var(--rz-bg);color:var(--rz-fg);box-shadow:0 18px 50px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--rz-fg) 14%,transparent)}.rz-menu-p a{display:block;padding:12px 14px;border-radius:12px;color:inherit;text-decoration:none;font-size:17px;font-weight:500}.rz-menu-p a:hover,.rz-menu-p a:focus-visible{background:color-mix(in srgb,var(--rz-fg) 9%,transparent)}
+@media (max-width:760px){.rz-menu{display:block}}
 </style>
 </helmet>
 <div data-rz-root="1" data-theme="{{theme}}" ref="{{setRoot}}" style="position: relative; background: var(--rz-bg); color: var(--rz-fg); font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; --rz-go: {{grainO}}">
@@ -91,6 +93,18 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 <a href="#work" style="text-decoration: none; padding: 13px 0">Identity</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 10px">
+<details class="rz-menu">
+<summary aria-label="Menu" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; box-sizing: border-box; border: 1px solid currentColor; border-radius: 999px; cursor: pointer">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M1 4.5h12M1 9.5h12" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+</summary>
+<nav aria-label="Sections" class="rz-menu-p">
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#language">Language</a>
+<a href="#work">Identity</a>
+<a href="#contact">Contact</a>
+</nav>
+</details>
 <button type="button" onClick="{{toggle}}" aria-label="{{modeAria}}" style="display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 1a6 6 0 0 1 0 12z" fill="currentColor"></path></svg>
 <span>{{modeLabel}}</span>
@@ -196,8 +210,8 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 </div>
 </section>
 
-<section id="about" class="rz-track" data-scene="about" data-poster="0.3" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 2)); margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -1.18); scroll-margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -0.5)">
-<div class="rz-stage" data-stage="1" style="background: var(--rz-bg2)">
+<section id="about" class="rz-track" data-scene="about" data-poster="0.3" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 2)); margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -1.18); scroll-margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -0.5); z-index: 2">
+<div class="rz-stage" data-stage="1" style="background: color-mix(in srgb, var(--rz-bg2) calc(100% - var(--rz-on, 0) * 100%), transparent)">
 <div data-base="1" style="position: absolute; inset: 0; background: #C60000"></div>
 <div data-door="tl" style="position: absolute; left: 0; top: 0; width: 50.05%; height: 50.05%; background: #C60000; transform-origin: left center"></div>
 <div data-door="tr" style="position: absolute; right: 0; top: 0; width: 50.05%; height: 50.05%; background: #C60000; transform-origin: center top"></div>
@@ -223,7 +237,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 </div>
 </section>
 
-<section id="ride" data-theme="dark" class="rz-track" data-scene="bike" data-poster="1" style="background: var(--rz-bg); color: var(--rz-fg); height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 4.8))">
+<section id="ride" data-theme="dark" class="rz-track" data-scene="bike" data-poster="1" style="background: var(--rz-bg); color: var(--rz-fg); height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 4.8)); margin-top: calc(var(--rz-vh, 820px) * var(--rz-on, 0) * -1.5)">
 <div class="rz-stage" data-stage="1" style="background: var(--rz-bg)">
 <div data-bike="1" class="rz-cutbike" role="img" aria-label="A red and black touring motorcycle rides out through a cut in a red block; the camera crash-zooms into its exhaust, front wheel and headlight under the words Ride, Build and Lead"><canvas data-bkc="1" class="rz-bikecv" data-hi="/_blob/d8fb4a1470f30bfb93adbb63058f4e71 25 230 500;/_blob/5b8c8e7344b29fc11a67a1e714974452 60 1019 520;/_blob/9769c1f8bbc1268e363d2e3d8515057e 110 920 170" data-frames="/_blob/63e9d47fc5a850a8fc3b4aecde3b65a5,/_blob/50459501f35a95d40472bf30018c269f,/_blob/50129c373092d5f0d80057f4d7d48b90,/_blob/65947ec5e518d1910b18ca23d57b0a89,/_blob/74cdf1faad5615b2dbf5eeec3f434790,/_blob/391aec14fe28cab63b6fe5dd7c32786f,/_blob/7cba3d45e4abf3bac8dd75e7f7e5ecdb,/_blob/3393292f63904439412f30c5847a733f,/_blob/0c25640a19aea0e5653f638173bbea44,/_blob/1fdc97db58406477fd95b9691e34378b,/_blob/6c36702fa143832c4fb636e66295bbfe,/_blob/1571744f346780f3c07a36143331dc2a,/_blob/3be86039260055d960c2762a51971b77,/_blob/045a210bec0e99ea36de313b826af1a9,/_blob/c60ed330b527d8601fc4f15a5001dce9,/_blob/02b06f1fab5ab12103d9e91da5cf21f4,/_blob/da37db1f63ccc7ef8720e96cea524698,/_blob/c65a1a7473b62705cef9b43c9c01ea90,/_blob/7b0e2b0c8c1509772577445d22ce8afa,/_blob/6d84eeeaf3b3c007aed366db49cbf789,/_blob/4411a9b09c1c98ca37bd75b623cdad86,/_blob/0dae3ea995daf65960a51fbfd4c68453,/_blob/a4541df8bed01e9de5f5b5133bea5476,/_blob/3eadd7aed6c5a61adc782085d66c89fc,/_blob/d09d1efe86619f785d9c61453a36c3ea,/_blob/0df525048364754da4335d9eb3da3429,/_blob/8d41fa0ffc3633cb6f67061be9205f07,/_blob/855e0c15ceb0854f90a41b29f7ae6373,/_blob/911da7ea18020bc8a29ca0c08d2aa520,/_blob/2a635ccb3f155df9f6ac32e8d08da08e,/_blob/39faf3d2d7ec0ecab79d47b1c8f426c0,/_blob/d9211f8c3fca01742be6fce4e7c9c43d,/_blob/1a26832e4aa19a9397591a904828bbce,/_blob/54bf7c87287bb7dfff8565ca33835712,/_blob/5600d58dabc09cbd5ad135f397f2abe4,/_blob/e193777b95ed342dc0c8f4210f1949e0,/_blob/13613c2eda81e02996699c41c7fbe3f2,/_blob/2a0743139b20fff470abe12fe88da9ec,/_blob/b1e875cd3faaeffc074cf206207c84e8,/_blob/00c32ea657ca627c25b1434413a26e8f,/_blob/507717f0ff7f73e86915796dc841da9b,/_blob/4a12ab201faf89e87a0f23c232eb3412,/_blob/bcfd0fadc5fcda8b4fb0e71d39769f49,/_blob/5da7b298ee73b1de130382392e6640c4,/_blob/f55e7924824266cd385e1097dc294a56,/_blob/e89026b9d0f0e4e3f53a1d274a9883d4,/_blob/34489fde9df1069d171ecb3ee3da48e6,/_blob/24fd0b78cc265ac89197656e5bb33313,/_blob/512355ad4393338faba811cdf3ad0546,/_blob/294ddeae9ffdd8ccd8bb76a448672375,/_blob/4eb741a76b3156c9063369262a7f1fb6,/_blob/fc3c5075e7f5b8b2b924d06b00384b74,/_blob/d9f7647742992cbeec6bd597ad1b0643,/_blob/db657f2dad7c9819c993e96594f04a27,/_blob/db97261b57e1281210713d2f4de3995e,/_blob/d91afb7407f9710c1758bf085ac3d5c1,/_blob/31afbfb31a591131f727db28d5e6eac9,/_blob/4d5afa516175e332a22443d23ebe0851,/_blob/698dd502b2151cdfcd461e13a8bb62a8,/_blob/7da2a79f4f940a04186a9a9a48a42134,/_blob/dbfa37796036aa261fe9f1418ed07924,/_blob/35d92c4618a86fcdaafc837b89ba83a3,/_blob/9ac5f5d1c3f27da0095cd9c0461e5166,/_blob/c947efd09a5f55cdd3f61ed2bfd12922,/_blob/e294e86c48308cc4e1ef58ea72c6695e,/_blob/5db7bb85feb13d344827883b7ab538e1,/_blob/db8dd5fd89b7fdb430b1eb57b0372ce2,/_blob/f4b2a0ff875769e1eabdf3c8c07cba1c,/_blob/2fe3d04e6c4743cde72e97aef9fbb5f0,/_blob/17952c202a5120a58ad8878a2a7c6f5f,/_blob/379f6abfa4f7aa15567d82055eb46730,/_blob/68396b2bb594b263207bab664e32a4c8,/_blob/59e13615fb51eb38e8d38659c50120e8,/_blob/43745a09c5f5735271043f80a8ad1d3c,/_blob/5de21a9b0a9a16b29532cf9a6dd28b14,/_blob/65c3e1a4c1ff35129179e481d8cfb40c,/_blob/577bf88a2025da52bc2ee1a0fc89f6a5,/_blob/3d00d1f687eb32d93df8eba3c6550004,/_blob/0c747c1cbd6177215902da463c7eae2f,/_blob/530c5719dbc8d38de9ff33be7d963977,/_blob/deb5a074296da02ae920916715576cdf,/_blob/4a0b115e2609760c5173ca069520c549,/_blob/5a56252a54a4f762b7c73b6c6cdc8273,/_blob/70736721c5321ef38c62caaefb8d0c20,/_blob/967c639a19126702ac5d67870c6faba1,/_blob/78d19f4399358862052bbf3779cfc08f,/_blob/23d0e2b86e0863e4293f1a60e89692d0,/_blob/45d2ba3418489ce71eb876fa2a0ac75a,/_blob/a89b9bc5c86589149bed276fa07be89a,/_blob/c72df6e77ed0843aaa82825699ec01fb,/_blob/f9e06ad2f9fd5920156be0fa639e1f55,/_blob/520000ab47880b52f4371a911f750e8f,/_blob/2f1b13acacaf20777f9220fc95168ef2,/_blob/3ec78a58a8f1be4327b7659e01df24e8,/_blob/ef93faf833cf16819de31cb578bee517,/_blob/b5a445f72b8cdda669f06cf1f4d59196,/_blob/2e3f2cd86fa9c2a01ceb09e4d102b9d5,/_blob/1a68f54231c96929d6ad74e675f992fd,/_blob/1abb648881751e740224804da03c7b9b,/_blob/7393f8c5375d1cca2b05b07894d3f329,/_blob/71bcb5a263c82091608bf4a816c0a4fb,/_blob/dbc48799a13d793c9c64f360e482a852,/_blob/5dc0ea780f849ffa59dee4021165fed6,/_blob/dfb17d5c4aff8ce1ff725c7b3b9d9da9,/_blob/351c62fe9a7b8a157bd4cd964ab217c1,/_blob/ecfe4d9795068177d86b18b57cd57745,/_blob/ba096dfd26de5fdd808b1ae8661d7e3c,/_blob/0f082042826763cf548272faa793dabd,/_blob/e0d121c43d8dad180bfc9b18ca80e41a,/_blob/74b9ced14f44c2d7840d7b2c80058d75,/_blob/f7123d91c4fdd2c638b58a01cd6d48d1,/_blob/e386a32531e94715f205d58f89c840f5,/_blob/4ec65efff11d1f52e41d8f3c16c06ed5,/_blob/6e7dfc29b0d2091086b06972766db176,/_blob/e7864eac64feb3590bb66dc33f8198de,/_blob/9f0942638d46b9d19f61d3e63df44bbd,/_blob/05148ca0e0be2340c69f31902712e986,/_blob/43ec528df8beb16ec72972f8e4036034,/_blob/ad1b5997d6b2882d75754587ceaee2ac,/_blob/0ebcf63d92cc2cfa8bbcb35530ea900d"></canvas></div>
 <div class="rz-grain rz-bikegrain"></div>
@@ -461,6 +475,9 @@ class Component extends DCLogic {
     this._poke = () => { this._dirty = 12; };
     window.addEventListener('pointermove', this._move, { passive: true });
     window.addEventListener('resize', this._poke);
+    // the phone menu closes on a link, a tap outside it, or Escape
+    this._menu = (e) => { document.querySelectorAll('details.rz-menu[open]').forEach((d) => { if (e.type === 'keydown' ? e.key === 'Escape' : (!d.contains(e.target) || (e.target.closest && e.target.closest('a')))) d.removeAttribute('open'); }); };
+    document.addEventListener('click', this._menu); document.addEventListener('keydown', this._menu);
     if (this._mq.addEventListener) this._mq.addEventListener('change', this._poke);
     const loop = (t) => { if (!this._on) return; try { this._frame(t / 1000); } catch (e) { if (!this._err) { this._err = 1; console.error(e); } } this._raf = requestAnimationFrame(loop); };
     this._raf = requestAnimationFrame(loop);
@@ -469,6 +486,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     this._on = false; cancelAnimationFrame(this._raf);
     window.removeEventListener('pointermove', this._move); window.removeEventListener('resize', this._poke);
+    document.removeEventListener('click', this._menu); document.removeEventListener('keydown', this._menu);
     if (this._mq && this._mq.removeEventListener) this._mq.removeEventListener('change', this._poke);
   }
   _set(el, prop, v) { if (el && el['_' + prop] !== v) { el['_' + prop] = v; el.style[prop] = v; } }
