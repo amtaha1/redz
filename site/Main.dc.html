@@ -20,6 +20,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 .rz-glow{position:absolute;inset:0;pointer-events:none;background:var(--rz-glow) 0 0/100% 100% no-repeat}
 .rz-links a{text-decoration-line:underline!important;text-decoration-color:transparent!important;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:text-decoration-color .15s}
 .rz-links a:hover,.rz-links a:focus-visible{color:inherit!important;text-decoration-color:currentColor!important}
+.rz-logo-hv:hover,.rz-logo-hv:focus-visible{color:var(--rz-nav-hv,#C60000)!important}
 .rz-btn-hv:hover,.rz-btn-hv:focus-visible{color:var(--rz-nav-hv,#C60000)!important}
 .rz-btn-hv:hover span,.rz-btn-hv:focus-visible span{color:var(--rz-nav-hv-in,var(--rz-nav-in,var(--rz-bg)))!important}
 .rz-glow-roam{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--roam-o,0);background:radial-gradient(85% 75% at 72% var(--gy,22%),var(--rz-glow-c),transparent 75%)}
@@ -86,7 +87,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 
 <header data-nav="1" style="position: sticky; top: 0; height: 0; z-index: 60; color: var(--rz-nav, var(--rz-fg))">
 <div class="rz-navbar" style="position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px clamp(20px, 5.5vw, 88px); background: var(--rz-nav-bg, transparent)">
-<a href="#top" aria-label="The Redz Communications, home" style="display: grid; grid-template-columns: 18px 18px; gap: 2px; padding: 3px; text-decoration: none">
+<a href="#top" class="rz-logo-hv" aria-label="The Redz Communications, home" style="display: grid; grid-template-columns: 18px 18px; gap: 2px; padding: 3px; text-decoration: none">
 <span class="rz-r" style="width: 18px; height: 18px; background: currentColor"></span>
 <span class="rz-e" style="width: 18px; height: 18px; background: currentColor"></span>
 <span class="rz-d" style="width: 18px; height: 18px; background: currentColor"></span>
