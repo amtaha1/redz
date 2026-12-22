@@ -918,12 +918,21 @@ class Component extends DCLogic {
     if (!fr[a]._ok) a = near(a);
     if (a < 0) return;
     cv._a = a;
+    // keep the frames around the current one decoded ahead (as bitmaps), so a draw never waits on a decode mid-scroll;
+    // the rest are let go, so memory stays at a couple of dozen frames
+    if (window.createImageBitmap) {
+      const bm = fr._bm || (fr._bm = new Map());
+      for (let k = Math.max(0, a - 10); k <= Math.min(N - 1, a + 10); k++) {
+        if (!bm.has(k) && fr[k]._ok) { bm.set(k, null); createImageBitmap(fr[k]).then((m) => { if (bm.has(k)) bm.set(k, m); else m.close(); }, () => bm.delete(k)); }
+      }
+      if (bm.size > 32) bm.forEach((m, k) => { if (Math.abs(k - a) > 14) { if (m) m.close(); bm.delete(k); } });
+    }
     const key = a + ':' + w + 'x' + h;
     if (cv._key === key) return; cv._key = key;
     const g = cv._g || (cv._g = cv.getContext('2d'));
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, w, h);
     g.imageSmoothingQuality = 'high';
-    g.drawImage(fr[a], 0, 0, w, h);
+    g.drawImage((fr._bm && fr._bm.get(a)) || fr[a], 0, 0, w, h);
   }
   _s_bike(S, p, q, c) {
     // THROUGH THE CUT, then three crash zooms. The film's red block opens on the R's leg (56.67°) and slides off both sides;
