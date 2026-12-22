@@ -13,13 +13,13 @@
 <style>
 body{margin:0}
 a{color:inherit}a:hover{color:var(--rz-red-t)}
-[data-theme=light]{--rz-glow-c:rgba(255,255,255,.75);--rz-bg:#F3F0E9;--rz-bg2:#E7E2D7;--rz-fg:#0E0E0E;--rz-mute:#5E5B55;--rz-line:rgba(14,14,14,.16);--rz-red-t:#C60000;--rz-glow:radial-gradient(80% 70% at 72% 22%,rgba(255,255,255,.75),transparent 65%);--rz-shade:rgba(70,20,10,.34)}
-[data-theme=dark]{--rz-glow-c:rgba(198,0,0,.24);--rz-bg:#0E0E0E;--rz-bg2:#171514;--rz-fg:#F3F0E9;--rz-mute:#A39E94;--rz-line:rgba(243,240,233,.18);--rz-red-t:#FF5A4D;--rz-glow:radial-gradient(80% 70% at 72% 22%,rgba(198,0,0,.24),transparent 65%);--rz-shade:rgba(0,0,0,.7)}
+[data-theme=light]{--rz-glow-c:rgba(255,255,255,.35);--rz-bg:#F3F0E9;--rz-bg2:#E7E2D7;--rz-fg:#0E0E0E;--rz-mute:#5E5B55;--rz-line:rgba(14,14,14,.16);--rz-red-t:#C60000;--rz-glow:radial-gradient(80% 70% at 72% 22%,rgba(255,255,255,.75),transparent 65%);--rz-shade:rgba(70,20,10,.34)}
+[data-theme=dark]{--rz-glow-c:rgba(198,0,0,.1);--rz-bg:#0E0E0E;--rz-bg2:#171514;--rz-fg:#F3F0E9;--rz-mute:#A39E94;--rz-line:rgba(243,240,233,.18);--rz-red-t:#FF5A4D;--rz-glow:radial-gradient(80% 70% at 72% 22%,rgba(198,0,0,.24),transparent 65%);--rz-shade:rgba(0,0,0,.7)}
 .rz-track{position:relative}
 .rz-stage{position:sticky;top:0;height:var(--rz-vh,820px);overflow:hidden;perspective:1500px}
 .rz-glow{position:absolute;inset:0;pointer-events:none;background:var(--rz-glow) 0 0/100% 100% no-repeat}
-.rz-glow-roam{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;background:radial-gradient(80% 70% at 72% var(--gy,22%),var(--rz-glow-c),transparent 65%)}
-[data-theme=dark] .rz-glow-roam{mix-blend-mode:screen}
+.rz-glow-roam{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--roam-o,0);background:radial-gradient(85% 75% at 72% var(--gy,22%),var(--rz-glow-c),transparent 75%)}
+.rz-glow-film{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:var(--roam-o,0);background:radial-gradient(85% 75% at 72% var(--gy,22%),var(--rz-glow-c),transparent 75%) fixed}
 .rz-grain{position:absolute;inset:-60px;pointer-events:none;z-index:40;opacity:var(--rz-go,.28);animation:rz-g .7s steps(1) infinite}
 [data-theme=light] .rz-grain,[data-theme] .rz-grain.rz-on-red{background-image:url(/_blob/f4779c691f54f1b60b810fad4bf3c1af)}
 [data-theme=dark] .rz-grain{background-image:url(/_blob/19a1e288f4a0ced3b166a107c2e0b670)}
@@ -78,7 +78,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 @media (max-width:760px){.rz-menu{display:block}}
 </style>
 </helmet>
-<div data-rz-root="1" data-theme="{{theme}}" ref="{{setRoot}}" style="position: relative; background: var(--rz-bg); color: var(--rz-fg); font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; --rz-go: {{grainO}}">
+<div data-rz-root="1" data-theme="{{theme}}" ref="{{setRoot}}" style="position: relative; isolation: isolate; background: var(--rz-bg); color: var(--rz-fg); font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; --rz-go: {{grainO}}">
 
 <header data-nav="1" style="position: sticky; top: 0; height: 0; z-index: 60; color: var(--rz-nav, var(--rz-fg))">
 <div class="rz-navbar" style="position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px clamp(20px, 5.5vw, 88px); background: var(--rz-nav-bg, transparent)">
@@ -377,7 +377,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 </section>
 
 <section id="work" class="rz-track" data-scene="work" data-poster="0" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 3.4))">
-<div class="rz-stage" data-stage="1" style="background: var(--rz-bg)">
+<div class="rz-stage" data-stage="1" style="background: transparent">
 <div data-io="-0.5 0 2 3" style="position: absolute; z-index: 5; left: clamp(20px, 5.5vw, 88px); top: clamp(104px, 9vw, 128px); display: flex; flex-direction: column; gap: 12px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">Identity in use</div>
 <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 54px); font-weight: 700; letter-spacing: -.035em; line-height: 1">The Block, applied.</h2>
@@ -402,15 +402,16 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 </div>
 </section>
 
-<section id="film" data-scene="film" data-poster="0" style="position: relative; overflow: hidden; background: var(--rz-bg); color: var(--rz-fg); padding: 0">
+<section id="film" data-scene="film" data-poster="0" style="position: relative; overflow: hidden; background: transparent; color: var(--rz-fg); padding: 0">
 <div data-film="1" style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden">
+<div class="rz-glow-film" aria-hidden="true" style="z-index: 1"></div>
 <canvas data-fcv="1" role="img" aria-label="The Redz Communication identity film: ideas become messages, one idea finds many voices, and the cuts make the Redz mark. Make your mark." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 </div>
 <div class="rz-grain"></div>
 </section>
 
 <section id="contact" class="rz-track" data-scene="contact" data-poster="1" style="height: calc(var(--rz-vh, 820px) * (1 + var(--rz-on, 0) * 1.8))">
-<div class="rz-stage" data-stage="1" style="background: var(--rz-bg)">
+<div class="rz-stage" data-stage="1" style="background: transparent">
 <div data-io="-0.4 0.1 2 3" class="rz-cta" style="position: absolute; z-index: 5; left: clamp(20px, 5.5vw, 88px); bottom: clamp(124px, 11vw, 150px); width: min(88vw, max(44vw, 300px)); display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-mute)">Contact</div>
 <h2 style="margin: 0; font-size: clamp(42px, 6.4vw, 104px); font-weight: 700; letter-spacing: -.04em; line-height: .94">Make your mark.</h2>
@@ -1680,8 +1681,8 @@ class Component extends DCLogic {
     const t = Math.max(0, Math.min(1, -top / Math.max(1, bot - top - ih)));
     const op = Math.max(0, Math.min(1, 1 - top / ih, bot / ih));
     const gy = (22 + 68 * t).toFixed(1) + '%', o = op.toFixed(3);
-    if (g._gy !== gy) { g._gy = gy; g.style.setProperty('--gy', gy); }
-    if (g._o !== o) { g._o = o; g.style.opacity = o; }
+    if (g._gy !== gy) { g._gy = gy; root.style.setProperty('--gy', gy); }
+    if (g._o !== o) { g._o = o; root.style.setProperty('--roam-o', o); }
   }
   // under the nav, the film section gets the blurred plate, so the nav reads over any frame
   _s_film() { return 'plate'; }
