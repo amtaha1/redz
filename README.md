@@ -32,7 +32,7 @@ Each job lists camera frames; a frame with `crop` renders only that part of the 
 
 ## Credits
 
-Motorcycle model: "Harley-Davidson FLHRXS Road King Special" on Sketchfab, credited in the site footer. Keep the credit.
+Motorcycle model: "Harley-Davidson Police" by Comrade1280 on Sketchfab (CC BY 4.0, `bike/render/police/license.txt`), credited in the site footer. Keep the credit. The renderer hides its police lettering, beacon and floor plate, paints the body red and turns the chrome black (see `look` in `bike/render/job_full.json`).
 
 ## Website (GitHub Pages)
 

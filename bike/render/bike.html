@@ -133,7 +133,7 @@ function applyLook() {
 window.meshInfo = (names) => { applyLook(); const out = {}; bike.traverse(o => { if (o.isMesh && names.includes(o.material.name)) { const bb = new THREE.Box3().setFromObject(o); out[o.name] = [o.material.name, bb.min.toArray().map(v => +v.toFixed(3)), bb.max.toArray().map(v => +v.toFixed(3))]; } }); return out; };
 window.tips = (name, zcut) => { applyLook(); const pts = []; bike.traverse(o => { if (o.isMesh && o.name === name) { const p = o.geometry.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); if (v.z < zcut) pts.push(v.toArray().map(x => +x.toFixed(3))); } } }); return pts; };
 // where world points land in a frame (1600 x 1068 units), without rendering it
-window.project = (f, pts) => { window.renderFrame(f.az, f.el, f.dist, f.tx, f.ty, f.tz, f.fov, f.ox || 0, f.oy || 0, null, true); return pts.map(p => { const v = new THREE.Vector3(...p).project(camera); return [+((v.x + 1) / 2 * 1600).toFixed(1), +((1 - v.y) / 2 * 1068).toFixed(1)]; }); };
+window.project = (f, pts) => { window.renderFrame(f.az, f.el, f.dist, f.tx, f.ty, f.tz, f.fov, f.ox || 0, f.oy || 0, null, true); return pts.map(p => { const v = new THREE.Vector3(...p).project(camera); return [+((v.x + 1) / 2 * 1600).toFixed(1), +((1 - v.y) / 2 * 1068).toFixed(1), +v.z.toFixed(5)]; }); };
 window.renderFrame = (az, el, dist, tx, ty, tz, fov, ox = 0, oy = 0, cr = null, noDraw = false) => {
   applyLook();
   const a = az * Math.PI / 180, e = el * Math.PI / 180;
