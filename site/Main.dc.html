@@ -755,7 +755,7 @@ class Component extends DCLogic {
     };
     if (S.halves.length === 2) { this._attr(S.halves[0], 'points', half(1)); this._attr(S.halves[1], 'points', half(-1)); }
     // the bike, drawn into a screen-sized canvas: its frame box (1600 x 1068 units) at scale z
-    const BW = Math.min(up ? W * 0.94 : W * 0.6, (up ? H * 0.42 : H * 0.62) * 1.5), z0 = (BW / 1600) * lerp(up ? 0.5 : 0.42, 1, io(ss(0.02, T0, P)));
+    const BW = Math.min(up ? W * 1.04 : W * 0.69, (up ? H * 0.48 : H * 0.71) * 1.5), z0 = (BW / 1600) * lerp(up ? 0.5 : 0.42, 1, io(ss(0.02, T0, P)));
     if (cv) { const dp = Math.min(2, window.devicePixelRatio || 1); cv._bw = Math.min(1600, Math.ceil(BW * dp * 1.25 / 16) * 16); cv._hw = Math.ceil(420 * Math.max(W / 300, H / 250) * 1.08 * dp / 16) * 16; }
     // the zoom: in fast, a slow drift while held, out fast
     const zin = inB ? io(ss(0, 0.26, u)) : 0, zout = inB ? io(ss(0.56, 0.82, u)) : 0, zz = zin * (1 - zout);
@@ -772,7 +772,7 @@ class Component extends DCLogic {
     const fk = F.w + ':' + W + 'x' + H;
     if (S._fk !== fk && S.zw) { S._fk = fk; const ww = S.zw.offsetWidth + (S.zw.nextElementSibling ? S.zw.nextElementSibling.offsetWidth : 0); S._fit = ww > 0 ? Math.min(1, (W * 0.88) / ww) : 1; }
     this._set(S.zword, 'transform', 'translateY(-50%) scale(' + ((S._fit || 1) * (1 + 0.12 * (1 - io(ss(0.16, 0.3, u))))).toFixed(4) + ')');
-    this._set(S.zscrim, 'opacity', (0.62 * zz).toFixed(3));   // a darker veil over the close-up while the word is up
+    this._set(S.zscrim, 'opacity', (0.75 * zz).toFixed(3));   // a darker veil over the close-up while the word is up
     if (S.zcap && S.zcap.textContent !== F.c) S.zcap.textContent = F.c;
     this._set(S.zcap, 'opacity', (inB ? ss(0.22, 0.3, u) * (1 - ss(0.54, 0.62, u)) : 0).toFixed(3));
     this._set(S.zcap, 'transform', 'translateY(' + (14 * (1 - io(ss(0.24, 0.36, u)))).toFixed(1) + 'px)');
