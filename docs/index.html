@@ -23,6 +23,7 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 .rz-glow-roam{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--roam-o,0);background:radial-gradient(85% 75% at 72% var(--gy,22%),var(--rz-glow-c),transparent 75%)}
 .rz-glow-film{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:var(--roam-o,0);background:radial-gradient(85% 75% at 72% var(--gy,22%),var(--rz-glow-c),transparent 75%) fixed}
 .rz-grain{position:absolute;inset:-60px;pointer-events:none;z-index:40;opacity:var(--rz-go,.28);animation:rz-g .7s steps(1) infinite}
+.rz-grain.rz-g2{opacity:calc(var(--rz-go,.28) * 1.6)}
 [data-theme=light] .rz-grain,[data-theme] .rz-grain.rz-on-red{background-image:url(assets/f4779c691f54f1b60b810fad4bf3c1af.png)}
 [data-theme=dark] .rz-grain{background-image:url(assets/19a1e288f4a0ced3b166a107c2e0b670.png)}
 @keyframes rz-g{0%{transform:translate(0,0)}25%{transform:translate(-37px,23px)}50%{transform:translate(19px,-41px)}75%{transform:translate(-13px,-19px)}}
@@ -502,7 +503,8 @@ a{color:inherit}a:hover{color:var(--rz-red-t)}
 <div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase">The visual language</div>
 <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 54px); font-weight: 600; letter-spacing: -.035em; line-height: 1.02">One module. Repeated, scaled, rearranged.</h2>
 </div>
-<div class="rz-grain"></div>
+<div class="rz-grain rz-g2"></div>
+<div class="rz-grain rz-on-red rz-g2"></div>
 </div>
 </section>
 
