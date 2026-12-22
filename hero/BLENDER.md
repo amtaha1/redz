@@ -85,6 +85,46 @@ are only today's live turn; use them for the start pose and the timing of the cl
 - **Render a test first:** frames h000 (scattered, with focus blur), h075 (mid-flight) and h149 (locked). Show them to the user next to a
   screenshot of the live page at the same scroll points, and wait for their approval.
 
+## Second pass (the user's notes on the first render)
+
+The first 150 frames are on the page. The user reviewed them and asked for three fixes;
+re-render the whole set with these:
+
+1. **In-between frames: 300 instead of 150.** Same p range (0 to 0.83), evenly spaced,
+   named `h000`–`h299`. The scroll then steps half as far between frames, so the flight
+   reads as smooth motion rather than jumps.
+2. **Blocks must never pass through each other.** In the first render, blocks slide
+   inside one another during the flight (the user's screenshot shows R and E
+   overlapping). Fix the paths, not the camera:
+   - give each block its own lane in depth and height until late in the flight, so their
+     paths don't cross;
+   - bring them in one at a time (Z, then R, then E, then D) so each lands before the
+     next comes close;
+   - only the last 10–15% of each path closes into the mark, from outside the mark
+     toward its slot, never through a block that has already landed;
+   - check it in the script: for every frame, test the blocks' bounding boxes (or the
+     meshes with a BVH overlap test) and print any frame where two blocks intersect. It
+     must print nothing before you render.
+3. **Nothing may touch the image edge (the "black line" and the "cut" block).** The
+   page draws each frame as a square. Where anything in a frame reaches the image
+   border, it ends in a straight line on the page: the early frames have a faint dark
+   haze (alpha up to about 60 of 255) along the left edge, and a flying block is cut off
+   where it leaves the frame. So:
+   - keep the blocks, their blur and their shadows inside the central 80% of the image
+     in every frame (pull the start positions in, or the camera back, keeping the last
+     frame the same size: the mark is 423 px wide in a 1300 px field at the lock);
+   - make the outer 10% of the image fully transparent: no haze, shadow catcher or
+     world light there (alpha 0 at the border);
+   - check it in the script: after rendering, read the alpha of the outer 4 px of every
+     frame and print any frame where it is above 2.
+
+   The page already softens the frame edges a little as a stopgap, but a block that
+   leaves the frame still looks cut, so this has to be fixed in the render.
+
+Keep everything else the same (size 2000 × 2000, the look, the lock and the red at the
+end). Render tests h000, h150 and h299 first and show them to the user next to the
+first-pass frames.
+
 ## Putting it on the page
 
 The output goes to `hero/frames/hNNN.png`. The hookup on the page (a canvas in place of the

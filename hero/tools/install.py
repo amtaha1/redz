@@ -1,4 +1,4 @@
-"""Install the Blender hero frames (hero/frames/h000-h149.png) into both pages.
+"""Install the Blender hero frames (hero/frames/hNNN.png, however many there are) into both pages.
 
 Run from anywhere: python3 hero/tools/install.py  (needs Pillow)
 Each frame is scaled to 1600 px and saved as WebP in docs/assets/<md5>.webp; the list goes
@@ -10,7 +10,8 @@ from multiprocessing import Pool
 from PIL import Image
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')) + '/'
-N, SIZE = 150, 1600
+import glob
+N, SIZE = len(glob.glob(R + "hero/frames/h[0-9][0-9][0-9].png")), 1600
 
 
 def put(i):
@@ -28,7 +29,7 @@ if __name__ == '__main__':
         hs = pool.map(put, range(N))
     for f, fmt in [('docs/index.html', 'assets/%s.webp'), ('site/Main.dc.html', '/_blob/%s')]:
         t = open(R + f).read()
-        t, k = re.subn(r'(<canvas data-hcv="1"[^>]*?data-frames=")[^"]*(")', lambda m: m.group(1) + ','.join(fmt % h for h in hs) + m.group(2), t)
+        t, k = re.subn(r'(<canvas data-hcv="1" data-frames=")[^"]*(")', lambda m: m.group(1) + ','.join(fmt % h for h in hs) + m.group(2), t)
         assert k == 1, f
         open(R + f, 'w').write(t)
     print('installed', len(hs), 'hero frames')
