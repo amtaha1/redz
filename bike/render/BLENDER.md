@@ -63,6 +63,21 @@ camera looks at t; vertical field of view = fov degrees
     the shadow catcher so the light falls on the ground. The user approved the look of the
     current three.js beams, so match their strength and reach: about 2 m long, soft edges.
 
+## What the user wants from the lighting (their notes on the browser renders)
+
+- **Light that lives in the 3D scene.** The headlights must be real lights that light the
+  road and anything in front of them, with the wheel and fender casting shadows into the
+  light. Don't use painted cones: seen head-on in the 360° turn they read as grey smoke. If
+  you add haze for visible beams, keep it thin, and check the front-facing turn frames
+  (`s015`–`s030`) in particular.
+- **The light shows on the ground and on the shadow.** The road catches the headlight light
+  and the bike's shadow (a shadow-catcher plane that keeps both the shadow and the light).
+- **Lighting fixed in the world.** The key light and the environment (an HDRI or a studio
+  setup) stay put while the camera moves, so the reflections and highlights slide across
+  the paint and chrome as the bike turns. Don't attach the key light to the camera (the
+  browser renders did, which is why their reflections never changed).
+- **No smoke or dust.** The user asked for it to be removed.
+
 ## After rendering
 
 1. Put the PNGs in `out/full`, `out/spin` and `out/hi10` here.
